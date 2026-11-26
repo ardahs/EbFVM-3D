@@ -1,7 +1,41 @@
 function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
 % Load a saved simulation case and initialise the requested analysis settings
 
-%% Select MAT-file from geometry
+    [fileName, geometryName] = select_mat_file(geometry);
+
+    fprintf('\n');
+    fprintf('***************************************************  L O A D   S I M U L A T I O N  *************************************************\n');
+    fprintf('* Geometry Type       : %s\n', geometryName);
+    fprintf('* Analysis Type       : %s\n', analysisType);
+    fprintf('* Source File         : %s\n', fileName);
+    fprintf('* Status              : Loading simulation data...\n');
+    fprintf('************************************************************************************************************************************\n');
+    fprintf('\n');
+
+    InfoSim = load_input_file(fileName);
+
+    plot_mesh(InfoSim);
+
+    InfoSim = set_analysis_type(InfoSim, analysisType);
+
+    InfoSim = set_coupling_tolerance(InfoSim, toleranceError);
+
+%% Display successful loading message
+    fprintf('\n');
+    fprintf('************************************************  L O A D I N G   C O M P L E T E D  ************************************************\n');
+    fprintf('* Geometry Type       : %s\n', geometryName);
+    fprintf('* Analysis Type       : %s\n', InfoSim.solverType);
+    fprintf('* Source File         : %s\n', fileName);
+    fprintf('* Tolerance Error     : %.3e\n', InfoSim.BSModels.numericalOptions.solverCoupling.toleranceError);
+    fprintf('* Status              : Simulation data loaded successfully.\n');
+    fprintf('************************************************************************************************************************************\n');
+    fprintf('\n');
+
+end % *** END FUNCTION % **************************************************************************************************************************************
+
+function [fileName, geometryName] = select_mat_file(geometry)
+% Select MAT-file from geometry
+
     switch lower(strtrim(geometry))
         case 'herringbone'
             fileName = 'Herringbone.mat';
@@ -18,18 +52,11 @@ function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
         otherwise
             error('Unknown geometry. Choose: ''Herringbone'', ''Dimple'', or ''SawTooth''.');
     end
+end
 
-%% Display loading message
-    fprintf('\n');
-    fprintf('***************************************************  L O A D   S I M U L A T I O N  *************************************************\n');
-    fprintf('* Geometry Type       : %s\n', geometryName);
-    fprintf('* Analysis Type       : %s\n', analysisType);
-    fprintf('* Source File         : %s\n', fileName);
-    fprintf('* Status              : Loading simulation data...\n');
-    fprintf('************************************************************************************************************************************\n');
-    fprintf('\n');
+function InfoSim = load_input_file(fileName)
+% Check input file and load InfoSim structure
 
-%% Check input file and load InfoSim structure
     if ~isfile(fileName)
         error(['Required input file not found: %s\n\n' ...
                'Please download the benchmark data from Zenodo:\n' ...
@@ -44,8 +71,10 @@ function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
     end
 
     InfoSim = S.InfoSim;
+end
 
-%% Plot selected mesh
+function plot_mesh(InfoSim)
+% Plot selected mesh
     D2       = InfoSim.BSGridCFD.BSGridCFD_2D;
     coords2D = D2.nodes.coords;
     faces2D  = D2.elements.nodesConnec;
@@ -73,8 +102,10 @@ function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
     set(gca, 'TickDir', 'in', 'FontSize', 12)
 
     drawnow
+end
 
-%% Set analysis type
+function InfoSim = set_analysis_type(InfoSim, analysisType)
+% Set analysis type
     switch lower(strtrim(analysisType))
         case 'thermal'
             InfoSim.solverType = 'Thermal';
@@ -85,19 +116,9 @@ function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
         otherwise
             error('Unknown analysis type. Choose either ''Thermal'' or ''Isothermal''.');
     end
+end
 
-%% Set coupling tolerance
+function InfoSim = set_coupling_tolerance(InfoSim, toleranceError)
+% Set coupling tolerance
     InfoSim.BSModels.numericalOptions.solverCoupling.toleranceError = toleranceError;
-
-%% Display successful loading message
-    fprintf('\n');
-    fprintf('************************************************  L O A D I N G   C O M P L E T E D  ************************************************\n');
-    fprintf('* Geometry Type       : %s\n', geometryName);
-    fprintf('* Analysis Type       : %s\n', InfoSim.solverType);
-    fprintf('* Source File         : %s\n', fileName);
-    fprintf('* Tolerance Error     : %.3e\n', InfoSim.BSModels.numericalOptions.solverCoupling.toleranceError);
-    fprintf('* Status              : Simulation data loaded successfully.\n');
-    fprintf('************************************************************************************************************************************\n');
-    fprintf('\n');
-
-end % *** END FUNCTION % **************************************************************************************************************************************
+end
