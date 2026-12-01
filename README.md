@@ -115,3 +115,31 @@ However, transient effects can be incorporated in a relatively straightforward m
 
 For improved runtime performance, the 'sorSolver_FVMbE_JFO' routine may be converted to MEX function to accelerate execution.
 https://uk.mathworks.com/help/matlab/ref/mex.html
+
+## Building the documentation locally
+
+The documentation is built with [Sphinx](https://www.sphinx-doc.org/) and the sources live in `docs/source/`. Python 3 is required.
+
+1. Create and activate a virtual environment (optional but recommended):
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+   ```
+
+2. Install the documentation dependencies:
+
+   ```bash
+   pip install -r dev-requirements.txt
+   ```
+
+3. Build the HTML documentation:
+
+   ```bash
+   cd docs
+   make html          # On Windows: make.bat html
+   ```
+
+4. Open `docs/build/html/index.html` in your browser.
+
+To remove previously built files, run `make clean` from the `docs/` directory.
