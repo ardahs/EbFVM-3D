@@ -1,7 +1,5 @@
 function [gridCFDNodes] = GRE_lubricantTransport(BSModels, gridCFDNodes)
-% *************************************************************************************************************************************************************
 % Construct the diffusive and convective transport matrices
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     V1       = zeros(size(gridCFDNodes.coords, 1), 2);

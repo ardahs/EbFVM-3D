@@ -1,18 +1,18 @@
 function [problem] = brsola(problem)
-% Function  : Broyden's method solver globally convergent
-%             Parabolic line search via three point interpolation
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method, see item 4)
+% Broyden's method solver globally convergent
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
+% Parabolic line search via three point interpolation
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	problem ........... updated data structure with the problem definition
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method, see item 4)
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 27, 2001
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Args:
+%     problem: data structure with the problem definition
+%
+% Returns:
+%     problem: updated data structure with the problem definition
+%
+% Note:
+%     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
 
 %% Update output
     problem.output.iterHist(problem.auxiliar.iteration+1,:) = [problem.auxiliar.iteration, problem.auxiliar.funcEval, problem.auxiliar.fnrm, 0];

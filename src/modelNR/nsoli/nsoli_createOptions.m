@@ -1,12 +1,8 @@
 function [options] = nsoli_createOptions()
-% Function  : Create structure collecting standard options for nsoli algorithm
+% Create structure collecting standard options for nsoli algorithm
 %
-% *** INPUTS **************************************************************************************************************************************************
-%
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	options ........... data structure with standard options for nsoli algorithm
-%
-% *************************************************************************************************************************************************************
+% Returns:
+%     options: data structure with standard options for nsoli algorithm
 
 %% General options
     options.Algorithm = 'newton-krylov';

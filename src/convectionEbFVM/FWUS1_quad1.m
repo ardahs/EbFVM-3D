@@ -1,8 +1,6 @@
 function [AC] = FWUS1_quad1(qC)
-% *************************************************************************************************************************************************************
 % Calculate convective matrix considering the 1st-order Flow Weighted Upwind Scheme (FWUS)
 % used into the EbFVM discretisation for bilinear quadrangular elements
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     epsilon = 1e-30;

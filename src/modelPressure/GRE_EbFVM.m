@@ -1,16 +1,15 @@
 function [BSGridCFD_2D, BSGridCFD_3D] = GRE_EbFVM(BSModels, BSGridCFD_2D, BSGridCFD_3D)
-% *************************************************************************************************************************************************************
 % Evalute the instantaneous hydrodynamic problem of a bearing simulation
-% Solve the (p-theta) Generalised Reynolds Equation using the EbFVM
-% Calculate the hydrodynamic pressure (pHydro) and lubricant film fraction (thetaHydro)
-% *************************************************************************************************************************************************************
+%
+% - Solve the (p-theta) Generalised Reynolds Equation using the EbFVM
+% - Calculate the hydrodynamic pressure (pHydro) and lubricant film fraction (thetaHydro)
 
 %% Initial hydrodynamic fields
     pHydro                        = zeros(1, BSGridCFD_2D.nodes.numNodes);
-    pHydro(isnan(pHydro))         = 0;    
+    pHydro(isnan(pHydro))         = 0;
     thetaHydro                    = zeros(1, BSGridCFD_2D.nodes.numNodes);
-    thetaHydro(isnan(thetaHydro)) = 1;    
-    
+    thetaHydro(isnan(thetaHydro)) = 1;
+
 %% Update lubricant transport properties
     BSGridCFD_2D.nodes = GRE_lubricantTransport(BSModels, BSGridCFD_2D.nodes);
 

@@ -1,13 +1,11 @@
 function [problem] = brsola_createAuxiliar(problem)
-% Function  : Create structure collecting auxiliar variables for the nsold algorithm
+% Create structure collecting auxiliar variables for the nsold algorithm
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
+% Args:
+%     problem: data structure with the problem definition
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	problem ........... updated data structure with the problem definition
-%
-% *************************************************************************************************************************************************************
+% Returns:
+%     problem: updated data structure with the problem definition
 
 %% Auxiliar variable
     maxdimBroyden = problem.options.maxdimBroyden;

@@ -1,7 +1,5 @@
  function [pHydro, thetaHydro] = sorSolver_FVMbE_JFO(pHydro, thetaHydro, JA, Ap_BC, Atheta_BC, B_BC, pcav, w_pHydro, w_thetaHydro, maxIter, tol)
-% *************************************************************************************************************************************************************
 % Solve linear system of equation using Successive Over Relaxation (SOR)
-% *************************************************************************************************************************************************************
 
 %% Initialisation
     epsilon       = 1e-30;

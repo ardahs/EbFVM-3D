@@ -1,27 +1,27 @@
 function [x, error, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, xinit, funcEval)
-% Function  : GMRES linear equation solver for use in Newton-GMRES solver (see item 3.1)
-%             Note that for Newton-GMRES we incorporate any preconditioning
-%             into the function routine.
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% GMRES linear equation solver for use in Newton-GMRES solver (see item 3.1)
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
-%   xc ................ current point solution
-% 	fc ................ current function solution
-%   xinit ............. initial iterate (xinit = 0 is the default; this is
-%                       a reasonable choice unless restarts are needed.
-% 	funcEval .......... function evaluation count
+% Note that for Newton-GMRES we incorporate any preconditioning
+% into the function routine.
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%   x ................. solution
-%   error ............. vector of residual norms for the history of the iteration
-%   total_iters ....... number of iterations
-% 	funcEval .......... updated function evaluation count
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Args:
+%     problem: data structure with the problem definition
+%     xc: current point solution
+%     fc: current function solution
+%     xinit: initial iterate (xinit = 0 is the default; this is
+%         a reasonable choice unless restarts are needed.
+%     funcEval: function evaluation count
+%
+% Returns:
+%     x: solution
+%     error: vector of residual norms for the history of the iteration
+%     total_iters: number of iterations
+%     funcEval: updated function evaluation count
+%
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Internal control parameters
     etamax  = problem.options.etamax;

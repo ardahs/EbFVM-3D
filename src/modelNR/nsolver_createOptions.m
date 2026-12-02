@@ -1,16 +1,15 @@
 function [options] = nsolver_createOptions(solverType)
-% Function  : Create structure collecting standard options for nsolver algorithms
+% Create structure collecting standard options for nsolver algorithms
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	solverType ........... type of the solver
-%       'newton-direct'
-%       'newton-krylov'
-%       'newton-broyden'
+% Args:
+%     solverType: type of the solver
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	options ........... data structure with options for nsolver algorithms
+%     - 'newton-direct'
+%     - 'newton-krylov'
+%     - 'newton-broyden'
 %
-% *************************************************************************************************************************************************************
+% Returns:
+%     options: data structure with options for nsolver algorithms
 
 %% Create problem definition for nsolver algorithms
     switch solverType

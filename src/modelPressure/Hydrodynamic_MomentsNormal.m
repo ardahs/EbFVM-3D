@@ -1,7 +1,5 @@
 function [modelBearing] = Hydrodynamic_MomentsNormal(modelBearing, BSGridCFD_2D)
-% *************************************************************************************************************************************************************
 % Calculate hydrodynamic normal moments
-% *************************************************************************************************************************************************************
 
 %% Calculation inputs
 	alfab = modelBearing.calculationInputs.alfab;

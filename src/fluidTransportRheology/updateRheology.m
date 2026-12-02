@@ -1,7 +1,5 @@
 function [BSGridCFD_3D] = updateRheology(BSModels, BSGridCFD_2D, BSGridCFD_3D, property)
-% *************************************************************************************************************************************************************
 % Update pressure- and temperature- dependent fluid rheology
-% *************************************************************************************************************************************************************
 
 %% Define lubricatnt property
     switch property

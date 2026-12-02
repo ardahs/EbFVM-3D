@@ -1,7 +1,5 @@
 function [BSModels, BSGridCFD_2D, BSGridCFD_3D] = staticJBR(BSModels, BSGridCFD_2D, BSGridCFD_3D)
-% *************************************************************************************************************************************************************
 % Run the static simulation of a general rigid misaligned journal bearing
-% *************************************************************************************************************************************************************
 
 %% Instantaneous equilibrium equations of the rigid body solver (implicit method)
     function [F] = solverInstantaneousRigidBodyEquilibrium(q_t)

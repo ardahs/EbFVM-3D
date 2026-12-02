@@ -1,7 +1,5 @@
 function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
-% *************************************************************************************************************************************************************
 % Load a saved simulation case and initialise the requested analysis settings
-% *************************************************************************************************************************************************************
 
 %% Select MAT-file from geometry
     switch lower(strtrim(geometry))

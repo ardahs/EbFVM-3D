@@ -1,15 +1,10 @@
 function [problem] = nsold_armijo(problem)
-% Function  : Compute the step length with the three point parabolic model
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Compute the step length with the three point parabolic model
 %
-% *** INPUTS **************************************************************************************************************************************************
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Auxilar variables
     xc        = problem.auxiliar.xc;

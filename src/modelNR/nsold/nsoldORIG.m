@@ -1,87 +1,86 @@
 function [sol, it_hist, ierr, x_hist] = nsold(x,f,tol,parms)
-% NSOLD  Newton-Armijo nonlinear solver
+% Newton-Armijo nonlinear solver
 %
 % Factor Jacobians with Gaussian Elimination
 %
 % Hybrid of Newton, Shamanskii, Chord
 %
-% C. T. Kelley, April 1, 2003.
+% Args:
+%     x: initial iterate
+%     f: function
+%     tol: [atol, rtol] relative/absolute
+%         error tolerances
+%     parms: [maxit, isham, rsham, jdiff, nl, nu]
 %
-% This code comes with no guarantee or warranty of any kind.
+%         - maxit = maxmium number of iterations
+%           default = 40
+%         - isham, rsham: The Jacobian matrix is
+%           computed and factored after isham
+%           updates of x or whenever the ratio
+%           of successive l2 norms of the
+%           nonlinear residual exceeds rsham.
 %
-% function [sol, it_hist, ierr, x_hist] = nsold(x,f,tol,parms)
+%           - isham = -1, rsham = .5 is the default
+%           - isham = 1, rsham = 0 is Newton's method,
+%           - isham = -1, rsham = 1 is the chord method,
+%           - isham = m, rsham = 1 is the Shamanskii method with
+%             m steps per Jacobian evaluation
 %
-% inputs:
-%        initial iterate = x
-%        function = f
-%        tol = [atol, rtol] relative/absolute
-%                           error tolerances
-%        parms = [maxit, isham, rsham, jdiff, nl, nu]
-%        maxit = maxmium number of iterations
-%                default = 40
-%        isham, rsham: The Jacobian matrix is
-%                computed and factored after isham
-%                updates of x or whenever the ratio
-%                of successive l2 norms of the
-%                 nonlinear residual exceeds rsham.
+%           The Jacobian is computed and factored
+%           whenever the stepsize
+%           is reduced in the line search.
+%         - jdiff = 1: compute Jacobians with forward differences
+%         - jdiff = 0: a call to f will provide analytic Jacobians
+%           using the syntax [function,jacobian] = f(x)
+%         - defaults = [40, 1000, .5, 1]
+%         - nl, nu: lower and upper bandwidths of a banded Jacobian.
+%           If you include nl and nu in the parameter list,
+%           the Jacobian will be evaluated with a banded differencing
+%           scheme and stored as a sparse matrix.
 %
-%            isham = -1, rsham = .5 is the default
-%            isham =  1, rsham = 0 is Newton's method,
-%            isham = -1, rsham = 1 is the chord method,
-%            isham =  m, rsham = 1 is the Shamanskii method with
-%                        m steps per Jacobian evaluation
+% Returns:
+%     sol: solution
 %
-%                       The Jacobian is computed and factored
-%                       whenever the stepsize
-%                       is reduced in the line search.
+%     it_hist: array of iteration history, useful for tables and plots
+%         The two columns are the residual norm and
+%         number of step size reductions done in the line search.
 %
-%       jdiff = 1: compute Jacobians with forward differences
-%       jdiff = 0: a call to f will provide analytic Jacobians
-%                         using the syntax [function,jacobian] = f(x)
-%                 defaults = [40, 1000, .5, 1]
+%     ierr:
 %
-%       nl, nu: lower and upper bandwidths of a banded Jacobian.
-%               If you include nl and nu in the parameter list,
-%               the Jacobian will be evaluated with a banded differencing
-%               scheme and stored as a sparse matrix.
+%         - ierr = 0 upon successful termination
+%         - ierr = 1 if after maxit iterations
+%           the termination criterion is not satsified
+%         - ierr = 2 failure in the line search. The iteration
+%           is terminated if too many steplength reductions
+%           are taken.
 %
+%     x_hist: matrix of the entire interation history.
+%         The columns are the nonlinear iterates. This
+%         is useful for making movies, for example, but
+%         can consume way too much storage. This is an
+%         OPTIONAL argument. Storage is only allocated
+%         if x_hist is in the output argument list.
 %
+% Internal parameters:
 %
-% output:
-%    sol = solution
-%    it_hist = array of iteration history, useful for tables and plots
-%                The two columns are the residual norm and
-%                number of step size reductions done in the line search.
+% - debug = turns on/off iteration statistics display as
+%   the iteration progresses
 %
-%        ierr = 0 upon successful termination
-%        ierr = 1 if after maxit iterations
-%             the termination criterion is not satsified
-%        ierr = 2 failure in the line search. The iteration
-%             is terminated if too many steplength reductions
-%             are taken.
+% Example:
+%     Here is an example. The example computes pi as a root of sin(x)
+%     with Newton's method, forward difference derivatives,
+%     and plots the iteration history. Note that x_hist is not in
+%     the output list.
 %
-%    x_hist = matrix of the entire interation history.
-%             The columns are the nonlinear iterates. This
-%             is useful for making movies, for example, but
-%             can consume way too much storage. This is an
-%             OPTIONAL argument. Storage is only allocated
-%             if x_hist is in the output argument list.
+%     ::
 %
+%         x = 3; tol = [1.d-6, 1.d-6]; params = [40, 1, 0];
+%         [result, errs, ierr] = nsold(x, 'sin', tol, params);
+%         result
+%         semilogy(errs)
 %
-% internal parameter:
-%       debug = turns on/off iteration statistics display as
-%               the iteration progresses
-%
-% Here is an example. The example computes pi as a root of sin(x)
-% with Newton's method, forward difference derivatives,
-% and plots the iteration history. Note that x_hist is not in
-% the output list.
-%
-%
-%  x = 3; tol = [1.d-6, 1.d-6]; params = [40, 1, 0];
-%  [result, errs, ierr] = nsold(x, 'sin', tol, params);
-%  result
-%  semilogy(errs)
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 %
 %
 % Set the debug parameter, 1 turns display on, otherwise off.

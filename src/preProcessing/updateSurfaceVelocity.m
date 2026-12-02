@@ -1,7 +1,5 @@
 function [BSModels] = updateSurfaceVelocity(BSModels)
-% *************************************************************************************************************************************************************
 % Convert rotational speeds to linear velocities.
-% *************************************************************************************************************************************************************
 
 %% Convert velocity parameters to m/s
     BSModels.modelSpeeds.Uj = BSModels.modelSpeeds.Uj * BSModels.modelBearing.parametersBearing.bearingRadius * (2 * pi) / 60;
