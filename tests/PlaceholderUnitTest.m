@@ -1,4 +1,4 @@
-classdef (TestTags = {'Unit'}) UnitTest < matlab.unittest.TestCase
+classdef (TestTags = {'Unit'}) PlaceholderUnitTest < matlab.unittest.TestCase
     % UNITTEST Unit tests
 
     methods (Test)
