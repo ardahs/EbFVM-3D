@@ -3,3 +3,6 @@
 
 # Sphinx 
 docs/build
+
+# Benchmark case data for the regression tests
+tests/data/
