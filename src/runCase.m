@@ -1,0 +1,51 @@
+function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
+% *************************************************************************************************************************************************************
+%   RUNCASE:  Load and solve a 3D EbFVM simulation case without plotting the results
+%
+%   InfoSim = runCase(geometry, analysisType, toleranceError)
+%   InfoSim = runCase(..., DataFolder = folder)
+%
+%   Inputs:
+%       geometry       - 'Dimple', 'Herringbone' or 'SawTooth'
+%       analysisType   - 'Isothermal' or 'Thermal'
+%       toleranceError - convergence tolerance of the coupled iterative procedure
+%       DataFolder     - folder containing the case MAT-file (default: current folder)
+%
+%   Output:
+%       InfoSim - simulation structure containing model data and results
+% *************************************************************************************************************************************************************
+
+    arguments
+        geometry
+        analysisType
+        toleranceError (1,1) double
+        options.DataFolder {mustBeTextScalar, mustBeFolder} = pwd
+    end
+
+%% Load simulation case from the data folder
+    originalFolder = cd(options.DataFolder);
+    restoreFolder  = onCleanup(@() cd(originalFolder));
+    InfoSim = initialiseCase(geometry, analysisType, toleranceError);
+    clear restoreFolder
+
+%% Start simulation
+    ticSimulation = tic;
+    fprintf(' \n');
+    fprintf('***************************************************  R U N   S I M U L A T I O N  **************************************************\n');
+    fprintf('* Geometry Type       : %s\n', geometry);
+    fprintf('* Analysis Type       : %s\n', analysisType);
+    fprintf('************************************************************************************************************************************\n');
+    fprintf(' \n');
+
+%% Precompute paramters
+    InfoSim = PrecomputeFields(InfoSim);
+
+%% Initialise analysis
+    InfoSim = selectModeAnalysis(InfoSim);
+
+%% End simulation
+    tElapsed = toc(ticSimulation);
+    fprintf('     END SIMULATION  -  Time elapsed: %s s \n', num2str(tElapsed));
+    fprintf('******************************************************************************* \n');
+
+end % *** END FUNCTION % **************************************************************************************************************************************
