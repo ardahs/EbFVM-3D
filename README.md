@@ -140,5 +140,3 @@ The documentation is built with [Sphinx](https://www.sphinx-doc.org/) and the so
    ```
 
 4. Open `docs/build/html/index.html` in your browser.
-
-To remove previously built files, run `make clean` from the `docs/` directory.
