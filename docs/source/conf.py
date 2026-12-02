@@ -31,4 +31,4 @@ matlab_src_dir = Path(__file__).resolve().parents[2] / "src"
 # matlab_keep_package_prefix = False # hide the '+' prefix in rendered output
 matlab_show_property_specs = True  # raw arguments-block validators (size/class constraints) displayed alongside the docstring-derived types
 
-html_theme = "alabaster"  # matches the Read the Docs look & feel
+html_theme = "sphinx_rtd_theme"  # matches the Read the Docs look & feel
