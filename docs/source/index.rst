@@ -21,5 +21,6 @@ and to extend the framework to new geometries and applications.
    getting_started
    custom_geometry
    extending
+   api/index
    references
    development
