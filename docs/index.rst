@@ -1,16 +1,25 @@
-.. EbFVM-3D documentation master file, created by
-   sphinx-quickstart on Tue Dec  1 13:42:03 2026.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
-
 EbFVM-3D documentation
 ======================
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
+This repository contains the MATLAB implementation of a three-dimensional
+Element-based Finite Volume Method (EbFVM) for the simulation of interfacial
+transport problems on unstructured meshes.
+
+The framework is developed for the modelling of heterogeneous interfaces and is
+particularly well suited to coupled transport problems in complex domains. In its
+current form, the code is configured for lubrication simulations in misaligned
+journal bearings, with support for both 2D isothermal and 3D thermal analyses.
+
+It includes the core solver, benchmark cases, and reference material required to
+reproduce the results reported in the manuscript and to extend the framework to
+new geometries and applications.
 
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
 
+   getting_started
+   custom_geometry
+   extending
+   references
+   development
