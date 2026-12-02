@@ -1,7 +1,5 @@
 function [BSGridCFD_2D, BSGridCFD_3D] = Energy_EbFVM(BSModels, BSGridCFD_2D, BSGridCFD_3D)
-% *************************************************************************************************************************************************************
 % Solve the thermal problem of a general rigid misaligned journal bearing
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     Nz   = BSGridCFD_3D.ExtrusionNodes.ZNodesFluid;

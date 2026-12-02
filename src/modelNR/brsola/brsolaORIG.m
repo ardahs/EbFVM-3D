@@ -1,56 +1,56 @@
 function [sol, it_hist, ierr, x_hist] = brsola(x,f,tol, parms)
-% BRSOLA  Broyden's Method solver, globally convergent
-%          solver for f(x) = 0, Armijo rule, one vector storage
+% Broyden's Method solver, globally convergent
 %
-% C. T. Kelley, April 1, 2003
+% solver for f(x) = 0, Armijo rule, one vector storage
 %
-% This code comes with no guarantee or warranty of any kind.
+% Args:
+%     x: initial iterate
+%     f: function
+%     tol: [atol, rtol] relative/absolute
+%         error tolerances for the nonlinear iteration
+%     parms: [maxit, maxdim]
 %
-% function [sol, it_hist, ierr, x_hist] = brsola.m(x,f,tol,parms)
+%         - maxit = maxmium number of nonlinear iterations
+%           default = 40
+%         - maxdim = maximum number of Broyden iterations
+%           before restart, so maxdim-1 vectors are
+%           stored
+%           default = 40
 %
-% inputs:
-%        initial iterate = x
-%        function = f
-%        tol = [atol, rtol] relative/absolute
-%            error tolerances for the nonlinear iteration
-%        parms = [maxit, maxdim]
-%            maxit = maxmium number of nonlinear iterations
-%                default = 40
-%            maxdim = maximum number of Broyden iterations
-%                before restart, so maxdim-1 vectors are 
-%                stored
-%                default = 40
+% Returns:
+%     sol: solution
 %
-% output:
-%        sol = solution
-%        it_hist(maxit,3) = l2 norms of nonlinear residuals
-%            for the iteration, number function evaluations,
-%            and number of steplength reductions
-%        ierr = 0 upon successful termination
-%        ierr = 1 if after maxit iterations
-%             the termination criterion is not satsified.
-%        ierr = 2 failure in the line search. The iteration
-%             is terminated if too many steplength reductions
-%             are taken.
+%     it_hist(maxit,3): l2 norms of nonlinear residuals
+%         for the iteration, number function evaluations,
+%         and number of steplength reductions
 %
-%    x_hist = matrix of the entire interation history.
-%             The columns are the nonlinear iterates. This
-%             is useful for making movies, for example, but
-%             can consume way too much storage. This is an
-%             OPTIONAL argument. Storage is only allocated
-%             if x_hist is in the output argument list.
+%     ierr:
 %
+%         - ierr = 0 upon successful termination
+%         - ierr = 1 if after maxit iterations
+%           the termination criterion is not satsified.
+%         - ierr = 2 failure in the line search. The iteration
+%           is terminated if too many steplength reductions
+%           are taken.
 %
-% internal parameter:
-%       debug = turns on/off iteration statistics display as
-%               the iteration progresses
+%     x_hist: matrix of the entire interation history.
+%         The columns are the nonlinear iterates. This
+%         is useful for making movies, for example, but
+%         can consume way too much storage. This is an
+%         OPTIONAL argument. Storage is only allocated
+%         if x_hist is in the output argument list.
 %
-%       alpha = 1.d-4, parameter to measure sufficient decrease
+% Internal parameters:
 %
-%       maxarm = 10, maximum number of steplength reductions before
-%                    failure is reported
+% - debug = turns on/off iteration statistics display as
+%   the iteration progresses
+% - alpha = 1.d-4, parameter to measure sufficient decrease
+% - maxarm = 10, maximum number of steplength reductions before
+%   failure is reported
+%
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
-%
 % set the debug parameter, 1 turns display on, otherwise off
 %
 debug=0;

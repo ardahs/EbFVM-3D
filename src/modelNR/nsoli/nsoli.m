@@ -1,20 +1,20 @@
 function [problem] = nsoli(problem)
-% Function  : Newton-Krylov solver, nonlinear global solver (see item 3)
-%             Inexact-Newton-Armijo iteration
-%             Eisenstat-Walker forcing term
-%             Parabolic line search via three point interpolation
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Newton-Krylov solver, nonlinear global solver (see item 3)
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
+% - Inexact-Newton-Armijo iteration
+% - Eisenstat-Walker forcing term
+% - Parabolic line search via three point interpolation
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	problem ........... updated data structure with the problem definition
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 27, 2001
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Args:
+%     problem: data structure with the problem definition
+%
+% Returns:
+%     problem: updated data structure with the problem definition
+%
+% Note:
+%     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
 
 %% Update output
     problem.output.iterHist(problem.auxiliar.iteration+1,:) = [problem.auxiliar.iteration, problem.auxiliar.funcEval, problem.auxiliar.fnrm, 0];

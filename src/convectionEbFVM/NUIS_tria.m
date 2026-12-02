@@ -1,18 +1,17 @@
 function [AC] = NUIS_tria(qC)
-% *************************************************************************************************************************************************************
 % Calculate convective matrix considering the Nodal Upwind Scheme (NUIS)
 % used into the EbFVM discretisation for linear triangular prism elements
-% 
-% Integration point to SCV connectivity
-%   ip_mapping(ip,:) = [donor_SCV, receiver_SCV] for positive flux at ip
 %
-%   SCV1: Inflow from pI3     ; Outflow through pI1 and pI7
-%   SCV2: Inflow from pI1     ; Outflow through pI2 and pI8
-%   SCV3: Inflow from pI2     ; Outflow through pI3 and pI9
-%   SCV4: Inflow from pI6, pI7; Outflow through pI4
-%   SCV5: Inflow from pI4, pI8; Outflow through pI5
-%   SCV6: Inflow from pI5, pI9; Outflow through pI6
-% *************************************************************************************************************************************************************
+% Integration point to SCV connectivity::
+%
+%     ip_mapping(ip,:) = [donor_SCV, receiver_SCV] for positive flux at ip
+%
+%     SCV1: Inflow from pI3     ; Outflow through pI1 and pI7
+%     SCV2: Inflow from pI1     ; Outflow through pI2 and pI8
+%     SCV3: Inflow from pI2     ; Outflow through pI3 and pI9
+%     SCV4: Inflow from pI6, pI7; Outflow through pI4
+%     SCV5: Inflow from pI4, pI8; Outflow through pI5
+%     SCV6: Inflow from pI5, pI9; Outflow through pI6
 
 %% Validate input
     if ~isnumeric(qC) || numel(qC) ~= 9
@@ -50,5 +49,5 @@ function [AC] = NUIS_tria(qC)
         AC(donor,    donor) = AC(donor,    donor) - flux;
         AC(receiver, donor) = AC(receiver, donor) + flux;
     end
-    
+
 end % *** END FUNCTION % **************************************************************************************************************************************

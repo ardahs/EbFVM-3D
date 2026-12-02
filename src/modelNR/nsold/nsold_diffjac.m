@@ -1,16 +1,11 @@
 function [jac, funcEval] = nsold_diffjac(problem, xc, fc, funcEval)
-% Function  : Compute a forward difference dense Jacobian f'(xc), 
-%             return lu factors
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Compute a forward difference dense Jacobian f'(xc),
+% return lu factors
 %
-% *** INPUTS **************************************************************************************************************************************************
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 27, 2001
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Note:
+%     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
 
 %% Auxiliar and initilize variables
     n   = problem.auxiliar.n;

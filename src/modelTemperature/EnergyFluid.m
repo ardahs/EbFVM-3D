@@ -1,7 +1,5 @@
 function [gridCFDNodes_3D] = EnergyFluid(gridCFDNodes_2D, gridCFDNodes_3D, BSModels, Nz, BSGridCFD_3D)
-% *************************************************************************************************************************************************************
 % Calculate diffusive and convective transport matrices of the thermal energy equation
-% *************************************************************************************************************************************************************
 
 %% Initialise pre-computation
     numNodes            = size(gridCFDNodes_3D.coords, 1);

@@ -1,16 +1,15 @@
 function [] = PostProcessing(InfoSim)
-% *************************************************************************************************************************************************************
 % Post-process and visualise solution fields
 %
 % This routine extracts the main 2D and mid-plane 3D solution variables,
 % rescales them to physical units, and plots them over the computational domain
 %
 % Fields displayed:
-%   1. Film thickness
-%   2. Hydrodynamic pressure
-%   3. Mid-plane fluid temperature
-%   4. Lubricant fraction
-% *************************************************************************************************************************************************************
+%
+% 1. Film thickness
+% 2. Hydrodynamic pressure
+% 3. Mid-plane fluid temperature
+% 4. Lubricant fraction
 
 %% Red-white-blue colormap
     cmap = [

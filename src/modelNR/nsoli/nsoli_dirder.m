@@ -1,21 +1,20 @@
 function [z, funcEval] = nsoli_dirder(problem, xc, w, fc, funcEval)
-% Function  : Compute a finite difference directional derivative ( approximate f'(xc)w )
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Compute a finite difference directional derivative ( approximate f'(xc)w )
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
-%   xc ................ current point solution
-%   w ................. direction
-%   fc ................ current function solution
-% 	funcEval .......... function evaluation count
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	funcEval .......... updated function evaluation count
+% Args:
+%     problem: data structure with the problem definition
+%     xc: current point solution
+%     w: direction
+%     fc: current function solution
+%     funcEval: function evaluation count
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Returns:
+%     funcEval: updated function evaluation count
+%
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Internal control parameters
     epsnew   = problem.options.FinDiffRelStep;

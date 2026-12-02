@@ -1,19 +1,19 @@
 function [problem] = nsoli_dkrylov(problem)
-% Function  : Krylov linear equation solver for use in nsoli (see item 3.1)
-%             Note that for Newton-GMRES we incorporate any preconditioning
-%             into the function routine.
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Krylov linear equation solver for use in nsoli (see item 3.1)
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
+% Note that for Newton-GMRES we incorporate any preconditioning
+% into the function routine.
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	problem ........... updated data structure with the problem definition
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Args:
+%     problem: data structure with the problem definition
+%
+% Returns:
+%     problem: updated data structure with the problem definition
+%
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Auxiliar parameters
     itc      = problem.auxiliar.iteration;

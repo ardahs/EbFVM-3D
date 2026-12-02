@@ -1,12 +1,8 @@
 function [options] = nsold_createOptions()
-% Function  : Create structure collecting standard options for nsold algorithm
+% Create structure collecting standard options for nsold algorithm
 %
-% *** INPUTS **************************************************************************************************************************************************
-%
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	options ........... data structure with standard options for nsold algorithm
-%
-% *************************************************************************************************************************************************************
+% Returns:
+%     options: data structure with standard options for nsold algorithm
 
 %% General options
     options.Algorithm = 'newton-direct';

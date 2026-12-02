@@ -1,7 +1,5 @@
 function [modelBearing] = Hydrodynamic_ForcesNormal(modelBearing, BSGridCFD_2D)
-% *************************************************************************************************************************************************************
 % Calculate hydrodynamic normal forces
-% *************************************************************************************************************************************************************
 
 %% Calculation inputs
 	alfab = modelBearing.calculationInputs.alfab;

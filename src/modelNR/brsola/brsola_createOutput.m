@@ -1,13 +1,11 @@
 function [problem] = brsola_createOutput(problem)
-% Function  : Create structure collecting outputs for nsold algorithm
+% Create structure collecting outputs for nsold algorithm
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
+% Args:
+%     problem: data structure with the problem definition
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	problem ........... updated data structure with the problem definition
-%
-% *************************************************************************************************************************************************************
+% Returns:
+%     problem: updated data structure with the problem definition
 
 %% Define further problem variables
     n     = length(problem.x0);
