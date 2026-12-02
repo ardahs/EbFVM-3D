@@ -1,17 +1,16 @@
 function [problem] = brsola_jbroyden(problem)
-% Function  : Compute iteration step using Broyden's formulation
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Compute iteration step using Broyden's formulation
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	problem ........... updated data structure with the problem definition
+% Args:
+%     problem: data structure with the problem definition
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Returns:
+%     problem: updated data structure with the problem definition
+%
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Auxiliar variables
     itc         = problem.auxiliar.iteration;

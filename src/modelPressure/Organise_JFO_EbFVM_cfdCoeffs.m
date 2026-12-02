@@ -1,9 +1,7 @@
 function [BSGridCFD_2D] = Organise_JFO_EbFVM_cfdCoeffs(BSModels, BSGridCFD_2D)
-% *************************************************************************************************************************************************************
 % Calculate and assembly coefficients matrices for the solution of the
 % generalised Reynolds equation with JFO cavitation model using the
 % Element-based Finite Volume
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     df_p    = BSModels.modelBearing.dimensionless.df_p_GRE;

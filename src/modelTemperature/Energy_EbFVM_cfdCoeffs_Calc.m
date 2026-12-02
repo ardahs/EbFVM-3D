@@ -1,8 +1,6 @@
 function [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, pointers2CFDMatrix, sD, sC, sNS, sT)
-% *************************************************************************************************************************************************************
 % Calculate 3D element coefficients of thermal energy equation with
 % discretised using Element-based Finite Volume
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     [numElements, numNodesPerElement] = size(nodesConnec);

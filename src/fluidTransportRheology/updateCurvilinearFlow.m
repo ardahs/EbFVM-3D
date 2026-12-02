@@ -1,7 +1,5 @@
 function [BSGridCFD_3D] = updateCurvilinearFlow(BSGridCFD_2D, BSGridCFD_3D, BSModels)
-% *************************************************************************************************************************************************************
 % Update local kinematic of the lubricant film in curvilinear grid
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     coords  = BSGridCFD_3D.nodes.coords;

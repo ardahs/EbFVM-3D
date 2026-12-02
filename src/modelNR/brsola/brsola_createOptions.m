@@ -1,12 +1,8 @@
 function [options] = brsola_createOptions()
-% Function  : Create structure collecting standard options for brsola algorithm
+% Create structure collecting standard options for brsola algorithm
 %
-% *** INPUTS **************************************************************************************************************************************************
-%
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	options ........... data structure with standard options for brsola algorithm
-%
-% *************************************************************************************************************************************************************
+% Returns:
+%     options: data structure with standard options for brsola algorithm
 
 %% General options
     options.Algorithm = 'newton-broyden';

@@ -1,15 +1,10 @@
 function [z, funcEval] = nsold_dirder(problem, xc, w, fc, funcEval)
-% Function  : Compute a finite difference directional derivative
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Compute a finite difference directional derivative
 %
-% *** INPUTS **************************************************************************************************************************************************
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 27, 2001
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Note:
+%     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
 
 %% Internal control parameters
     epsnew   = problem.options.FinDiffRelStep;

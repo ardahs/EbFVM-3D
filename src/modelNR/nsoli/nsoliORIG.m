@@ -1,6 +1,7 @@
 function [sol, it_hist, ierr, x_hist] = nsoli(x,f,tol, parms)
-% NSOLI  Newton-Krylov solver, globally convergent 
-%        solver for f(x) = 0
+% Newton-Krylov solver, globally convergent
+%
+% solver for f(x) = 0
 %
 % Inexact-Newton-Armijo iteration
 %
@@ -8,76 +9,71 @@ function [sol, it_hist, ierr, x_hist] = nsoli(x,f,tol, parms)
 %
 % Parabolic line search via three point interpolation.
 %
-% C. T. Kelley, April 27, 2001
+% Args:
+%     x: initial iterate
+%     f: function
+%     tol: [atol, rtol] relative/absolute
+%         error tolerances for the nonlinear iteration
+%     parms: [maxit, maxitl, etamax, lmeth, restart_limit]
 %
-% This code comes with no guarantee or warranty of any kind.
+%         - maxit = maxmium number of nonlinear iterations
+%           default = 40
+%         - maxitl = maximum number of inner iterations before restart
+%           in GMRES(m), m = maxitl
+%           default = 40
 %
-% function [sol, it_hist, ierr, x_hist] = nsoli(x,f,tol,parms)
+%           For iterative methods other than GMRES(m) maxitl
+%           is the upper bound on linear iterations.
+%         - ``|etamax|`` = Maximum error tolerance for residual in inner
+%           iteration. The inner iteration terminates
+%           when the relative linear residual is
+%           smaller than ``eta*| F(x_c) |``. eta is determined
+%           by the modified Eisenstat-Walker formula if etamax > 0.
+%           If etamax < 0, then eta = ``|etamax|`` for the entire
+%           iteration.
+%           default: etamax = .9
+%         - lmeth = choice of linear iterative method
+%           1 (GMRES), 2 GMRES(m),
+%           3 (BICGSTAB), 4 (TFQMR)
+%           default = 1 (GMRES, no restarts)
+%         - restart_limit = max number of restarts for GMRES if
+%           lmeth = 2
+%           default = 20
 %
-% inputs:
-%        initial iterate = x
-%        function = f
-%        tol = [atol, rtol] relative/absolute
-%            error tolerances for the nonlinear iteration
-%        parms = [maxit, maxitl, etamax, lmeth, restart_limit]
-%            maxit = maxmium number of nonlinear iterations
-%                default = 40
-%            maxitl = maximum number of inner iterations before restart
-%                in GMRES(m), m = maxitl 
-%                default = 40
-%                
-%                For iterative methods other than GMRES(m) maxitl
-%                is the upper bound on linear iterations.
+% Returns:
+%     sol: solution
 %
-%            |etamax| = Maximum error tolerance for residual in inner
-%                iteration. The inner iteration terminates
-%                when the relative linear residual is
-%                smaller than eta*| F(x_c) |. eta is determined
-%                by the modified Eisenstat-Walker formula if etamax > 0.
-%                If etamax < 0, then eta = |etamax| for the entire
-%                iteration.
-%                default: etamax = .9
+%     it_hist(maxit,3): l2 norms of nonlinear residuals
+%         for the iteration, number of function evaluations,
+%         and number of steplength reductions
 %
-%            lmeth = choice of linear iterative method
-%                    1 (GMRES), 2 GMRES(m), 
-%                    3 (BICGSTAB), 4 (TFQMR)
-%                 default = 1 (GMRES, no restarts)
+%     ierr:
 %
-%            restart_limit = max number of restarts for GMRES if
-%                    lmeth = 2
-%                  default = 20
+%         - ierr = 0 upon successful termination
+%         - ierr = 1 if after maxit iterations
+%           the termination criterion is not satsified
+%         - ierr = 2 failure in the line search. The iteration
+%           is terminated if too many steplength reductions
+%           are taken.
 %
-% output:
-%        sol = solution
-%        it_hist(maxit,3) = l2 norms of nonlinear residuals
-%            for the iteration, number of function evaluations,
-%            and number of steplength reductions
-%        ierr = 0 upon successful termination
-%        ierr = 1 if after maxit iterations
-%             the termination criterion is not satsified
-%        ierr = 2 failure in the line search. The iteration
-%             is terminated if too many steplength reductions
-%             are taken.
+%     x_hist: matrix of the entire interation history.
+%         The columns are the nonlinear iterates. This
+%         is useful for making movies, for example, but
+%         can consume way too much storage. This is an
+%         OPTIONAL argument. Storage is only allocated
+%         if x_hist is in the output argument list.
 %
-%    x_hist = matrix of the entire interation history.
-%             The columns are the nonlinear iterates. This
-%             is useful for making movies, for example, but
-%             can consume way too much storage. This is an
-%             OPTIONAL argument. Storage is only allocated
-%             if x_hist is in the output argument list.
+% Internal parameters:
 %
+% - debug = turns on/off iteration statistics display as
+%   the iteration progresses
+% - alpha = 1.d-4, parameter to measure sufficient decrease
+% - sigma0 = .1, sigma1 = .5, safeguarding bounds for the linesearch
+% - maxarm = 20, maximum number of steplength reductions before
+%   failure is reported
 %
-%
-% internal parameters:
-%       debug = turns on/off iteration statistics display as
-%               the iteration progresses
-%
-%       alpha = 1.d-4, parameter to measure sufficient decrease
-%
-%       sigma0 = .1, sigma1 = .5, safeguarding bounds for the linesearch
-%
-%       maxarm = 20, maximum number of steplength reductions before
-%                    failure is reported
+% Note:
+%     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
 %
 %
 %

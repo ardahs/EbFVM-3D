@@ -1,22 +1,19 @@
 function [AC] = NUIS_hexa(qC)
-% *************************************************************************************************************************************************************
 % Calculate convective matrix considering the Nodal Upwind Scheme (NUIS)
 % used into the EbFVM discretisation for linear hexahedral elements
-% 
-% Integration point to SCV connectivity
-%   ip_mapping(ip,:) = [donor_SCV, receiver_SCV] for positive flux at ip
 %
-%   ip_mapping(ip,:) = [donor_SCV, receiver_SCV] for positive flux at ip
+% Integration point to SCV connectivity::
 %
-%   SCV1: Inflow from pI4      ; Outflow through pI1  and pI9
-%   SCV2: Inflow from pI1      ; Outflow through pI2  and pI10
-%   SCV3: Inflow from pI2      ; Outflow through pI3  and pI11
-%   SCV4: Inflow from pI3      ; Outflow through pI4  and pI12
-%   SCV5: Inflow from pI8, pI9 ; Outflow through pI5
-%   SCV6: Inflow from pI5, pI10; Outflow through pI6
-%   SCV7: Inflow from pI6, pI11; Outflow through pI7
-%   SCV8: Inflow from pI7, pI12; Outflow through pI8
-% *************************************************************************************************************************************************************
+%     ip_mapping(ip,:) = [donor_SCV, receiver_SCV] for positive flux at ip
+%
+%     SCV1: Inflow from pI4      ; Outflow through pI1  and pI9
+%     SCV2: Inflow from pI1      ; Outflow through pI2  and pI10
+%     SCV3: Inflow from pI2      ; Outflow through pI3  and pI11
+%     SCV4: Inflow from pI3      ; Outflow through pI4  and pI12
+%     SCV5: Inflow from pI8, pI9 ; Outflow through pI5
+%     SCV6: Inflow from pI5, pI10; Outflow through pI6
+%     SCV7: Inflow from pI6, pI11; Outflow through pI7
+%     SCV8: Inflow from pI7, pI12; Outflow through pI8
 
 %% Validate input
     if ~isnumeric(qC) || numel(qC) ~= 12
@@ -57,5 +54,5 @@ function [AC] = NUIS_hexa(qC)
         AC(donor,    donor) = AC(donor,    donor) - flux;
         AC(receiver, donor) = AC(receiver, donor) + flux;
     end
-    
+
 end % *** END FUNCTION % **************************************************************************************************************************************

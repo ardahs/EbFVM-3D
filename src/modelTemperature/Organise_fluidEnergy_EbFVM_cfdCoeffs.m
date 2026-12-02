@@ -1,8 +1,6 @@
 function [BSGridCFD_3D] = Organise_fluidEnergy_EbFVM_cfdCoeffs(BSGridCFD_3D, BSModels)
-% *************************************************************************************************************************************************************
 % Calculate and assembly coefficients matrices for the solution of the
 % three-dimensional energy equation using the Element-based Finite Volume
-% *************************************************************************************************************************************************************
 
 %% Auxilary variables
     df_T = BSModels.modelThermal.T_supply;

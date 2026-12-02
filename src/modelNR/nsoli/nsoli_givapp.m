@@ -1,16 +1,10 @@
 function [vrot] = nsoli_givapp(c, s, vin, k)
-% *************************************************************************************************************************************************************
-% Function  : Apply a sequence of k Givens rotations, used within gmres codes
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Apply a sequence of k Givens rotations, used within gmres codes
 %
-% *** INPUTS **************************************************************************************************************************************************
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
     vrot = vin;
     for i = 1:k

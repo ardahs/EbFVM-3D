@@ -1,7 +1,5 @@
 function [BSGridCFD_2D, BSGridCFD_3D] = lubricantFilmThickness(BSGridCFD_2D, BSGridCFD_3D, BSModels)
-% *************************************************************************************************************************************************************
 % Update the lubricant film thickness due to misalignment of journal bearing
-% *************************************************************************************************************************************************************
 
 %% Auxiliar variables
     alfab      = BSModels.modelBearing.calculationInputs.alfab;

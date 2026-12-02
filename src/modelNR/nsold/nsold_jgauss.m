@@ -1,15 +1,10 @@
 function [problem] = nsold_jgauss(problem)
-% Function  : Evaluate and factor the Jacobian with Gaussian Elimination
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Evaluate and factor the Jacobian with Gaussian Elimination
 %
-% *** INPUTS **************************************************************************************************************************************************
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Auxiliar parameters
     itc      = problem.auxiliar.iteration;

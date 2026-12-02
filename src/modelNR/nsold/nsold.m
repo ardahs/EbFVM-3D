@@ -1,20 +1,20 @@
 function [problem] = nsold(problem)
-% Function  : Newton-Armijo nonlinear solver
-%             Factor Jacobians with Gaussian Elimination
-%             Hybrid of Newton, Shamanskii, Chord
-%             Parabolic line search via three point interpolation
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method, see item 2)
+% Newton-Armijo nonlinear solver
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
+% - Factor Jacobians with Gaussian Elimination
+% - Hybrid of Newton, Shamanskii, Chord
+% - Parabolic line search via three point interpolation
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	problem ........... updated data structure with the problem definition
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method, see item 2)
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 27, 2001
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Args:
+%     problem: data structure with the problem definition
+%
+% Returns:
+%     problem: updated data structure with the problem definition
+%
+% Note:
+%     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
 
 %% Update problem.output
     problem.output.jacobian                                 = problem.auxiliar.jac;
@@ -58,4 +58,4 @@ function [problem] = nsold(problem)
     fprintf('\n');
         
 end % *** END FUNCTION % **************************************************************************************************************************************
-    
+    

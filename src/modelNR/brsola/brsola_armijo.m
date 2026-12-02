@@ -1,17 +1,16 @@
 function [problem] = brsola_armijo(problem)
-% Function  : Compute the step length with the three point parabolic model
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Compute the step length with the three point parabolic model
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-% 	problem ........... updated data structure with the problem definition
+% Args:
+%     problem: data structure with the problem definition
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Returns:
+%     problem: updated data structure with the problem definition
+%
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Auxilar variables
     xc          = problem.auxiliar.xc;

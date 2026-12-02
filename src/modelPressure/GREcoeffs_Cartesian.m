@@ -1,7 +1,5 @@
 function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_2D, BSGridCFD_3D)
-% *************************************************************************************************************************************************************
 % Calaculate GRE coefficients (Generalised Reynolds Equation) in cartesian coordinates
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     coords_2D    = BSGridCFD_2D.nodes.coords;

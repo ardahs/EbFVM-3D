@@ -1,15 +1,10 @@
 function [jac, funcEval] = nsold_bandjac(problem, xc, fc, funcEval)
-% Function  : Compute a banded Jacobian f'(xc) by forward differeneces
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Compute a banded Jacobian f'(xc) by forward differeneces
 %
-% *** INPUTS **************************************************************************************************************************************************
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 27, 2001
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Note:
+%     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
 
 %% Internal control parameters
     epsnew = problem.options.FinDiffRelStep;

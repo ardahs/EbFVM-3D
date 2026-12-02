@@ -1,7 +1,5 @@
 function [BSGridCFD_3D] = updateCartesianFlow(BSGridCFD_2D, BSGridCFD_3D, BSModels)
-% *************************************************************************************************************************************************************
 % Update local kinematic of the lubricant film in cartesian grid
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     pB     = BSModels.modelBearing.parametersBearing;

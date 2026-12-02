@@ -1,8 +1,6 @@
 function [Ap, Atheta, B] = JFO_EbFVM_cfdCoeffs_Calc(Ap, Atheta, B, nodesConnec, BD, BC, BS, pointers2CFDMatrix, sD, sC, sTS, sNS, sT, thetaHydroPrev)
-% *************************************************************************************************************************************************************
 % Calculate 2D element coefficients of generalised Reynolds equation with
 % JFO cavitation model discretised using Element-based Finite Volume
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     [numElements, numNodesPerElement] = size(nodesConnec);

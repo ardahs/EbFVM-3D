@@ -1,16 +1,10 @@
 function [problem] = nsoli_eisewal(problem)
-% *************************************************************************************************************************************************************
-% Function  : Adjust eta as per Eisenstat-Walker
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Adjust eta as per Eisenstat-Walker
 %
-% *** INPUTS **************************************************************************************************************************************************
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Auxilar variables
     fnrmo    = problem.auxiliar.fnrmo;

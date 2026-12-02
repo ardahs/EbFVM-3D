@@ -1,23 +1,21 @@
 function [lambdap] = nsoli_parab3p(problem, lambdac, lambdam, ff0, ffc, ffm)
-% *************************************************************************************************************************************************************
-% Function  : Apply three-point safeguarded parabolic model for a line search (see item 1.6)
-%             (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+% Apply three-point safeguarded parabolic model for a line search (see item 1.6)
 %
-% *** INPUTS **************************************************************************************************************************************************
-% 	problem ........... data structure with the problem definition
-%   lambdac ........... current steplength
-%   lambdam ........... previous steplength
-%   ff0 ............... value of \| F(x_c) \|^2
-%   ffc ............... value of \| F(x_c + \lambdac d) \|^2
-%   ffm ............... value of \| F(x_c + \lambdam d) \|^2
+% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
 %
-% *** OUTPUTS *************************************************************************************************************************************************
-%   lambdap ........... new value of lambda given parabolic model
+% Args:
+%     problem: data structure with the problem definition
+%     lambdac: current steplength
+%     lambdam: previous steplength
+%     ff0: value of ``\| F(x_c) \|^2``
+%     ffc: value of ``\| F(x_c + \lambdac d) \|^2``
+%     ffm: value of ``\| F(x_c + \lambdam d) \|^2``
 %
-% *************************************************************************************************************************************************************
-% C. T. Kelley, April 1, 2003
-% This code comes with no guarantee or warranty of any kind.
-% *************************************************************************************************************************************************************
+% Returns:
+%     lambdap: new value of lambda given parabolic model
+%
+% Note:
+%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
 %% Internal control parameters
     sigma0 = problem.options.sigma0;

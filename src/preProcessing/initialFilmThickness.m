@@ -1,8 +1,6 @@
 function [BSGridCFD_2D, BSGridCFD_3D] = initialFilmThickness(BSGridCFD_2D, BSGridCFD_3D, BSModels)
-% *************************************************************************************************************************************************************
 % Compute the local lubricant film geometry
 % and extrude the 2D grid into a dimensionless 3D fluid mesh.
-% *************************************************************************************************************************************************************
 
 %% Auxiliary variables
     alfab      = BSModels.modelBearing.calculationInputs.alfab;
