@@ -12,12 +12,15 @@ reStructuredText:
   runtime and reproducibility
 - ``custom_geometry.rst``: mesh generation and geometry input
 - ``extending.rst``: transient extensions and performance optimisation
+- ``api/``: API reference generated with autodoc, one page per folder in ``src/``
+  (add a new page and list it in ``api/index.rst`` when adding a folder)
 - ``references.rst``: related publications and contact
 - ``development.rst``: this page
 - ``conf.py``: Sphinx configuration
 
 New pages must be added to the ``toctree`` in ``index.rst``. MATLAB sources in
-``src/`` are picked up through ``sphinxcontrib-matlabdomain``.
+``src/`` are picked up through ``sphinxcontrib-matlabdomain``; the header comment
+of each routine is used as its documentation, unprocessed.
 
 Building the documentation locally
 ----------------------------------
