@@ -11,8 +11,8 @@ current form, the code is configured for lubrication simulations in misaligned
 journal bearings, with support for both 2D isothermal and 3D thermal analyses.
 
 It includes the core solver, benchmark cases, and reference material required to
-reproduce the results reported in the manuscript and to extend the framework to
-new geometries and applications.
+reproduce the results `reported in the manuscript <https://doi.org/10.5281/zenodo.19432407>`_
+and to extend the framework to new geometries and applications.
 
 .. toctree::
    :maxdepth: 2
