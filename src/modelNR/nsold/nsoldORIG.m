@@ -39,27 +39,29 @@ function [sol, it_hist, ierr, x_hist] = nsold(x,f,tol,parms)
 %           scheme and stored as a sparse matrix.
 %
 % Returns:
-%     sol: solution
+%     The outputs, in order.
 %
-%     it_hist: array of iteration history, useful for tables and plots
-%         The two columns are the residual norm and
-%         number of step size reductions done in the line search.
+%     - sol: solution
 %
-%     ierr:
+%     - it_hist: array of iteration history, useful for tables and plots
+%       The two columns are the residual norm and
+%       number of step size reductions done in the line search.
 %
-%         - ierr = 0 upon successful termination
-%         - ierr = 1 if after maxit iterations
-%           the termination criterion is not satsified
-%         - ierr = 2 failure in the line search. The iteration
-%           is terminated if too many steplength reductions
-%           are taken.
+%     - ierr:
 %
-%     x_hist: matrix of the entire interation history.
-%         The columns are the nonlinear iterates. This
-%         is useful for making movies, for example, but
-%         can consume way too much storage. This is an
-%         OPTIONAL argument. Storage is only allocated
-%         if x_hist is in the output argument list.
+%       - ierr = 0 upon successful termination
+%       - ierr = 1 if after maxit iterations
+%         the termination criterion is not satsified
+%       - ierr = 2 failure in the line search. The iteration
+%         is terminated if too many steplength reductions
+%         are taken.
+%
+%     - x_hist: matrix of the entire interation history.
+%       The columns are the nonlinear iterates. This
+%       is useful for making movies, for example, but
+%       can consume way too much storage. This is an
+%       OPTIONAL argument. Storage is only allocated
+%       if x_hist is in the output argument list.
 %
 % Internal parameters:
 %
