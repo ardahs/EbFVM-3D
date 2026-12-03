@@ -3,7 +3,7 @@
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
-import os
+from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
@@ -22,8 +22,8 @@ extensions = [
 # Treat MATLAB as the default domain so you don't need the "mat:" prefix
 primary_domain = "mat"
 
-# Path to the root of your MATLAB source tree (absolute or relative to docs/)
-matlab_src_dir = os.path.abspath("../src")
+# Path to the root of your MATLAB source tree (absolute or relative to this file)
+matlab_src_dir = Path(__file__).resolve().parents[2] / "src"
 
 # Optional style tweaks (uncomment as desired)
 # matlab_short_links = True          # cleaner MATLAB-like names e.g. ClassA vs mypkg.ClassA

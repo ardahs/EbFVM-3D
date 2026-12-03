@@ -21,7 +21,7 @@ Computer Methods in Applied Mechanics and Engineering (2026) <br>
 
 ## Documentation
 
-Full documentation, including requirements, available options, custom geometries, extending the code, and references, is in the [`docs/`](docs/index.rst) folder.
+Full documentation, including requirements, available options, custom geometries, extending the code, and references, is in the [`docs/`](docs/source/index.rst) folder.
 
 ## Contact
 
@@ -126,7 +126,7 @@ https://uk.mathworks.com/help/matlab/ref/mex.html
 
 ## Building the documentation locally
 
-The documentation is built with [Sphinx](https://www.sphinx-doc.org/) and the sources live in `docs`. Python 3 is required.
+The documentation is built with [Sphinx](https://www.sphinx-doc.org/) and the sources live in `docs/source`. Python 3 is required.
 
 1. Create and activate a virtual environment (optional but recommended):
 
@@ -144,7 +144,7 @@ The documentation is built with [Sphinx](https://www.sphinx-doc.org/) and the so
 3. Build the HTML documentation:
 
    ```bash
-   sphinx-build -b html docs/source build/html
+   sphinx-build -b html docs/source docs/build/html
    ```
 
 4. Open `docs/build/html/index.html` in your browser.
