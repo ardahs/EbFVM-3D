@@ -1,5 +1,5 @@
 function [problem] = nsoli_createAuxiliar(problem)
-% Create structure collecting auxiliar variables for the nsolid algorithm
+% Create structure collecting auxiliar variables for the nsoli algorithm
 %
 % Args:
 %     problem: data structure with the problem definition

@@ -1,13 +1,9 @@
 function [sol, it_hist, ierr, x_hist] = nsoli(x,f,tol, parms)
-% Newton-Krylov solver, globally convergent
+% Newton-Krylov solver, globally convergent solver for f(x) = 0
 %
-% solver for f(x) = 0
-%
-% Inexact-Newton-Armijo iteration
-%
-% Eisenstat-Walker forcing term
-%
-% Parabolic line search via three point interpolation.
+% - Inexact-Newton-Armijo iteration
+% - Eisenstat-Walker forcing term
+% - Parabolic line search via three point interpolation.
 %
 % Args:
 %     x: initial iterate
