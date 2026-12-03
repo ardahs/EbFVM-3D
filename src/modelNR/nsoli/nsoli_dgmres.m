@@ -15,10 +15,12 @@ function [x, error, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, xinit
 %     funcEval: function evaluation count
 %
 % Returns:
-%     x: solution
-%     error: vector of residual norms for the history of the iteration
-%     total_iters: number of iterations
-%     funcEval: updated function evaluation count
+%     The outputs, in order.
+%
+%     - x: solution
+%     - error: vector of residual norms for the history of the iteration
+%     - total_iters: number of iterations
+%     - funcEval: updated function evaluation count
 %
 % Note:
 %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
