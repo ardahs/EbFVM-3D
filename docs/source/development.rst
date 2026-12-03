@@ -4,7 +4,7 @@ Development
 Documentation structure
 -----------------------
 
-The documentation sources live in ``docs/`` and are written in
+The documentation sources live in ``docs/source/`` and are written in
 reStructuredText:
 
 - ``index.rst``: project introduction and the root table of contents
@@ -45,6 +45,6 @@ is required.
 
    .. code-block:: bash
 
-      sphinx-build -b html docs build/html
+      sphinx-build -b html docs/source docs/build/html
 
-4. Open ``build/html/index.html`` in your browser.
+4. Open ``docs/build/html/index.html`` in your browser.
