@@ -1,5 +1,11 @@
 function InfoSim = loadInputFile(fileName)
 % Check input file and load InfoSim structure
+%
+% Args:
+%     fileName: The name of the file containing the mesh data
+%
+% Returns:
+%     The simulation information struct
 
     if ~isfile(fileName)
         error(['Required input file not found: %s\n\n' ...

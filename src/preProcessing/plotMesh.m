@@ -1,5 +1,9 @@
 function plotMesh(InfoSim)
 % Plot selected mesh
+%
+% Args:
+%     InfoSim: The simulation information struct
+
     D2       = InfoSim.BSGridCFD.BSGridCFD_2D;
     coords2D = D2.nodes.coords;
     faces2D  = D2.elements.nodesConnec;

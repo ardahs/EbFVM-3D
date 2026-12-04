@@ -1,5 +1,13 @@
 function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
 % Load a saved simulation case and initialise the requested analysis settings
+%
+% Args:
+%     geometry: The name of the type of mesh geometry
+%     analysisType: The type of analysis to perform
+%     toleranceError: The numerical error tolerance
+%
+% Returns:
+%     The simulation information struct
 
     [fileName, geometryName] = selectMatFile(geometry);
 
