@@ -1,5 +1,5 @@
-Development
-===========
+Documentation
+=============
 
 Documentation structure
 -----------------------
@@ -25,26 +25,14 @@ of each routine is used as its documentation, unprocessed.
 Building the documentation locally
 ----------------------------------
 
-The documentation is built with `Sphinx <https://www.sphinx-doc.org/>`_. Python 3
-is required.
+The documentation is built with `Sphinx <https://www.sphinx-doc.org/>`_.
 
-1. Create and activate a virtual environment (optional but recommended):
+1. :ref:`Install the development tools <dev-install>`
 
-   .. code-block:: bash
-
-      python -m venv .venv
-      source .venv/bin/activate   # On Windows: .venv\Scripts\activate
-
-2. Install the documentation dependencies:
-
-   .. code-block:: bash
-
-      pip install -r dev-requirements.txt
-
-3. Build the HTML documentation from the repository root:
+2. Build the HTML documentation from the repository root:
 
    .. code-block:: bash
 
       sphinx-build -b html docs/source docs/build/html
 
-4. Open ``docs/build/html/index.html`` in your browser.
+3. Open ``docs/build/html/index.html`` in your browser.
