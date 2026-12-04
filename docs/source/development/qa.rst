@@ -1,8 +1,8 @@
 Quality assurance
 =================
 
-We use quality assurance tooling to encourage development best practices and to provide
-a consistent development environment for developers.
+We use quality assurance (QA) tooling to encourage development best practices and to
+provide a consistent development environment for developers.
 
 Ensure you have :ref:`installed the development tools <dev-install>` to use them.
 
@@ -20,5 +20,24 @@ The formatting settings are defined in the ``.miss_hit`` configuration file in t
 project's root directory. The settings are based on MATLAB's `Coding Guidelines`_.
 
 
+Running QA tools with ``pre-commit``
+------------------------------------
+
+We recommended running the QA tools whenever you commit new code, so that all code
+committed follows the same conventions and standards. These can be run as "pre-commit
+hooks", which are commands that ``git`` runs whenever you make a commit.
+
+The `pre-commit`_ Python package provides a nice way to manage and run pre-commit hooks.
+You can install the hooks, defined in ``.pre-commit-config.yaml``, with::
+
+  pre-commit install
+
+The hooks will be run on all files being committed when making a commit. You can also
+run the hooks manually on the entire codebase within a terminal using::
+
+  pre-commit run --all-files
+
+
 .. _MISS-HIT: https://misshit.org/
 .. _Coding Guidelines: https://github.com/mathworks/MATLAB-Coding-Guidelines
+.. _pre-commit: https://pre-commit.com/
