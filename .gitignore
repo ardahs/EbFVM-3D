@@ -2,4 +2,4 @@
 .venv
 
 # Sphinx 
-build
+docs/build
