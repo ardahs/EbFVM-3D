@@ -1,4 +1,4 @@
-function [fileName, geometryName] = select_mat_file(geometry)
+function [fileName, geometryName] = selectMatFile(geometry)
 % Select MAT-file from geometry
 
     switch lower(strtrim(geometry))

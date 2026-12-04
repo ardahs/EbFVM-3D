@@ -1,4 +1,4 @@
-function InfoSim = set_analysis_type(InfoSim, analysisType)
+function InfoSim = setAnalysisType(InfoSim, analysisType)
 % Set analysis type
     switch lower(strtrim(analysisType))
         case 'thermal'

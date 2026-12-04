@@ -1,4 +1,4 @@
-function plot_mesh(InfoSim)
+function plotMesh(InfoSim)
 % Plot selected mesh
     D2       = InfoSim.BSGridCFD.BSGridCFD_2D;
     coords2D = D2.nodes.coords;

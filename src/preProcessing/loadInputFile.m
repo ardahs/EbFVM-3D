@@ -1,4 +1,4 @@
-function InfoSim = load_input_file(fileName)
+function InfoSim = loadInputFile(fileName)
 % Check input file and load InfoSim structure
 
     if ~isfile(fileName)

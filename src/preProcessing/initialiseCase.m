@@ -1,7 +1,7 @@
 function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
 % Load a saved simulation case and initialise the requested analysis settings
 
-    [fileName, geometryName] = select_mat_file(geometry);
+    [fileName, geometryName] = selectMatFile(geometry);
 
     fprintf('\n');
     fprintf('***************************************************  L O A D   S I M U L A T I O N  *************************************************\n');
@@ -12,13 +12,13 @@ function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
     fprintf('************************************************************************************************************************************\n');
     fprintf('\n');
 
-    InfoSim = load_input_file(fileName);
+    InfoSim = loadInputFile(fileName);
 
-    plot_mesh(InfoSim);
+    plotMesh(InfoSim);
 
-    InfoSim = set_analysis_type(InfoSim, analysisType);
+    InfoSim = setAnalysisType(InfoSim, analysisType);
 
-    InfoSim = set_coupling_tolerance(InfoSim, toleranceError);
+    InfoSim = setCouplingTolerance(InfoSim, toleranceError);
 
 %% Display successful loading message
     fprintf('\n');
