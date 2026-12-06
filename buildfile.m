@@ -23,7 +23,10 @@ function runCodeIssues
     % Run codeIssues and write output
 
     % Run code analyser on all files in src and tests directory
-    code_issues = codeIssues(["src", "tests"], IncludeSubfolders = true);
+    code_issues = codeIssues( ...
+        ["src", "tests"], ...
+        CodeAnalyzerConfiguration = "codeAnalyzerConfiguration.json", ...
+        IncludeSubfolders = true);
     issues = code_issues.Issues;
 
     % Write to file
