@@ -59,6 +59,10 @@ Full documentation, including requirements, available options, custom geometries
 
 Instructions for installing and using the development tools (documentation build, code formatting and pre-commit hooks) are in the [development documentation](docs/source/development/index.rst).
 
+## Contributing
+
+Contributions are welcome! Please see the [contributing guidelines](CONTRIBUTING.md).
+
 ## Contact
 
 Suhaib Ardah — s.ardah19@imperial.ac.uk
