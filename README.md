@@ -15,9 +15,16 @@ Computer Methods in Applied Mechanics and Engineering (2026) <br>
 
 ## Quick start
 
-1. Download the [mesh files from Zenodo](https://doi.org/10.5281/zenodo.19432407) and place them in your local working directory.
-2. Set the geometry, analysis type, and convergence tolerance in `main.m`.
-3. Run `main.m` in MATLAB.
+1. Make sure you have MATLAB installed. Optionally, MEX compilation can be used for improved performance (see [extending the code](docs/source/extending.rst)).
+2. Clone this repository:
+
+   ```bash
+   git clone https://github.com/ardahs/EbFVM-3D.git
+   ```
+
+3. Download the [mesh files from Zenodo](https://doi.org/10.5281/zenodo.19432407) and place them in your local working directory.
+4. Set the geometry, analysis type, and convergence tolerance in `main.m`.
+5. Run `main.m` in MATLAB.
 
 ## Running the Tests
 
