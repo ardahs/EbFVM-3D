@@ -15,7 +15,7 @@ function generateRegressionReferences(geometries)
 
     for k = 1:numel(geometries)
         geometry = geometries{k};
-        results = RegressionTest.runAndExtract(geometry, dataFolder); %#ok<NASGU>
+        results = RegressionTest.runAndExtract(geometry, dataFolder);
         file = RegressionTest.referenceFile(geometry);
         if ~isfolder(fileparts(file))
             mkdir(fileparts(file));
