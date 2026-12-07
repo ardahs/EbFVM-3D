@@ -22,8 +22,17 @@ Computer Methods in Applied Mechanics and Engineering (2026) <br>
    git clone https://github.com/ardahs/EbFVM-3D.git
    ```
 
-3. Download the [mesh files from Zenodo](https://doi.org/10.5281/zenodo.19432407) and place them in your local working directory.
-4. Set the geometry, analysis type, and convergence tolerance in `main.m`.
+3. Download the [mesh files from Zenodo](https://doi.org/10.5281/zenodo.19432407) (`Dimple.mat`, `Herringbone.mat` and `SawTooth.mat`) and place them in the repository root folder.
+4. Open MATLAB in the repository root folder and set the geometry, analysis type, and convergence tolerance at the top of `main.m`. For example, to run the thermal analysis with the tolerance used for the paper results:
+
+   ```matlab
+   geometry       = 'Dimple';          % {'Dimple' ; 'Herringbone' ; 'SawTooth'}
+   analysisType   = 'Thermal';         % {'Isothermal' ; 'Thermal'}
+   toleranceError = 1E-3;
+   ```
+
+   Use `analysisType = 'Isothermal'` and a larger `toleranceError` for faster runs.
+
 5. Run `main.m` in MATLAB.
 
 ## Documentation
