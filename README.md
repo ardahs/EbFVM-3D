@@ -19,6 +19,22 @@ Computer Methods in Applied Mechanics and Engineering (2026) <br>
 2. Set the geometry, analysis type, and convergence tolerance in `main.m`.
 3. Run `main.m` in MATLAB.
 
+## Running the Tests
+
+To run the unit and regression tests from the MATLAB Command Window:
+
+```matlab
+buildtool test-unit test-regression
+```
+
+Or from a terminal:
+
+```bash
+matlab -batch "buildtool test-unit test-regression"
+```
+
+The build tool command accepts single or multiple test targets. E.g. `buildtool test-unit`.
+
 ## Documentation
 
 Full documentation, including requirements, available options, custom geometries, extending the code, and references, is in the [`docs/`](docs/source/index.rst) folder.
