@@ -2,7 +2,7 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
     % REGRESSIONTEST Run the benchmark cases and compare against stored references
     %   Needs the case MAT-files from https://doi.org/10.5281/zenodo.19432407
     %   in the folder named by the EBFVM_DATA_DIR environment variable, or in
-    %   tests/data. Cases whose data is missing are skipped.
+    %   tests/data. A case whose data is missing fails.
     %
     %   Regenerate the references with generateRegressionReferences.
 
@@ -28,7 +28,7 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
     methods (Test)
         function matchesReference(testCase, geometry)
             dataFolder = RegressionTest.dataFolder();
-            testCase.assumeTrue(isfile(fullfile(dataFolder, [geometry '.mat'])), ...
+            testCase.assertTrue(isfile(fullfile(dataFolder, [geometry '.mat'])), ...
                 sprintf('%s.mat not found in %s. Download it from https://doi.org/10.5281/zenodo.19432407.', ...
                         geometry, dataFolder));
 
