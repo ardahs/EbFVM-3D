@@ -11,11 +11,11 @@ This code is associated with the paper:
 **Modelling Heterogeneous Interfaces using Element-based Finite Volumes** <br>
 by Suhaib Ardah, Francisco J. Profito and Daniele Dini <br>
 Computer Methods in Applied Mechanics and Engineering (2026) <br>
-[https://doi.org/10.1016/j.cma.2026.118986]
+[Read the paper](https://doi.org/10.1016/j.cma.2026.118986)
 
 ## Quick start
 
-1. Download the mesh files from Zenodo ([https://doi.org/10.5281/zenodo.19432407]) and place them in your local working directory.
+1. Download the [mesh files from Zenodo](https://doi.org/10.5281/zenodo.19432407) and place them in your local working directory.
 2. Set the geometry, analysis type, and convergence tolerance in `main.m`.
 3. Run `main.m` in MATLAB.
 
