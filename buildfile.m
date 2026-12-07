@@ -5,7 +5,7 @@ function plan = buildfile
     %   buildtool test-unit test-regression    run both
     import matlab.buildtool.tasks.TestTask
 
-    plan = buildplan(localfunctions);
+    plan = buildplan();
 
     plan("test-unit") = TestTask("tests", Tag = "Unit");
     plan("test-unit").Description = "Run the unit tests";
