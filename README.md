@@ -39,6 +39,10 @@ Computer Methods in Applied Mechanics and Engineering (2026) <br>
 
 Full documentation, including requirements, available options, custom geometries, extending the code, and references, is in the [`docs/`](docs/source/index.rst) folder.
 
+## Development
+
+Instructions for installing and using the development tools (documentation build, code formatting and pre-commit hooks) are in the [development documentation](docs/source/development/index.rst).
+
 ## Contact
 
 Suhaib Ardah — s.ardah19@imperial.ac.uk
