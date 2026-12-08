@@ -31,8 +31,13 @@ Quick start
 
 1. Download the required mesh files from Zenodo and place them in the appropriate
    local directory.
-2. Set the geometry, analysis type, and convergence tolerance in ``main.m``.
-3. Run ``main.m``.
+2. Add the repository folder to the MATLAB path, or make it your current folder.
+3. Run a case, giving the geometry, analysis type, and convergence tolerance::
+
+     runEbFVM("Dimple", "Isothermal", 1)
+
+   ``runEbFVM`` with no inputs runs the Dimple geometry, isothermal, with
+   tolerance 1.
 
 Options
 -------
@@ -58,10 +63,10 @@ Runtime and reproducibility
 
 For faster runs:
 
-- use ``analysisType = 'Isothermal'``
+- use ``analysisType = "Isothermal"``
 - use a larger ``toleranceError``
 
 To reproduce the paper results:
 
-- use ``analysisType = 'Thermal'``
-- use ``toleranceError = 1e-3``
+- use ``analysisType = "Thermal"`` and ``toleranceError = 1e-3``, i.e.
+  ``runEbFVM("Dimple", "Thermal", 1e-3)``
