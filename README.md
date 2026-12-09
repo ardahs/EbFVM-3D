@@ -23,7 +23,7 @@ Computer Methods in Applied Mechanics and Engineering (2026) <br>
 
 1. Make sure you have MATLAB installed. Optionally, MEX compilation can be used
    for improved performance (see
-   [extending the code](docs/source/extending.rst)).
+   [extending the code](https://ardahs.github.io/EbFVM-3D/extending.html)).
 2. Clone this repository:
 
    ```bash
@@ -63,19 +63,20 @@ Or from a terminal:
 matlab -batch "buildtool test-unit test-regression"
 ```
 
-The build tool command accepts single or multiple test targets. E.g. `buildtool test-unit`.
+The build tool command accepts single or multiple test targets. E.g.
+`buildtool test-unit`.
 
 ## Documentation
 
 Full documentation, including requirements, available options, custom
-geometries, extending the code, and references, is in the
-[`docs/`](docs/source/index.rst) folder.
+geometries, extending the code, and references, is available at
+<https://ardahs.github.io/EbFVM-3D/>.
 
 ## Development
 
 Instructions for installing and using the development tools (documentation
 build, code formatting and pre-commit hooks) are in the
-[development documentation](docs/source/development/index.rst).
+[development documentation](https://ardahs.github.io/EbFVM-3D/development/index.html).
 
 ## Contributing
 
