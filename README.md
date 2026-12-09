@@ -33,7 +33,7 @@ Computer Methods in Applied Mechanics and Engineering (2026) <br>
 3. Download the
    [mesh files from Zenodo](https://doi.org/10.5281/zenodo.19432407)
    (`Dimple.mat`, `Herringbone.mat` and `SawTooth.mat`) and place them in the
-   repository root folder.
+   `data/` folder.
 4. Open MATLAB in the repository root folder and call `runEbFVM` with the
    geometry, analysis type, and convergence tolerance. For example, to run the
    thermal analysis with the tolerance used for the paper results:
@@ -64,7 +64,7 @@ matlab -batch "buildtool test-unit test-regression"
 The build tool command accepts single or multiple test targets. E.g.
 `buildtool test-unit`.
 
-The regression test runs the Dimple case and needs `Dimple.mat` (3.6 GB) from [Zenodo](https://doi.org/10.5281/zenodo.19432407). Put it in `tests/data/`, or set the `EBFVM_DATA_DIR` environment variable to the folder that holds it. The test fails if the file is missing. See the [testing guide](https://ardahs.github.io/EbFVM-3D/development/testing.html) for details, including how to update the references after a deliberate change to the results.
+The regression test runs the Dimple case. If `data/Dimple.mat` is missing, the test downloads it from [Zenodo](https://doi.org/10.5281/zenodo.19432407) automatically (3.6 GB). See the [testing guide](https://ardahs.github.io/EbFVM-3D/development/testing.html) for details, including how to update the references after a deliberate change to the results.
 
 ## Documentation
 

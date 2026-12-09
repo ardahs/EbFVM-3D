@@ -23,10 +23,8 @@ compares the results against stored references in ``tests/reference/``. The comp
 values are the converged ``Xr``, ``Yr``, ``Ar`` and ``Br`` and the 2D ``pHydro``,
 ``thetaHydro`` and ``H2H1`` fields, with a relative tolerance of ``1e-6``.
 
-The test needs ``Dimple.mat`` (3.6 GB) from `Zenodo`_. Put it in ``tests/data/``, or
-set the ``EBFVM_DATA_DIR`` environment variable to the folder that holds it. The test
-fails if the file is missing. The ``Herringbone`` and ``SawTooth`` cases are not part
-of the regression tests.
+The test reads ``Dimple.mat`` from the ``data/`` folder in the repository root. If the
+file is missing, the test downloads it from `Zenodo`_ first (3.6 GB).
 
 The references are the output of the code at the time they were generated. They detect
 changes in the results, but they are not checked against the values in the paper.

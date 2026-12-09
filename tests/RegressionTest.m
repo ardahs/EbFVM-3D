@@ -1,8 +1,8 @@
 classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
     % REGRESSIONTEST Run the benchmark cases and compare against stored references
-    %   Needs the case MAT-files from https://doi.org/10.5281/zenodo.19432407
-    %   in the folder named by the EBFVM_DATA_DIR environment variable, or in
-    %   tests/data. A case whose data is missing fails.
+    %   Reads the case MAT-files from the data folder in the repository root.
+    %   A missing case file is downloaded from Zenodo
+    %   (https://doi.org/10.5281/zenodo.19432407) first.
     %
     %   Regenerate the references with generateRegressionReferences.
 
@@ -28,9 +28,7 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
     methods (Test)
         function matchesReference(testCase, geometry)
             dataFolder = RegressionTest.dataFolder();
-            testCase.assertTrue(isfile(fullfile(dataFolder, [geometry '.mat'])), ...
-                sprintf('%s.mat not found in %s. Download it from https://doi.org/10.5281/zenodo.19432407.', ...
-                        geometry, dataFolder));
+            RegressionTest.downloadCaseData(geometry);
 
             referenceFile = RegressionTest.referenceFile(geometry);
             testCase.assertTrue(isfile(referenceFile), ...
@@ -68,9 +66,32 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
         end
 
         function folder = dataFolder()
-            folder = getenv('EBFVM_DATA_DIR');
-            if isempty(folder)
-                folder = fullfile(RegressionTest.repoRoot(), 'tests', 'data');
+            folder = fullfile(RegressionTest.repoRoot(), 'data');
+        end
+
+        function downloadCaseData(geometry)
+            % DOWNLOADCASEDATA Download a case MAT-file from Zenodo unless it is already in the data folder
+            file = fullfile(RegressionTest.dataFolder(), [geometry '.mat']);
+            if isfile(file)
+                return
+            end
+
+            url = sprintf('https://zenodo.org/records/19432407/files/%s.mat?download=1', geometry);
+            fprintf('Downloading %s.mat from Zenodo to %s (several GB, this can take a while)...\n', ...
+                    geometry, RegressionTest.dataFolder());
+            if ~isfolder(RegressionTest.dataFolder())
+                mkdir(RegressionTest.dataFolder());
+            end
+            partialFile = [file '.part'];
+            removePartial = onCleanup(@() RegressionTest.deleteIfExists(partialFile));
+            websave(partialFile, url, weboptions(Timeout = 60));
+            movefile(partialFile, file);
+            clear removePartial
+        end
+
+        function deleteIfExists(file)
+            if isfile(file)
+                delete(file);
             end
         end
 

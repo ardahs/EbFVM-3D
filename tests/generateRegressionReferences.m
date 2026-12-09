@@ -4,7 +4,8 @@ function generateRegressionReferences(geometries)
     %   generateRegressionReferences({'Dimple'})       only the given cases
     %
     %   Only run this when a change to the results is intended, and say why in
-    %   the commit. The case data is read from the same folder as RegressionTest.
+    %   the commit. The case data is read from the data folder in the repository
+    %   root, and downloaded from Zenodo first if it is missing.
     arguments
         geometries cell = {'Dimple'}
     end
@@ -15,6 +16,7 @@ function generateRegressionReferences(geometries)
 
     for k = 1:numel(geometries)
         geometry = geometries{k};
+        RegressionTest.downloadCaseData(geometry);
         results = RegressionTest.runAndExtract(geometry, dataFolder);
         file = RegressionTest.referenceFile(geometry);
         if ~isfolder(fileparts(file))

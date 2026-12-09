@@ -4,5 +4,6 @@
 # Sphinx 
 docs/build
 
-# Benchmark case data for the regression tests
-tests/data/
+# Benchmark case data from Zenodo (the folder itself is kept)
+data/*
+!data/.gitkeep

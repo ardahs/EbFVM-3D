@@ -12,6 +12,7 @@ Repository structure
 
 - ``src/`` — Core solver and numerical routines
 - ``cases/`` — Benchmark and manuscript test cases
+- ``data/`` — Mesh files downloaded from Zenodo (not tracked by git)
 - ``figures/`` — Manuscript figures
 
 External mesh data
@@ -23,14 +24,14 @@ the manuscript.
 
 https://doi.org/10.5281/zenodo.19432407
 
-Please download the dataset and place the mesh files in your local working
-directory before running the full cases.
+Please download the dataset and place the mesh files in the ``data/`` folder in the
+repository root before running the full cases.
 
 Quick start
 -----------
 
-1. Download the required mesh files from Zenodo and place them in the appropriate
-   local directory.
+1. Download the required mesh files from Zenodo and place them in the ``data/``
+   folder.
 2. Add the repository folder to the MATLAB path, or make it your current folder.
 3. Run a case, giving the geometry, analysis type, and convergence tolerance::
 

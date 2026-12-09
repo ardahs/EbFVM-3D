@@ -10,7 +10,7 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
 %       geometry       - 'Dimple', 'Herringbone' or 'SawTooth'
 %       analysisType   - 'Isothermal' or 'Thermal'
 %       toleranceError - convergence tolerance of the coupled iterative procedure
-%       DataFolder     - folder containing the case MAT-file (default: current folder)
+%       DataFolder     - folder containing the case MAT-file (default: the data folder in the repository root)
 %       PlotMesh       - plot the mesh after loading the case (default: false)
 %
 %   Output:
@@ -21,7 +21,7 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
         geometry
         analysisType
         toleranceError (1,1) double
-        options.DataFolder {mustBeTextScalar, mustBeFolder} = pwd
+        options.DataFolder {mustBeTextScalar, mustBeFolder} = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data')
         options.PlotMesh (1,1) logical = false
     end
 
