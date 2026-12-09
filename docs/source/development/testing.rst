@@ -17,16 +17,16 @@ test class.
 Regression tests
 ----------------
 
-``tests/RegressionTest.m`` runs each benchmark case (``Dimple``, ``Herringbone`` and
-``SawTooth``) with the ``Isothermal`` analysis and a coupling tolerance of 1, and
+``tests/RegressionTest.m`` runs the ``Dimple`` benchmark case with the ``Isothermal``
+analysis and a coupling tolerance of 1, and
 compares the results against stored references in ``tests/reference/``. The compared
 values are the converged ``Xr``, ``Yr``, ``Ar`` and ``Br`` and the 2D ``pHydro``,
 ``thetaHydro`` and ``H2H1`` fields, with a relative tolerance of ``1e-6``.
 
-The tests need the benchmark files from `Zenodo`_ (12.9 GB in total). Put them in
-``tests/data/``, or set the ``EBFVM_DATA_DIR`` environment variable to the folder that
-holds them. A test fails if its file is missing. A full run takes about 30 minutes and
-the largest case needs about 16 GB of RAM.
+The test needs ``Dimple.mat`` (3.6 GB) from `Zenodo`_. Put it in ``tests/data/``, or
+set the ``EBFVM_DATA_DIR`` environment variable to the folder that holds it. The test
+fails if the file is missing. The ``Herringbone`` and ``SawTooth`` cases are not part
+of the regression tests.
 
 The references are the output of the code at the time they were generated. They detect
 changes in the results, but they are not checked against the values in the paper.
@@ -41,12 +41,11 @@ solver or changing the model, regenerate the references:
 1. Make sure the change is the only difference from the last references, so the new
    values can be traced to it.
 
-2. Regenerate the references for the affected cases, from the ``tests`` folder:
+2. Regenerate the reference, from the ``tests`` folder:
 
    .. code-block:: matlab
 
-      generateRegressionReferences                  % all cases
-      generateRegressionReferences({'Dimple'})      % only the given cases
+      generateRegressionReferences
 
    This overwrites ``tests/reference/<Geometry>_Isothermal.mat``.
 

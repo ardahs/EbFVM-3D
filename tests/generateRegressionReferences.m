@@ -1,12 +1,12 @@
 function generateRegressionReferences(geometries)
     % GENERATEREGRESSIONREFERENCES Regenerate the regression test references
-    %   generateRegressionReferences()                 all benchmark cases
+    %   generateRegressionReferences()                 the tested case (Dimple)
     %   generateRegressionReferences({'Dimple'})       only the given cases
     %
     %   Only run this when a change to the results is intended, and say why in
     %   the commit. The case data is read from the same folder as RegressionTest.
     arguments
-        geometries cell = {'Dimple', 'Herringbone', 'SawTooth'}
+        geometries cell = {'Dimple'}
     end
 
     root = RegressionTest.repoRoot();

@@ -1,15 +1,17 @@
 function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
 % *************************************************************************************************************************************************************
 %   RUNCASE:  Load and solve a 3D EbFVM simulation case without plotting the results
+%             (the mesh is plotted only if PlotMesh is true)
 %
 %   InfoSim = runCase(geometry, analysisType, toleranceError)
-%   InfoSim = runCase(..., DataFolder = folder)
+%   InfoSim = runCase(..., DataFolder = folder, PlotMesh = true)
 %
 %   Inputs:
 %       geometry       - 'Dimple', 'Herringbone' or 'SawTooth'
 %       analysisType   - 'Isothermal' or 'Thermal'
 %       toleranceError - convergence tolerance of the coupled iterative procedure
 %       DataFolder     - folder containing the case MAT-file (default: current folder)
+%       PlotMesh       - plot the mesh after loading the case (default: false)
 %
 %   Output:
 %       InfoSim - simulation structure containing model data and results
@@ -20,12 +22,13 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
         analysisType
         toleranceError (1,1) double
         options.DataFolder {mustBeTextScalar, mustBeFolder} = pwd
+        options.PlotMesh (1,1) logical = false
     end
 
 %% Load simulation case from the data folder
     originalFolder = cd(options.DataFolder);
     restoreFolder  = onCleanup(@() cd(originalFolder));
-    InfoSim = initialiseCase(geometry, analysisType, toleranceError);
+    InfoSim = initialiseCase(geometry, analysisType, toleranceError, PlotMesh = options.PlotMesh);
     clear restoreFolder
 
 %% Start simulation

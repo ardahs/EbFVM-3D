@@ -64,7 +64,7 @@ matlab -batch "buildtool test-unit test-regression"
 The build tool command accepts single or multiple test targets. E.g.
 `buildtool test-unit`.
 
-The regression tests need the three benchmark files (`Dimple.mat`, `Herringbone.mat`, `SawTooth.mat`) from [Zenodo](https://doi.org/10.5281/zenodo.19432407), 12.9 GB in total. Put them in `tests/data/`, or set the `EBFVM_DATA_DIR` environment variable to the folder that holds them. A test fails if its file is missing. A full regression run takes about 30 minutes. See the [testing guide](docs/source/development/testing.rst) for details, including how to update the references after a deliberate change to the results.
+The regression test runs the Dimple case and needs `Dimple.mat` (3.6 GB) from [Zenodo](https://doi.org/10.5281/zenodo.19432407). Put it in `tests/data/`, or set the `EBFVM_DATA_DIR` environment variable to the folder that holds it. The test fails if the file is missing. See the [testing guide](https://ardahs.github.io/EbFVM-3D/development/testing.html) for details, including how to update the references after a deliberate change to the results.
 
 ## Documentation
 

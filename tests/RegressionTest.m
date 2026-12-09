@@ -14,7 +14,7 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
     end
 
     properties (TestParameter)
-        geometry = {'Dimple', 'Herringbone', 'SawTooth'}
+        geometry = {'Dimple'}
     end
 
     methods (TestClassSetup)

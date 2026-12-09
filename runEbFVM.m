@@ -32,7 +32,7 @@ clc;
     addpath(genpath(fullfile(fileparts(mfilename('fullpath')), 'src')))
 
 %% Run simulation
-    InfoSim = runCase(geometry, analysisType, toleranceError);
+    InfoSim = runCase(geometry, analysisType, toleranceError, PlotMesh = true);
 
 %% Plot results
     PostProcessing(InfoSim);
