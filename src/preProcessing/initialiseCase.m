@@ -22,7 +22,7 @@ function InfoSim = initialiseCase(geometry, analysisType, toleranceError)
 
     InfoSim = loadInputFile(fileName);
 
-    plotMesh(InfoSim);
+    plotMesh(InfoSim, geometryName);
 
     InfoSim = setAnalysisType(InfoSim, analysisType);
 
