@@ -1,8 +1,9 @@
-function plotMesh(InfoSim)
+function plotMesh(InfoSim, geometryName)
 % Plot selected mesh
 %
 % Args:
 %     InfoSim: The simulation information struct
+%     geometryName: The geometry name shown in the plot title
 
     D2       = InfoSim.BSGridCFD.BSGridCFD_2D;
     coords2D = D2.nodes.coords;
