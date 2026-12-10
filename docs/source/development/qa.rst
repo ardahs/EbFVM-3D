@@ -20,6 +20,23 @@ The formatting settings are defined in the ``.miss_hit`` configuration file in t
 project's root directory. The settings are based on MATLAB's `Coding Guidelines`_.
 
 
+Linting source code with ``codeIssues``
+---------------------------------------
+
+MATLAB's ``codeIssues`` function can be used to identify issues in source code.
+
+Run the code analyser on all source and test files from within a terminal::
+
+  matlab -batch "buildtool check"
+
+or from the MATLAB command line::
+
+  buildtool check
+
+The code analyser settings are defined in the ``codeAnalyserConfiguration.json`` file in
+the project's root directory. The settings are based on MATLAB's `Coding Guidelines`_.
+
+
 Running QA tools with ``pre-commit``
 ------------------------------------
 
@@ -40,4 +57,5 @@ run the hooks manually on the entire codebase within a terminal using::
 
 .. _MISS-HIT: https://misshit.org/
 .. _Coding Guidelines: https://github.com/mathworks/MATLAB-Coding-Guidelines
+.. _codeIssues: https://uk.mathworks.com/help/matlab/ref/codeissues.html
 .. _pre-commit: https://pre-commit.com/
