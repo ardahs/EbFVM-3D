@@ -3,3 +3,5 @@
 
 # Sphinx 
 docs/build
+build/
+release/
