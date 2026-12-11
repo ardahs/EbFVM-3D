@@ -4,6 +4,6 @@
 # Sphinx 
 docs/build
 
-# Benchmark case data from Zenodo (the folder itself is kept)
-data/*
-!data/.gitkeep
+# Publication mesh files from Zenodo (the folder itself is kept)
+data/publication/*
+!data/publication/.gitkeep

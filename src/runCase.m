@@ -7,10 +7,10 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
 %   InfoSim = runCase(..., DataFolder = folder, PlotMesh = true)
 %
 %   Inputs:
-%       geometry       - 'Dimple', 'Herringbone' or 'SawTooth'
+%       geometry       - 'Dimple', 'Herringbone' or 'SawTooth' ('PlainJournal' for the regression tests)
 %       analysisType   - 'Isothermal' or 'Thermal'
 %       toleranceError - convergence tolerance of the coupled iterative procedure
-%       DataFolder     - folder containing the case MAT-file (default: the data folder in the repository root)
+%       DataFolder     - folder containing the case MAT-file (default: data/publication in the repository root)
 %       PlotMesh       - plot the mesh after loading the case (default: false)
 %
 %   Output:
@@ -21,15 +21,13 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
         geometry
         analysisType
         toleranceError (1,1) double
-        options.DataFolder {mustBeTextScalar, mustBeFolder} = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data')
+        options.DataFolder {mustBeTextScalar, mustBeFolder} = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'publication')
         options.PlotMesh (1,1) logical = false
     end
 
 %% Load simulation case from the data folder
-    originalFolder = cd(options.DataFolder);
-    restoreFolder  = onCleanup(@() cd(originalFolder));
-    InfoSim = initialiseCase(geometry, analysisType, toleranceError, PlotMesh = options.PlotMesh);
-    clear restoreFolder
+    InfoSim = initialiseCase(geometry, analysisType, toleranceError, ...
+                             DataFolder = options.DataFolder, PlotMesh = options.PlotMesh);
 
 %% Start simulation
     ticSimulation = tic;

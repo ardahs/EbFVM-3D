@@ -21,6 +21,11 @@ function [fileName, geometryName] = selectMatFile(geometry)
             fileName = 'SawTooth.mat';
             geometryName = 'Sawtooth Journal Bearing';
 
+        case 'plainjournal'
+            % Small, coarse mesh used by the regression tests (data/regression)
+            fileName = 'PlainJournal_Coarse.mat';
+            geometryName = 'Plain Journal Bearing (coarse regression mesh)';
+
         otherwise
             error('Unknown geometry. Choose: ''Herringbone'', ''Dimple'', or ''SawTooth''.');
     end

@@ -1,4 +1,4 @@
-function InfoSim = runEbFVM(geometry, analysisType, toleranceError)
+function InfoSim = runEbFVM(geometry, analysisType, toleranceError, options)
 % *************************************************************************************************************************************************************
 %   RUNEBFVM:  Run a 3D EbFVM simulation case
 %
@@ -8,11 +8,13 @@ function InfoSim = runEbFVM(geometry, analysisType, toleranceError)
 %
 %   InfoSim = runEbFVM()                                       Dimple, Isothermal, tolerance 1
 %   InfoSim = runEbFVM(geometry, analysisType, toleranceError)
+%   InfoSim = runEbFVM(..., DataFolder = folder)
 %
 %   Inputs:
 %       geometry       - 'Dimple' (default), 'Herringbone' or 'SawTooth'
 %       analysisType   - 'Isothermal' (default) or 'Thermal'
 %       toleranceError - convergence tolerance of the coupled iterative procedure (default 1)
+%       DataFolder     - folder containing the mesh MAT-file
 %
 %   Output:
 %       InfoSim - simulation structure containing model data and results
@@ -24,6 +26,7 @@ function InfoSim = runEbFVM(geometry, analysisType, toleranceError)
         geometry       (1,1) string {mustBeMember(geometry, ["Dimple", "Herringbone", "SawTooth"])} = "Dimple"
         analysisType   (1,1) string {mustBeMember(analysisType, ["Isothermal", "Thermal"])} = "Isothermal"
         toleranceError (1,1) double {mustBePositive} = 1
+        options.DataFolder {mustBeTextScalar, mustBeFolder}
     end
 
 clc;
@@ -32,7 +35,9 @@ clc;
     addpath(genpath(fullfile(fileparts(mfilename('fullpath')), 'src')))
 
 %% Run simulation
-    InfoSim = runCase(geometry, analysisType, toleranceError, PlotMesh = true);
+    % Pass DataFolder on only if given, so runCase's default applies otherwise
+    dataOptions = namedargs2cell(options);
+    InfoSim = runCase(geometry, analysisType, toleranceError, dataOptions{:}, PlotMesh = true);
 
 %% Plot results
     PostProcessing(InfoSim);

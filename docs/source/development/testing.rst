@@ -17,14 +17,16 @@ test class.
 Regression tests
 ----------------
 
-``tests/RegressionTest.m`` runs the ``Dimple`` benchmark case with the ``Isothermal``
-analysis and a coupling tolerance of 1, and
-compares the results against stored references in ``tests/reference/``. The compared
-values are the converged ``Xr``, ``Yr``, ``Ar`` and ``Br`` and the 2D ``pHydro``,
-``thetaHydro`` and ``H2H1`` fields, with a relative tolerance of ``1e-6``.
+``tests/RegressionTest.m`` runs a plain (untextured) journal bearing case twice: with
+the ``Isothermal`` analysis and a coupling tolerance of 1, and with the ``Thermal``
+analysis and a coupling tolerance of ``1e-3``. It compares the results against the stored
+references in ``tests/reference/``. The compared values are the converged ``Xr``, ``Yr``,
+``Ar`` and ``Br``, the 2D ``pHydro``, ``thetaHydro`` and ``H2H1`` fields, and the 3D
+``T_fluid`` and ``mu`` fields, with a relative tolerance of ``1e-6``.
 
-The test reads ``Dimple.mat`` from the ``data/`` folder in the repository root. If the
-file is missing, the test downloads it from `Zenodo`_ first (3.6 GB).
+The case is read from ``data/regression/PlainJournal_Coarse.mat``, which is stored in
+the repository. It is a coarse mesh (25 x 8 elements in the film plane, 10 layers across
+the film; R = 30 mm, L = 80 mm, c = 20 um).
 
 The references are the output of the code at the time they were generated. They detect
 changes in the results, but they are not checked against the values in the paper.
@@ -39,13 +41,14 @@ solver or changing the model, regenerate the references:
 1. Make sure the change is the only difference from the last references, so the new
    values can be traced to it.
 
-2. Regenerate the reference, from the ``tests`` folder:
+2. Regenerate the references, from the ``tests`` folder:
 
    .. code-block:: matlab
 
       generateRegressionReferences
 
-   This overwrites ``tests/reference/<Geometry>_Isothermal.mat``.
+   This overwrites ``tests/reference/PlainJournal_Isothermal.mat`` and
+   ``tests/reference/PlainJournal_Thermal.mat``.
 
 3. Run ``buildtool test-regression`` and check that it passes.
 
@@ -57,4 +60,3 @@ solver or changing the model, regenerate the references:
 Do not regenerate the references only to make a failing test pass without knowing why
 the results changed.
 
-.. _Zenodo: https://doi.org/10.5281/zenodo.19432407
