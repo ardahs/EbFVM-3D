@@ -1,4 +1,4 @@
-function InfoSim = runEbFVM(geometry, analysisType, toleranceError)
+function InfoSim = runEbFVM(geometry, analysisType, toleranceError, options)
 % *************************************************************************************************************************************************************
 %   RUNEBFVM:  Run a 3D EbFVM simulation case
 %
@@ -8,11 +8,13 @@ function InfoSim = runEbFVM(geometry, analysisType, toleranceError)
 %
 %   InfoSim = runEbFVM()                                       Dimple, Isothermal, tolerance 1
 %   InfoSim = runEbFVM(geometry, analysisType, toleranceError)
+%   InfoSim = runEbFVM(..., DataFolder = folder)
 %
 %   Inputs:
 %       geometry       - 'Dimple' (default), 'Herringbone' or 'SawTooth'
 %       analysisType   - 'Isothermal' (default) or 'Thermal'
 %       toleranceError - convergence tolerance of the coupled iterative procedure (default 1)
+%       DataFolder     - folder containing the mesh MAT-file
 %
 %   Output:
 %       InfoSim - simulation structure containing model data and results
@@ -24,38 +26,21 @@ function InfoSim = runEbFVM(geometry, analysisType, toleranceError)
         geometry       (1,1) string {mustBeMember(geometry, ["Dimple", "Herringbone", "SawTooth"])} = "Dimple"
         analysisType   (1,1) string {mustBeMember(analysisType, ["Isothermal", "Thermal"])} = "Isothermal"
         toleranceError (1,1) double {mustBePositive} = 1
+        options.DataFolder {mustBeTextScalar, mustBeFolder}
     end
 
 clc;
 
 %% Add folders to the path
-    addpath(genpath(fileparts(mfilename('fullpath'))))
+    addpath(genpath(fullfile(fileparts(mfilename('fullpath')), 'src')))
 
-%% Load simulation case
-    InfoSim = initialiseCase(geometry, analysisType, toleranceError);
-
-%% Start simulation
-    ticSimulation = tic;
-    fprintf(' \n');
-    fprintf('***************************************************  R U N   S I M U L A T I O N  **************************************************\n');
-    fprintf('* Geometry Type       : %s\n', geometry);
-    fprintf('* Analysis Type       : %s\n', analysisType);
-    fprintf('************************************************************************************************************************************\n');
-    fprintf(' \n');
-
-%% Precompute paramters
-    InfoSim = PrecomputeFields(InfoSim);
-
-%% Initialise analysis
-    InfoSim = selectModeAnalysis(InfoSim);
+%% Run simulation
+    % Pass DataFolder on only if given, so runCase's default applies otherwise
+    dataOptions = namedargs2cell(options);
+    InfoSim = runCase(geometry, analysisType, toleranceError, dataOptions{:}, PlotMesh = true);
 
 %% Plot results
     PostProcessing(InfoSim);
-
-%% End simulation
-    tElapsed = toc(ticSimulation);
-    fprintf('     END SIMULATION  -  Time elapsed: %s s \n', num2str(tElapsed));
-    fprintf('******************************************************************************* \n');
     diary off
 
 end % *** END FUNCTION % **************************************************************************************************************************************       

@@ -12,6 +12,8 @@ Repository structure
 
 - ``src/`` — Core solver and numerical routines
 - ``cases/`` — Benchmark and manuscript test cases
+- ``data/publication/`` — Mesh files downloaded from Zenodo (not tracked by git)
+- ``data/regression/`` — Small mesh used by the regression tests
 - ``figures/`` — Manuscript figures
 
 External mesh data
@@ -23,14 +25,14 @@ the manuscript.
 
 https://doi.org/10.5281/zenodo.19432407
 
-Please download the dataset and place the mesh files in your local working
-directory before running the full cases.
+Please download the dataset and place the mesh files in the ``data/publication/``
+folder in the repository root before running the full cases.
 
 Quick start
 -----------
 
-1. Download the required mesh files from Zenodo and place them in the appropriate
-   local directory.
+1. Download the required mesh files from Zenodo and place them in the
+   ``data/publication/`` folder.
 2. Add the repository folder to the MATLAB path, or make it your current folder.
 3. Run a case, giving the geometry, analysis type, and convergence tolerance::
 
@@ -38,6 +40,9 @@ Quick start
 
    ``runEbFVM`` with no inputs runs the Dimple geometry, isothermal, with
    tolerance 1.
+   To read the mesh files from another folder, pass it as ``DataFolder``::
+
+     runEbFVM("Dimple", "Isothermal", 1, DataFolder = "D:/meshes")
 
 Options
 -------

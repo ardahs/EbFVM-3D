@@ -3,3 +3,7 @@
 
 # Sphinx 
 docs/build
+
+# Publication mesh files from Zenodo (the folder itself is kept)
+data/publication/*
+!data/publication/.gitkeep
