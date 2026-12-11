@@ -1,0 +1,43 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  test:
+    name: Run test suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          cache: true
+      - name: Run unit and regression tests
+        uses: matlab-actions/run-build@v2
+        with:
+          tasks: test-unit test-regression
+  package:
+    name: Build toolbox
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          cache: true
+      - name: Package and test the toolbox
+        uses: matlab-actions/run-build@v2
+        with:
+          tasks: package
+      - name: Upload toolbox
+        uses: actions/upload-artifact@v4
+        with:
+          name: EbFVM-3D-toolbox
+          path: release/EbFVM-3D.mltbx

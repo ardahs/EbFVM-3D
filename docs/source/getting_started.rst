@@ -7,6 +7,21 @@ Requirements
 - MATLAB
 - Optional: MEX compilation for improved performance (see :doc:`extending`)
 
+Installation
+------------
+
+Get the code from the `latest release
+<https://github.com/ardahs/EbFVM-3D/releases/latest>`_ in one of two ways:
+
+- **Toolbox:** download ``EbFVM-3D.mltbx`` and double click it to install, or
+  run::
+
+    matlab.addons.install("EbFVM-3D.mltbx")
+
+  This puts the code on the MATLAB path, so ``runEbFVM`` and the functions in
+  ``src/`` can be called from any folder.
+- **Source code:** download the ``Source code (zip)`` archive and extract it.
+
 Repository structure
 --------------------
 
@@ -31,7 +46,8 @@ Quick start
 
 1. Download the required mesh files from Zenodo and place them in the appropriate
    local directory.
-2. Add the repository folder to the MATLAB path, or make it your current folder.
+2. If you extracted the source code rather than installing the toolbox, add
+   that folder to the MATLAB path, or make it your current folder.
 3. Run a case, giving the geometry, analysis type, and convergence tolerance::
 
      runEbFVM("Dimple", "Isothermal", 1)
