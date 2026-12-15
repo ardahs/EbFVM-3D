@@ -14,6 +14,18 @@ Either task can also be run on its own, e.g. ``buildtool test-unit``. Tests are 
 to a task by their tag: ``TestTags = {'Unit'}`` or ``TestTags = {'Regression'}`` on the
 test class.
 
+Code coverage
+-------------
+
+To measure how much of the code in ``src/`` the tests run::
+
+  buildtool coverage
+
+This runs all the tests, whatever their tag, and writes a coverage report in Cobertura
+XML format to ``code-coverage/results.xml``. It also writes an HTML report to
+``code-coverage/html/index.html``: open it in a browser to see the coverage of each file
+and which lines the tests ran.
+
 Regression tests
 ----------------
 

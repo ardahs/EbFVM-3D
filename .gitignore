@@ -10,3 +10,9 @@ data/publication/*
 
 # codeIssues report
 code-issues
+
+# Code coverage reports
+code-coverage
+
+# MATLAB build tool cache
+.buildtool

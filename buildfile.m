@@ -4,6 +4,7 @@ function plan = buildfile
     %   buildtool test-unit                    run the unit tests
     %   buildtool test-regression              run the regression tests
     %   buildtool test-unit test-regression    run both unit and regression tests
+    %   buildtool coverage                     run all tests and write a coverage report
     import matlab.buildtool.Task
     import matlab.buildtool.tasks.TestTask
 
@@ -17,6 +18,13 @@ function plan = buildfile
 
     plan("test-regression") = TestTask("tests", Tag = "Regression");
     plan("test-regression").Description = "Run the regression tests";
+
+    plan("coverage") = TestTask("tests", ...
+        SourceFiles = "src", ...
+        CodeCoverageResults = [ ...
+            "code-coverage/results.xml", ...
+            "code-coverage/html/index.html"]);
+    plan("coverage").Description = "Run all tests and write a coverage report";
 end
 
 function runCodeIssues(context)
