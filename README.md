@@ -23,9 +23,7 @@ Computer Methods in Applied Mechanics and Engineering (2026) <br>
 
 ### Install a release
 
-Make sure you have MATLAB installed. Optionally, MEX compilation can be used
-for improved performance (see
-[extending the code](https://ardahs.github.io/EbFVM-3D/extending.html)).
+Make sure you have MATLAB installed. R2023b+ is recommended.
 
 Each [GitHub release](https://github.com/ardahs/EbFVM-3D/releases) provides
 the code in two forms:
