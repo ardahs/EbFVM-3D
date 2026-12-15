@@ -26,3 +26,4 @@ To install the development tools (Python 3 is required):
    documentation
    qa
    testing
+   releasing
