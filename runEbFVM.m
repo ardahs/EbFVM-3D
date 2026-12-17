@@ -1,4 +1,4 @@
-function InfoSim = runEbFVM(geometry, analysisType, toleranceError, options)
+function info_sim = runEbFVM(geometry, analysis_type, tolerance_error, options)
     % **********************************************************************************
     %   RUNEBFVM:  Run a 3D EbFVM simulation case
     %
@@ -6,19 +6,19 @@ function InfoSim = runEbFVM(geometry, analysisType, toleranceError, options)
     %   analysis type, precomputes auxiliary fields, solves the problem, and
     %   post-processes the results.
     %
-    %   InfoSim = runEbFVM()    % Dimple, Isothermal, tolerance 1
-    %   InfoSim = runEbFVM(geometry, analysisType, toleranceError)
-    %   InfoSim = runEbFVM(..., DataFolder = folder)
+    %   info_sim = runEbFVM()    % Dimple, Isothermal, tolerance 1
+    %   info_sim = runEbFVM(geometry, analysis_type, tolerance_error)
+    %   info_sim = runEbFVM(..., DataFolder = folder)
     %
     %   Inputs:
-    %       geometry       - 'Dimple' (default), 'Herringbone' or 'SawTooth'
-    %       analysisType   - 'Isothermal' (default) or 'Thermal'
-    %       toleranceError - convergence tolerance of the coupled iterative procedure
-    %                        (default 1)
-    %       DataFolder     - folder containing the mesh MAT-file
+    %       geometry        - 'Dimple' (default), 'Herringbone' or 'SawTooth'
+    %       analysis_type   - 'Isothermal' (default) or 'Thermal'
+    %       tolerance_error - convergence tolerance of the coupled iterative procedure
+    %                         (default 1)
+    %       DataFolder      - folder containing the mesh MAT-file
     %
     %   Output:
-    %       InfoSim - simulation structure containing model data and results
+    %       info_sim - simulation structure containing model data and results
     %
     %   Suhaib Ardah
     % **********************************************************************************
@@ -26,9 +26,9 @@ function InfoSim = runEbFVM(geometry, analysisType, toleranceError, options)
     arguments
         geometry (1, 1) string {mustBeMember(geometry, ...
             ["Dimple", "Herringbone", "SawTooth"])} = "Dimple"
-        analysisType (1, 1) string {mustBeMember(analysisType, ...
+        analysis_type (1, 1) string {mustBeMember(analysis_type, ...
             ["Isothermal", "Thermal"])} = "Isothermal"
-        toleranceError (1, 1) double {mustBePositive} = 1
+        tolerance_error (1, 1) double {mustBePositive} = 1
         options.DataFolder {mustBeTextScalar, mustBeFolder}
     end
 
@@ -39,12 +39,12 @@ function InfoSim = runEbFVM(geometry, analysisType, toleranceError, options)
 
     %% Run simulation
     % Pass DataFolder on only if given, so runCase's default applies otherwise
-    dataOptions = namedargs2cell(options);
-    InfoSim = runCase(geometry, analysisType, toleranceError, dataOptions{:}, ...
+    data_options = namedargs2cell(options);
+    info_sim = runCase(geometry, analysis_type, tolerance_error, data_options{:}, ...
         PlotMesh = true);
 
     %% Plot results
-    PostProcessing(InfoSim);
+    PostProcessing(info_sim);
     diary off;
 
 end

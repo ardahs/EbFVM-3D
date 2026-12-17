@@ -1,12 +1,12 @@
-function InfoSim = setCouplingTolerance(InfoSim, toleranceError)
+function info_sim = setCouplingTolerance(info_sim, tolerance_error)
     % Set coupling tolerance
     %
     % Args:
-    %     InfoSim: The simulation information struct
-    %     toleranceError: The numerical error tolerance
+    %     info_sim: The simulation information struct
+    %     tolerance_error: The numerical error tolerance
     %
     % Returns:
     %     The simulation information struct
 
-    InfoSim.BSModels.numericalOptions.solverCoupling.toleranceError = toleranceError;
+    info_sim.BSModels.numericalOptions.solverCoupling.toleranceError = tolerance_error;
 end

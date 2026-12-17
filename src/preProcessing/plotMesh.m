@@ -1,22 +1,22 @@
-function plotMesh(InfoSim, geometryName)
+function plotMesh(info_sim, geometry_name)
     % Plot selected mesh
     %
     % Args:
-    %     InfoSim: The simulation information struct
-    %     geometryName: The geometry name shown in the plot title
+    %     info_sim: The simulation information struct
+    %     geometry_name: The geometry name shown in the plot title
 
-    D2       = InfoSim.BSGridCFD.BSGridCFD_2D;
-    coords2D = D2.nodes.coords;
-    faces2D  = D2.elements.nodesConnec;
+    d2       = info_sim.BSGridCFD.BSGridCFD_2D;
+    coords_2d = d2.nodes.coords;
+    faces_2d  = d2.elements.nodesConnec;
 
-    M    = InfoSim.BSModels.modelBearing;
-    R_mm = M.parametersBearing.bearingRadius * 1e3;
-    W_mm = 0.5 * M.parametersBearing.bearingWidth * 1e3;
-    XY   = [coords2D(:, 1) * R_mm, coords2D(:, 2) * W_mm];
+    m    = info_sim.BSModels.modelBearing;
+    r_mm = m.parametersBearing.bearingRadius * 1e3;
+    w_mm = 0.5 * m.parametersBearing.bearingWidth * 1e3;
+    xy   = [coords_2d(:, 1) * r_mm, coords_2d(:, 2) * w_mm];
 
     figure('Color', 'w', 'Units', 'normalized', 'Position', [0.1 0.3 0.3 0.3]);
-    patch('Vertices', [XY, zeros(size(XY, 1), 1)], ...
-          'Faces', faces2D, ...
+    patch('Vertices', [xy, zeros(size(xy, 1), 1)], ...
+          'Faces', faces_2d, ...
           'FaceColor', 'none', ...
           'EdgeColor', 'k', ...
           'LineWidth', 0.5);
@@ -25,7 +25,7 @@ function plotMesh(InfoSim, geometryName)
     axis("equal", "tight");
     box("on");
 
-    title(sprintf('%s Mesh', geometryName), 'Interpreter', 'none', 'FontSize', 14);
+    title(sprintf('%s Mesh', geometry_name), 'Interpreter', 'none', 'FontSize', 14);
     xlabel('$x$ (mm)', 'Interpreter', 'latex', 'FontSize', 14);
     ylabel('$y$ (mm)', 'Interpreter', 'latex', 'FontSize', 14);
 

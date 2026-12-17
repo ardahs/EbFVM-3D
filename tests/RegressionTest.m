@@ -7,21 +7,21 @@ classdef (TestTags = ["Regression"]) RegressionTest < matlab.unittest.TestCase
     %   Regenerate the references with generateRegressionReferences.
 
     properties (Constant)
-        Geometry = 'PlainJournal'
+        geometry = 'PlainJournal'
         % Coupling tolerance for each analysis type
-        ToleranceError = struct('Isothermal', 1, 'Thermal', 1e-3)
-        RelTol = 1e-6
-        AbsTol = 1e-12
+        tolerance_error = struct('Isothermal', 1, 'Thermal', 1e-3)
+        rel_tol = 1e-6
+        abs_tol = 1e-12
     end
 
     properties (TestParameter)
-        analysisType = {"Isothermal", "Thermal"}
+        analysis_type = {"Isothermal", "Thermal"}
     end
 
     methods (TestClassSetup)
 
-        function addSourceToPath(testCase)
-            testCase.applyFixture(matlab.unittest.fixtures.PathFixture( ...
+        function addSourceToPath(test_case)
+            test_case.applyFixture(matlab.unittest.fixtures.PathFixture( ...
                 fullfile(RegressionTest.repoRoot(), 'src'), ...
                 IncludingSubfolders = true));
         end
@@ -30,21 +30,21 @@ classdef (TestTags = ["Regression"]) RegressionTest < matlab.unittest.TestCase
 
     methods (Test)
 
-        function matchesReference(testCase, analysisType)
-            referenceFile = RegressionTest.referenceFile(analysisType);
-            testCase.assertTrue(isfile(referenceFile), ...
+        function matchesReference(test_case, analysis_type)
+            reference_file = RegressionTest.referenceFile(analysis_type);
+            test_case.assertTrue(isfile(reference_file), ...
                 sprintf( ...
                 'Reference file %s not found. Run generateRegressionReferences.', ...
-                referenceFile));
-            expected = load(referenceFile).results;
+                reference_file));
+            expected = load(reference_file).results;
 
-            actual = RegressionTest.runAndExtract(analysisType);
+            actual = RegressionTest.runAndExtract(analysis_type);
 
             for name = string(fieldnames(expected))'
-                testCase.verifyEqual(actual.(name), expected.(name), ...
-                    'RelTol', RegressionTest.RelTol, 'AbsTol', ...
-                    RegressionTest.AbsTol, ...
-                    sprintf('%s: %s differs from the reference.', analysisType, name));
+                test_case.verifyEqual(actual.(name), expected.(name), ...
+                    'RelTol', RegressionTest.rel_tol, 'AbsTol', ...
+                    RegressionTest.abs_tol, ...
+                    sprintf('%s: %s differs from the reference.', analysis_type, name));
             end
         end
 
@@ -52,17 +52,17 @@ classdef (TestTags = ["Regression"]) RegressionTest < matlab.unittest.TestCase
 
     methods (Static)
 
-        function results = runAndExtract(analysisType)
+        function results = runAndExtract(analysis_type)
             % RUNANDEXTRACT Run the regression case and keep only the numbers compared
             % in the test
-            InfoSim = runCase(RegressionTest.Geometry, analysisType, ...
-                              RegressionTest.ToleranceError.(analysisType), ...
+            info_sim = runCase(RegressionTest.geometry, analysis_type, ...
+                              RegressionTest.tolerance_error.(analysis_type), ...
                               DataFolder = fullfile(RegressionTest.repoRoot(), ...
                               'data', 'regression'));
 
-            solver = InfoSim.BSModels.numericalOptions.solverStatic;
-            nodes  = InfoSim.BSGridCFD.BSGridCFD_2D.nodes;
-            nodes3D = InfoSim.BSGridCFD.BSGridCFD_3D.nodes;
+            solver = info_sim.BSModels.numericalOptions.solverStatic;
+            nodes  = info_sim.BSGridCFD.BSGridCFD_2D.nodes;
+            nodes_3d = info_sim.BSGridCFD.BSGridCFD_3D.nodes;
             results = struct( ...
                 'Xr', solver.Xr, ...
                 'Yr', solver.Yr, ...
@@ -71,14 +71,14 @@ classdef (TestTags = ["Regression"]) RegressionTest < matlab.unittest.TestCase
                 'pHydro', nodes.pHydro(:), ...
                 'thetaHydro', nodes.thetaHydro(:), ...
                 'H2H1', nodes.H2H1(:), ...
-                'T_fluid', nodes3D.T_fluid(:), ...
-                'mu', nodes3D.mu(:));
+                'T_fluid', nodes_3d.T_fluid(:), ...
+                'mu', nodes_3d.mu(:));
         end
 
-        function file = referenceFile(analysisType)
+        function file = referenceFile(analysis_type)
             file = fullfile(RegressionTest.repoRoot(), 'tests', 'reference', ...
-                            sprintf('%s_%s.mat', RegressionTest.Geometry, ...
-                            analysisType));
+                            sprintf('%s_%s.mat', RegressionTest.geometry, ...
+                            analysis_type));
         end
 
         function root = repoRoot()

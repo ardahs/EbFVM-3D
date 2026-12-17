@@ -1,4 +1,4 @@
-function [z, funcEval] = nsold_dirder(problem, xc, w, fc, funcEval)
+function [z, func_eval] = nsold_dirder(problem, xc, w, fc, func_eval)
     % Compute a finite difference directional derivative
     %
     % (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
@@ -9,7 +9,7 @@ function [z, funcEval] = nsold_dirder(problem, xc, w, fc, funcEval)
 
     %% Internal control parameters
     epsnew   = problem.options.FinDiffRelStep;
-    TypicalX = problem.options.TypicalX;
+    typical_x = problem.options.TypicalX;
     n        = problem.auxiliar.n;
 
     %% Scale the step
@@ -21,14 +21,14 @@ function [z, funcEval] = nsold_dirder(problem, xc, w, fc, funcEval)
     %% Now scale the difference increment.
     xs = (xc' * w) / norm(w);
     if xs ~= 0e0
-        epsnew = epsnew * max(abs(xs), TypicalX) * sign(xs);
+        epsnew = epsnew * max(abs(xs), typical_x) * sign(xs);
     end
     epsnew = epsnew / norm(w);
 
     %% del and f1 could share the same space if storage is more important than clarity
     del      = xc + epsnew * w;
     f1       = feval(problem.fun, del);
-    funcEval = funcEval + 1;
+    func_eval = func_eval + 1;
     z        = (f1 - fc) / epsnew;
 
 end

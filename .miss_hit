@@ -6,9 +6,11 @@ line_length: 88
 align_round_brackets: false  # else line_length is difficult to enforce
 suppress_rule: "unicode"
 
+regex_parameter_name: "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+regex_attribute_name: "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+
 # Would ideally follow a convention, but inconsistent use across mature codebase makes
 # this difficult to enforce at present
-suppress_rule: "naming_parameters"
 suppress_rule: "naming_classes"
 suppress_rule: "naming_functions"
 suppress_rule: "naming_scripts"

@@ -1,5 +1,6 @@
-function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc, fc, ...
-    xinit, exitflag, funcEval)
+function [x, error, total_iters, exitflag, func_eval] = ...
+    nsoli_dtfqmr(problem, xc, fc, ...
+    xinit, exitflag, func_eval)
     % Forward difference TFQMR solver for use in nsoli (see item 3.1)
     %
     % Note that for Newton-GMRES we incorporate any preconditioning
@@ -13,7 +14,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc,
     %     fc: current function solution
     %     xinit: initial iterate (xinit = 0 is the default; this is
     %         a reasonable choice unless restarts are needed.
-    %     funcEval: function evaluation count
+    %     func_eval: function evaluation count
     %
     % Returns:
     %     The outputs, in order.
@@ -21,7 +22,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc,
     %     - x: solution
     %     - error: vector of residual norms for the history of the iteration
     %     - total_iters: number of iterations
-    %     - funcEval: updated function evaluation count
+    %     - func_eval: updated function evaluation count
     %
     % Note:
     %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
@@ -40,7 +41,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc,
     r      = b;
     if ~isempty(xinit)
         x             = xinit;
-        [z, funcEval] = nsoli_dirder(problem, xc, x, fc, funcEval);
+        [z, func_eval] = nsoli_dirder(problem, xc, x, fc, func_eval);
         r             = -z - fc;
     end
     u             = zeros(n, 2);
@@ -49,7 +50,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc,
     y(:, 1)        = r;
     k             = 0;
     d             = zeros(n, 1);
-    [v, funcEval] = nsoli_dirder(problem, xc, y(:, 1), fc, funcEval);
+    [v, func_eval] = nsoli_dirder(problem, xc, y(:, 1), fc, func_eval);
     u(:, 1)        = v;
     theta         = 0;
     eta           = 0;
@@ -71,7 +72,8 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc,
             % Compute y2 and u2 only if you have to
             if j == 2
                 y(:, 2)             = y(:, 1) - alpha * v;
-                [u(:, 2), funcEval] = nsoli_dirder(problem, xc, y(:, 2), fc, funcEval);
+                [u(:, 2), func_eval] = nsoli_dirder(problem, xc, y(:, 2), fc, ...
+                    func_eval);
             end
             m     = 2 * k - 2 + j;
             w     = w - alpha * u(:, j);
@@ -97,7 +99,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc,
         beta               = rhon / rho;
         rho                = rhon;
         y(:, 1)             = w + beta * y(:, 2);
-        [u(:, 1), funcEval] = nsoli_dirder(problem, xc, y(:, 1), fc, funcEval);
+        [u(:, 1), func_eval] = nsoli_dirder(problem, xc, y(:, 1), fc, func_eval);
         v                  = u(:, 1) + beta * (u(:, 2) + beta * v);
         error              = [error, tau];
         total_iters        = k;

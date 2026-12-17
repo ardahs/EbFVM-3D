@@ -1,26 +1,26 @@
-function InfoSim = loadInputFile(fileName)
+function info_sim = loadInputFile(file_name)
     % Check input file and load InfoSim structure
     %
     % Args:
-    %     fileName: The name of the file containing the mesh data
+    %     file_name: The name of the file containing the mesh data
     %
     % Returns:
     %     The simulation information struct
 
-    if ~isfile(fileName)
+    if ~isfile(file_name)
         error(['Required input file not found: %s\n\n' ...
                'Please download the benchmark data from Zenodo:\n' ...
                'https://doi.org/10.5281/zenodo.19432407\n\n' ...
                'Then place the file in the data/publication folder in the ' ...
                'repository root, or pass the folder containing it as DataFolder.'], ...
-               fileName);
+               file_name);
     end
 
-    S = load(fileName, 'InfoSim');
+    s = load(file_name, 'InfoSim');
 
-    if ~isfield(S, 'InfoSim')
-        error('The file %s does not contain the variable ''InfoSim''.', fileName);
+    if ~isfield(s, 'InfoSim')
+        error('The file %s does not contain the variable ''InfoSim''.', file_name);
     end
 
-    InfoSim = S.InfoSim;
+    info_sim = s.InfoSim;
 end

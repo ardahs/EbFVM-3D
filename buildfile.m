@@ -54,11 +54,11 @@ function runCodeIssues(context)
     % Raise an error for any issue above "info" severity
     problems = issues(string(issues.Severity) ~= "info", :);
     if ~isempty(problems)
-        errorStruct.message = sprintf( ...
+        error_struct.message = sprintf( ...
             'Code Analyser identified %d issues above info severity.', ...
             height(problems));
-        errorStruct.identifier = 'runCodeIssues:issuesFound';
-        error(errorStruct);
+        error_struct.identifier = 'runCodeIssues:issuesFound';
+        error(error_struct);
     end
 end
 

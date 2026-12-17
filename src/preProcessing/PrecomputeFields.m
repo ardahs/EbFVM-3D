@@ -1,27 +1,29 @@
-function InfoSim = PrecomputeFields(InfoSim)
+function info_sim = PrecomputeFields(info_sim)
     % Precompute simulation fieds
 
     %% Auxilary variables
-    BSModels     = InfoSim.BSModels;
-    BSGridCFD_2D = InfoSim.BSGridCFD.BSGridCFD_2D;
-    BSGridCFD_3D = InfoSim.BSGridCFD.BSGridCFD_3D;
+    bs_models     = info_sim.BSModels;
+    bs_grid_cfd_2d = info_sim.BSGridCFD.BSGridCFD_2D;
+    bs_grid_cfd_3d = info_sim.BSGridCFD.BSGridCFD_3D;
 
     %% Set static calculation inputs
-    BSModels = updateSurfaceVelocity(BSModels);
+    bs_models = updateSurfaceVelocity(bs_models);
 
     %% Set initial film thickness
-    [BSGridCFD_2D, BSGridCFD_3D] = initialFilmThickness(BSGridCFD_2D, BSGridCFD_3D, ...
-        BSModels);
+    [bs_grid_cfd_2d, bs_grid_cfd_3d] = ...
+        initialFilmThickness(bs_grid_cfd_2d, bs_grid_cfd_3d, ...
+        bs_models);
 
     %% Update dimensionless parameters
-    BSModels = Dimensionless_parameters(BSModels);
+    bs_models = Dimensionless_parameters(bs_models);
 
     %% Preallocate THL fields
-    BSGridCFD_3D = initialiseFields(BSGridCFD_2D, BSGridCFD_3D, InfoSim.BSModels);
+    bs_grid_cfd_3d = initialiseFields(bs_grid_cfd_2d, bs_grid_cfd_3d, ...
+        info_sim.BSModels);
 
     %% Update solutions
-    InfoSim.BSModels               = BSModels;
-    InfoSim.BSGridCFD.BSGridCFD_2D = BSGridCFD_2D;
-    InfoSim.BSGridCFD.BSGridCFD_3D = BSGridCFD_3D;
+    info_sim.BSModels               = bs_models;
+    info_sim.BSGridCFD.BSGridCFD_2D = bs_grid_cfd_2d;
+    info_sim.BSGridCFD.BSGridCFD_3D = bs_grid_cfd_3d;
 
 end

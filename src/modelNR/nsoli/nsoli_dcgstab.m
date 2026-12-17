@@ -1,5 +1,5 @@
-function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc, ...
-    fc, xinit, exitflag, funcEval)
+function [x, error, total_iters, exitflag, func_eval] = nsoli_dcgstab(problem, xc, ...
+    fc, xinit, exitflag, func_eval)
     % Forward difference Bi-CGSTAB solver for use in nsoli (see item 3.1)
     %
     % Note that for Newton-GMRES we incorporate any preconditioning
@@ -14,7 +14,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc
     %     xinit: initial iterate (xinit = 0 is the default; this is
     %         a reasonable choice unless restarts are needed.
     %     kryflag: flag for Krylov method occurence
-    %     funcEval: function evaluation count
+    %     func_eval: function evaluation count
     %
     % Returns:
     %     The outputs, in order.
@@ -22,7 +22,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc
     %     - x: solution
     %     - error: vector of residual norms for the history of the iteration
     %     - total_iters: number of iterations
-    %     - funcEval: updated function evaluation count
+    %     - func_eval: updated function evaluation count
     %
     % Note:
     %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
@@ -45,7 +45,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc
     r = b;
     if ~isempty(xinit)
         x             = xinit;
-        [z, funcEval] = nsoli_dirder(problem, xc, x, fc, funcEval);
+        [z, func_eval] = nsoli_dirder(problem, xc, x, fc, func_eval);
         r             = -z - fc;
     end
     hatr0  = r;
@@ -69,7 +69,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc
         end
         beta          = (rho(k + 1) / rho(k)) * (alpha / omega);
         p             = r + beta * (p - omega * v);
-        [v, funcEval] = nsoli_dirder(problem, xc, p, fc, funcEval);
+        [v, func_eval] = nsoli_dirder(problem, xc, p, fc, func_eval);
         tau           = hatr0' * v;
         if tau == 0
             fprintf('   ERROR: Bi-CGSTAB breakdown, tau = 0 \n');
@@ -78,7 +78,7 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc
         end
         alpha         = rho(k + 1) / tau;
         s             = r - alpha * v;
-        [t, funcEval] = nsoli_dirder(problem, xc, s, fc, funcEval);
+        [t, func_eval] = nsoli_dirder(problem, xc, s, fc, func_eval);
         tau           = t' * t;
         if tau == 0
             fprintf('   ERROR: Bi-CGSTAB breakdown, t = 0 \n');

@@ -3,9 +3,9 @@ classdef (TestTags = ["Unit"]) PlaceholderUnitTest < matlab.unittest.TestCase
 
     methods (Test)
 
-        function placeholder(testCase)
+        function placeholder(test_case)
             % Placeholder until the unit tests are added.
-            testCase.verifyTrue(true);
+            test_case.verifyTrue(true);
         end
 
     end

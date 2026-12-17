@@ -1,52 +1,55 @@
-function [Ap, Atheta, B] = JFO_EbFVM_cfdCoeffs_Calc(Ap, Atheta, B, nodesConnec, BD, ...
-    BC, BS, pointers2CFDMatrix, sD, sC, sTS, sNS, sT, thetaHydroPrev)
+function [a_p, a_theta, b] = ...
+    JFO_EbFVM_cfdCoeffs_Calc(a_p, a_theta, b, nodes_connec, bd, ...
+    bc, bs, pointers_to_cfd_matrix, s_d, s_c, s_ts, s_ns, s_t, theta_hydro_prev)
     % Calculate 2D element coefficients of generalised Reynolds equation with
     % JFO cavitation model discretised using Element-based Finite Volume
 
     %% Auxiliary variables
-    [numElements, numNodesPerElement] = size(nodesConnec);
+    [num_elements, num_nodes_per_element] = size(nodes_connec);
 
     %% Re-start coefficient matrices and vector
-    Ap     = 0 * Ap;
-    Atheta = 0 * Atheta;
-    B      = 0 * B;
+    a_p     = 0 * a_p;
+    a_theta = 0 * a_theta;
+    b      = 0 * b;
 
     %% Update element properties
-    for ielem = 1:numElements
+    for ielem = 1:num_elements
 
-        if numNodesPerElement == 3  % Triangular element
+        if num_nodes_per_element == 3  % Triangular element
             % Diffusive terms
-            AD = reshape((BD(:, :, ielem)) * (reshape( ...
-                permute(sD(:, :, nodesConnec(ielem, :)), [3 2 1]), 12, 1)), 3, 3)';
+            ad = reshape((bd(:, :, ielem)) * (reshape( ...
+                permute(s_d(:, :, nodes_connec(ielem, :)), [3 2 1]), 12, 1)), 3, 3)';
             % Convective terms
-            qC = (BC(:, :, ielem)) * (reshape(sC(nodesConnec(ielem, :), :), 6, 1));
-            AC = FWUS1_tria1(qC);
+            q_c = (bc(:, :, ielem)) * (reshape(s_c(nodes_connec(ielem, :), :), 6, 1));
+            ac = FWUS1_tria1(q_c);
             % Source terms
-            AC([1 5 9]) = AC([1 5 9]) + (BS(:, :, ielem) .* (sTS(nodesConnec(ielem, ...
-                :)) + sNS(nodesConnec(ielem, :)) + sT(nodesConnec(ielem, :))))';
-            AS = -BS(:, :, ielem) .* sT(nodesConnec(ielem, :)) .* ...
-                thetaHydroPrev(nodesConnec(ielem, :), 1);
+            ac([1 5 9]) = ac([1 5 9]) + ...
+                (bs(:, :, ielem) .* (s_ts(nodes_connec(ielem, ...
+                :)) + s_ns(nodes_connec(ielem, :)) + s_t(nodes_connec(ielem, :))))';
+            as = -bs(:, :, ielem) .* s_t(nodes_connec(ielem, :)) .* ...
+                theta_hydro_prev(nodes_connec(ielem, :), 1);
 
-        elseif numNodesPerElement == 4  % Quadrangular element
+        elseif num_nodes_per_element == 4  % Quadrangular element
             % Diffusive terms
-            AD = reshape((BD(:, :, ielem)) * (reshape( ...
-                permute(sD(:, :, nodesConnec(ielem, :)), [3 2 1]), 16, 1)), 4, 4)';
+            ad = reshape((bd(:, :, ielem)) * (reshape( ...
+                permute(s_d(:, :, nodes_connec(ielem, :)), [3 2 1]), 16, 1)), 4, 4)';
             % Convective terms
-            qC = (BC(:, :, ielem)) * (reshape(sC(nodesConnec(ielem, :), :), 8, 1));
-            AC = FWUS1_quad1(qC);
+            q_c = (bc(:, :, ielem)) * (reshape(s_c(nodes_connec(ielem, :), :), 8, 1));
+            ac = FWUS1_quad1(q_c);
             % Source terms
-            AC([1 6 11 16]) = AC([1 6 11 16]) + (BS(:, :, ielem) .* ...
-                (sTS(nodesConnec(ielem, :)) + sNS(nodesConnec(ielem, :)) + ...
-                sT(nodesConnec(ielem, :))))';
-            AS = -BS(:, :, ielem) .* sT(nodesConnec(ielem, :)) .* ...
-                thetaHydroPrev(nodesConnec(ielem, :), 1);
+            ac([1 6 11 16]) = ac([1 6 11 16]) + (bs(:, :, ielem) .* ...
+                (s_ts(nodes_connec(ielem, :)) + s_ns(nodes_connec(ielem, :)) + ...
+                s_t(nodes_connec(ielem, :))))';
+            as = -bs(:, :, ielem) .* s_t(nodes_connec(ielem, :)) .* ...
+                theta_hydro_prev(nodes_connec(ielem, :), 1);
         end
 
         % Organise terms in the sparse coefficient matrices
-        Ap(pointers2CFDMatrix(:, :, ielem)) = Ap(pointers2CFDMatrix(:, :, ielem)) + AD;
-        Atheta(pointers2CFDMatrix(:, :, ielem)) = ...
-            Atheta(pointers2CFDMatrix(:, :, ielem)) + AC;
-        B(nodesConnec(ielem, :)) = B(nodesConnec(ielem, :)) + AS';
+        a_p(pointers_to_cfd_matrix(:, :, ielem)) = ...
+            a_p(pointers_to_cfd_matrix(:, :, ielem)) + ad;
+        a_theta(pointers_to_cfd_matrix(:, :, ielem)) = ...
+            a_theta(pointers_to_cfd_matrix(:, :, ielem)) + ac;
+        b(nodes_connec(ielem, :)) = b(nodes_connec(ielem, :)) + as';
 
     end
 

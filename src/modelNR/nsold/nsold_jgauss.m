@@ -17,7 +17,7 @@ function problem = nsold_jgauss(problem)
     itsham   = problem.auxiliar.itsham;
     jac_age  = problem.auxiliar.jac_age;
     armflag  = problem.auxiliar.armflag;
-    funcEval = problem.auxiliar.funcEval;
+    func_eval = problem.auxiliar.funcEval;
 
     %% Internal control parameters
     isham = problem.options.Isham;
@@ -32,13 +32,13 @@ function problem = nsold_jgauss(problem)
         jac_age = -1;
         if jdiff == 1
             if (problem.options.nl ~= 0) && (problem.options.nu ~= 0)
-                [jac, funcEval] = nsold_bandjac(problem, xc, fc, funcEval);
+                [jac, func_eval] = nsold_bandjac(problem, xc, fc, func_eval);
             else
-                [jac, funcEval] = nsold_diffjac(problem, xc, fc, funcEval);
+                [jac, func_eval] = nsold_diffjac(problem, xc, fc, func_eval);
             end
         else
             [~, jac] = feval(problem.fun, xc);
-            funcEval = funcEval + 1;
+            func_eval = func_eval + 1;
         end
     end
 
@@ -52,7 +52,7 @@ function problem = nsold_jgauss(problem)
     problem.auxiliar.jac_age   = jac_age + 1;
     problem.auxiliar.itsham    = itsham - 1;
     problem.auxiliar.jac       = jac;
-    problem.auxiliar.funcEval  = funcEval;
+    problem.auxiliar.funcEval  = func_eval;
     problem.auxiliar.iteration = itc;
 
 end

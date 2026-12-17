@@ -1,41 +1,41 @@
-function [BSGridCFD_2D, BSGridCFD_3D] = Energy_EbFVM(BSModels, BSGridCFD_2D, ...
-    BSGridCFD_3D)
+function [bs_grid_cfd_2d, bs_grid_cfd_3d] = Energy_EbFVM(bs_models, bs_grid_cfd_2d, ...
+    bs_grid_cfd_3d)
     % Solve the thermal problem of a general rigid misaligned journal bearing
 
     %% Auxiliary variables
-    Nz   = BSGridCFD_3D.ExtrusionNodes.ZNodesFluid;
-    df_T = BSModels.modelThermal.T_supply;
+    nz   = bs_grid_cfd_3d.ExtrusionNodes.ZNodesFluid;
+    df_t = bs_models.modelThermal.T_supply;
 
     %% Update local fluid flow
-    BSGridCFD_3D = computeLubricantFlow(BSGridCFD_2D, BSGridCFD_3D, BSModels);
+    bs_grid_cfd_3d = computeLubricantFlow(bs_grid_cfd_2d, bs_grid_cfd_3d, bs_models);
 
     %% Update thermal transport properties
-    BSGridCFD_3D.nodes = EnergyFluid(BSGridCFD_2D.nodes, BSGridCFD_3D.nodes, ...
-        BSModels, Nz, BSGridCFD_3D);
+    bs_grid_cfd_3d.nodes = EnergyFluid(bs_grid_cfd_2d.nodes, bs_grid_cfd_3d.nodes, ...
+        bs_models, nz, bs_grid_cfd_3d);
 
     %% Update thermal coefficient matrices
-    [BSGridCFD_3D] = Organise_fluidEnergy_EbFVM_cfdCoeffs(BSGridCFD_3D, BSModels);
+    [bs_grid_cfd_3d] = Organise_fluidEnergy_EbFVM_cfdCoeffs(bs_grid_cfd_3d, bs_models);
 
     %% Solve system of equations
-    [At_sparce] = MRS2Sparce(BSGridCFD_3D.calcMatrices.cfdCoeffs.At_BC, ...
-        BSGridCFD_3D.calcMatrices.cfdCoeffs.JA, BSGridCFD_3D.nodes.numNodes);
-    T = At_sparce \ BSGridCFD_3D.calcMatrices.cfdCoeffs.B_BC';
+    [a_t_sparse] = MRS2Sparce(bs_grid_cfd_3d.calcMatrices.cfdCoeffs.At_BC, ...
+        bs_grid_cfd_3d.calcMatrices.cfdCoeffs.JA, bs_grid_cfd_3d.nodes.numNodes);
+    t = a_t_sparse \ bs_grid_cfd_3d.calcMatrices.cfdCoeffs.B_BC';
 
     %% Update fluid thermal solution
-    BSGridCFD_3D.nodes.T_fluid = T .* df_T;
+    bs_grid_cfd_3d.nodes.T_fluid = t .* df_t;
 
 end
 
-function [Ap_sparce] = MRS2Sparce(Ap, JAp, nnodes)
+function [a_p_sparse] = MRS2Sparce(a_p, ja_p, nnodes)
     % **********************************************************************************
     % Converts a Modified Row Storage (MRS) matrix to a MATLAB sparse matrix.
-    % Diagonal entries are stored in Ap(1,i); off-diagonal entries are stored
-    % in Ap(1,j) with column indices given by JAp(1,j), for j in the range
-    % [JAp(1,i), JAp(1,i+1)-1].
+    % Diagonal entries are stored in a_p(1,i); off-diagonal entries are stored
+    % in a_p(1,j) with column indices given by ja_p(1,j), for j in the range
+    % [ja_p(1,i), ja_p(1,i+1)-1].
     % **********************************************************************************
 
     %% Initialise storage arrays
-    nnzero = (size(Ap, 2) - 1);
+    nnzero = (size(a_p, 2) - 1);
     r      = zeros(nnzero, 1);
     c      = zeros(nnzero, 1);
     s      = zeros(nnzero, 1);
@@ -47,17 +47,17 @@ function [Ap_sparce] = MRS2Sparce(Ap, JAp, nnodes)
         cont      = cont + 1;
         r(cont, 1) = i;
         c(cont, 1) = i;
-        s(cont, 1) = Ap(1, i);
+        s(cont, 1) = a_p(1, i);
         % Non-diagonal coefficients
-        for j = JAp(1, i):(JAp(1, i + 1) - 1)
+        for j = ja_p(1, i):(ja_p(1, i + 1) - 1)
             cont      = cont + 1;
             r(cont, 1) = i;
-            c(cont, 1) = JAp(1, j);
-            s(cont, 1) = Ap(1, j);
+            c(cont, 1) = ja_p(1, j);
+            s(cont, 1) = a_p(1, j);
         end
     end
 
     %% Assemble sparse matrix
-    Ap_sparce = sparse(r, c, s, nnodes, nnodes);
+    a_p_sparse = sparse(r, c, s, nnodes, nnodes);
 
 end

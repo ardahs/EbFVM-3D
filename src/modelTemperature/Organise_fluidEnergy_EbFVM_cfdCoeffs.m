@@ -1,78 +1,81 @@
-function [BSGridCFD_3D] = Organise_fluidEnergy_EbFVM_cfdCoeffs(BSGridCFD_3D, BSModels)
+function [bs_grid_cfd_3d] = ...
+    Organise_fluidEnergy_EbFVM_cfdCoeffs(bs_grid_cfd_3d, bs_models)
     % Calculate and assembly coefficients matrices for the solution of the
     % three-dimensional energy equation using the Element-based Finite Volume
 
     %% Auxilary variables
-    df_T = BSModels.modelThermal.T_supply;
+    df_t = bs_models.modelThermal.T_supply;
 
     %% Initialise coefficient matrices
-    At = 0 * BSGridCFD_3D.calcMatrices.cfdCoeffs.At;
-    B  = 0 * BSGridCFD_3D.calcMatrices.cfdCoeffs.B;
+    a_t = 0 * bs_grid_cfd_3d.calcMatrices.cfdCoeffs.At;
+    b  = 0 * bs_grid_cfd_3d.calcMatrices.cfdCoeffs.B;
 
     %% Extract transport and source terms at the element nodes
     % Diffusive (conduction) terms at the element nodes
-    sD  = BSGridCFD_3D.nodes.sD(:, :, :);
+    s_d  = bs_grid_cfd_3d.nodes.sD(:, :, :);
     % Convective (convection) terms at the element nodes
-    sC  = BSGridCFD_3D.nodes.sC(:, :, :);
+    s_c  = bs_grid_cfd_3d.nodes.sC(:, :, :);
     % Normal squeeze terms at the element nodes
-    sNS = BSGridCFD_3D.nodes.sNS(:, :, :);
+    s_ns = bs_grid_cfd_3d.nodes.sNS(:, :, :);
     % Temporal terms at the element nodes
-    sT  = BSGridCFD_3D.nodes.sT(:, :, :);
+    s_t  = bs_grid_cfd_3d.nodes.sT(:, :, :);
 
     %% Extract transport and source properties at elements
     % Element nodes connectivity
-    nodesConnec = BSGridCFD_3D.volumes.nodesConnec;
+    nodes_connec = bs_grid_cfd_3d.volumes.nodesConnec;
     % Diffusive properties
-    BD = BSGridCFD_3D.elements.BD;
+    bd = bs_grid_cfd_3d.elements.BD;
     % Convective properties
-    BC = BSGridCFD_3D.elements.BC;
+    bc = bs_grid_cfd_3d.elements.BC;
     % Source properties
-    BS = BSGridCFD_3D.elements.BS;
+    bs = bs_grid_cfd_3d.elements.BS;
     % Pointers to CFD matrices
-    pointers2CFDMatrix = BSGridCFD_3D.volumes.pointers2CFDMatrix;
+    pointers_to_cfd_matrix = bs_grid_cfd_3d.volumes.pointers2CFDMatrix;
 
     %% Calculate coefficient matrices (loop over 3D grid elements)
-    [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, ...
-        pointers2CFDMatrix, sD, sC, sNS, sT);
+    [a_t, b] = Energy_EbFVM_cfdCoeffs_Calc(a_t, b, nodes_connec, bd, bc, bs, ...
+        pointers_to_cfd_matrix, s_d, s_c, s_ns, s_t);
 
     %% Impose boundary conditions
-    At_BC = At;
-    B_BC  = B;
+    a_t_bc = a_t;
+    b_bc  = b;
 
     % Fixed thermal boundary condition
-    for iPartBC = 1:BSGridCFD_3D.BCs.fixedTemperature.numParts
-        for iNodeBC = 1:BSGridCFD_3D.BCs.fixedTemperature.parts(iPartBC, 1).numNodesBC
-            nodeID = BSGridCFD_3D.BCs.fixedTemperature.parts(iPartBC, ...
-                1).nodesID(iNodeBC, 1);
-            bcValue = BSGridCFD_3D.BCs.fixedTemperature.parts(iPartBC, ...
-                1).bcValues(:, :, iNodeBC);
+    for i_part_bc = 1:bs_grid_cfd_3d.BCs.fixedTemperature.numParts
+        for i_node_bc = 1:bs_grid_cfd_3d.BCs.fixedTemperature.parts(i_part_bc, ...
+            1).numNodesBC
+            node_id = bs_grid_cfd_3d.BCs.fixedTemperature.parts(i_part_bc, ...
+                1).nodesID(i_node_bc, 1);
+            bc_value = bs_grid_cfd_3d.BCs.fixedTemperature.parts(i_part_bc, ...
+                1).bcValues(:, :, i_node_bc);
 
-            At_BC(nonzeros(bcValue(3, :)))        = 0;
-            At_BC(nodeID)                        = 1;
-            BSGridCFD_3D.nodes.T_fluid(nodeID, 1) = (bcValue(2, 1) / df_T);
+            a_t_bc(nonzeros(bc_value(3, :)))        = 0;
+            a_t_bc(node_id)                        = 1;
+            bs_grid_cfd_3d.nodes.T_fluid(node_id, 1) = (bc_value(2, 1) / df_t);
 
-            B_BC(nodeID) = (bcValue(2, 1) / df_T);
+            b_bc(node_id) = (bc_value(2, 1) / df_t);
         end
     end
 
     % Periodic flow boundary condition
-    for iPartBC = 1:BSGridCFD_3D.BCs.periodicFlow.numParts
-        for iNodeBC = 1:BSGridCFD_3D.BCs.periodicFlow.parts(iPartBC, 1).numNodesBC
-            nodeID = BSGridCFD_3D.BCs.periodicFlow.parts(iPartBC, ...
-                1).nodesID(iNodeBC, 1);
-            bcValue = BSGridCFD_3D.BCs.periodicFlow.parts(iPartBC, 1).bcValues(:, :, ...
-                iNodeBC);
+    for i_part_bc = 1:bs_grid_cfd_3d.BCs.periodicFlow.numParts
+        for i_node_bc = 1:bs_grid_cfd_3d.BCs.periodicFlow.parts(i_part_bc, 1).numNodesBC
+            node_id = bs_grid_cfd_3d.BCs.periodicFlow.parts(i_part_bc, ...
+                1).nodesID(i_node_bc, 1);
+            bc_value = bs_grid_cfd_3d.BCs.periodicFlow.parts(i_part_bc, ...
+                1).bcValues(:, :, ...
+                i_node_bc);
 
-            At_BC(nonzeros(bcValue(5, :))) = At(nonzeros(bcValue(5, :))) + ...
-                At(nonzeros(bcValue(4, :)));
-            B_BC(nodeID) = B(nodeID) + B(bcValue(4, 1));
+            a_t_bc(nonzeros(bc_value(5, :))) = a_t(nonzeros(bc_value(5, :))) + ...
+                a_t(nonzeros(bc_value(4, :)));
+            b_bc(node_id) = b(node_id) + b(bc_value(4, 1));
         end
     end
 
     %% Update sparse matrices
-    BSGridCFD_3D.calcMatrices.cfdCoeffs.At    = At;
-    BSGridCFD_3D.calcMatrices.cfdCoeffs.At_BC = At_BC;
-    BSGridCFD_3D.calcMatrices.cfdCoeffs.B     = B;
-    BSGridCFD_3D.calcMatrices.cfdCoeffs.B_BC  = B_BC;
+    bs_grid_cfd_3d.calcMatrices.cfdCoeffs.At    = a_t;
+    bs_grid_cfd_3d.calcMatrices.cfdCoeffs.At_BC = a_t_bc;
+    bs_grid_cfd_3d.calcMatrices.cfdCoeffs.B     = b;
+    bs_grid_cfd_3d.calcMatrices.cfdCoeffs.B_BC  = b_bc;
 
 end
