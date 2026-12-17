@@ -10,7 +10,8 @@ function [problem] = brsola_jbroyden(problem)
     %     problem: updated data structure with the problem definition
     %
     % Note:
-    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Auxiliar variables
     itc         = problem.auxiliar.iteration;

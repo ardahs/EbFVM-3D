@@ -32,7 +32,8 @@ function [BSGridCFD_3D] = Organise_fluidEnergy_EbFVM_cfdCoeffs(BSGridCFD_3D, BSM
     pointers2CFDMatrix = BSGridCFD_3D.volumes.pointers2CFDMatrix;
 
     %% Calculate coefficient matrices (loop over 3D grid elements)
-    [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, pointers2CFDMatrix, sD, sC, sNS, sT);
+    [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, ...
+        pointers2CFDMatrix, sD, sC, sNS, sT);
 
     %% Impose boundary conditions
     At_BC = At;
@@ -41,8 +42,10 @@ function [BSGridCFD_3D] = Organise_fluidEnergy_EbFVM_cfdCoeffs(BSGridCFD_3D, BSM
     % Fixed thermal boundary condition
     for iPartBC = 1:BSGridCFD_3D.BCs.fixedTemperature.numParts
         for iNodeBC = 1:BSGridCFD_3D.BCs.fixedTemperature.parts(iPartBC, 1).numNodesBC
-            nodeID  = BSGridCFD_3D.BCs.fixedTemperature.parts(iPartBC, 1).nodesID(iNodeBC, 1);
-            bcValue = BSGridCFD_3D.BCs.fixedTemperature.parts(iPartBC, 1).bcValues(:, :, iNodeBC);
+            nodeID = BSGridCFD_3D.BCs.fixedTemperature.parts(iPartBC, ...
+                1).nodesID(iNodeBC, 1);
+            bcValue = BSGridCFD_3D.BCs.fixedTemperature.parts(iPartBC, ...
+                1).bcValues(:, :, iNodeBC);
 
             At_BC(nonzeros(bcValue(3, :)))        = 0;
             At_BC(nodeID)                        = 1;
@@ -55,10 +58,13 @@ function [BSGridCFD_3D] = Organise_fluidEnergy_EbFVM_cfdCoeffs(BSGridCFD_3D, BSM
     % Periodic flow boundary condition
     for iPartBC = 1:BSGridCFD_3D.BCs.periodicFlow.numParts
         for iNodeBC = 1:BSGridCFD_3D.BCs.periodicFlow.parts(iPartBC, 1).numNodesBC
-            nodeID  = BSGridCFD_3D.BCs.periodicFlow.parts(iPartBC, 1).nodesID(iNodeBC, 1);
-            bcValue = BSGridCFD_3D.BCs.periodicFlow.parts(iPartBC, 1).bcValues(:, :, iNodeBC);
+            nodeID = BSGridCFD_3D.BCs.periodicFlow.parts(iPartBC, ...
+                1).nodesID(iNodeBC, 1);
+            bcValue = BSGridCFD_3D.BCs.periodicFlow.parts(iPartBC, 1).bcValues(:, :, ...
+                iNodeBC);
 
-            At_BC(nonzeros(bcValue(5, :))) = At(nonzeros(bcValue(5, :))) + At(nonzeros(bcValue(4, :)));
+            At_BC(nonzeros(bcValue(5, :))) = At(nonzeros(bcValue(5, :))) + ...
+                At(nonzeros(bcValue(4, :)));
             B_BC(nodeID) = B(nodeID) + B(bcValue(4, 1));
         end
     end

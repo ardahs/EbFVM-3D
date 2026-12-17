@@ -4,7 +4,8 @@ function [problem] = nsold_armijo(problem)
     % (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
     %
     % Note:
-    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Auxilar variables
     xc        = problem.auxiliar.xc;

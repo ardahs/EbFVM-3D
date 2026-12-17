@@ -33,14 +33,17 @@ classdef (TestTags = ["Regression"]) RegressionTest < matlab.unittest.TestCase
         function matchesReference(testCase, analysisType)
             referenceFile = RegressionTest.referenceFile(analysisType);
             testCase.assertTrue(isfile(referenceFile), ...
-                sprintf('Reference file %s not found. Run generateRegressionReferences.', referenceFile));
+                sprintf( ...
+                'Reference file %s not found. Run generateRegressionReferences.', ...
+                referenceFile));
             expected = load(referenceFile).results;
 
             actual = RegressionTest.runAndExtract(analysisType);
 
             for name = string(fieldnames(expected))'
                 testCase.verifyEqual(actual.(name), expected.(name), ...
-                    'RelTol', RegressionTest.RelTol, 'AbsTol', RegressionTest.AbsTol, ...
+                    'RelTol', RegressionTest.RelTol, 'AbsTol', ...
+                    RegressionTest.AbsTol, ...
                     sprintf('%s: %s differs from the reference.', analysisType, name));
             end
         end
@@ -50,10 +53,12 @@ classdef (TestTags = ["Regression"]) RegressionTest < matlab.unittest.TestCase
     methods (Static)
 
         function results = runAndExtract(analysisType)
-            % RUNANDEXTRACT Run the regression case and keep only the numbers compared in the test
+            % RUNANDEXTRACT Run the regression case and keep only the numbers compared
+            % in the test
             InfoSim = runCase(RegressionTest.Geometry, analysisType, ...
                               RegressionTest.ToleranceError.(analysisType), ...
-                              DataFolder = fullfile(RegressionTest.repoRoot(), 'data', 'regression'));
+                              DataFolder = fullfile(RegressionTest.repoRoot(), ...
+                              'data', 'regression'));
 
             solver = InfoSim.BSModels.numericalOptions.solverStatic;
             nodes  = InfoSim.BSGridCFD.BSGridCFD_2D.nodes;
@@ -72,7 +77,8 @@ classdef (TestTags = ["Regression"]) RegressionTest < matlab.unittest.TestCase
 
         function file = referenceFile(analysisType)
             file = fullfile(RegressionTest.repoRoot(), 'tests', 'reference', ...
-                            sprintf('%s_%s.mat', RegressionTest.Geometry, analysisType));
+                            sprintf('%s_%s.mat', RegressionTest.Geometry, ...
+                            analysisType));
         end
 
         function root = repoRoot()

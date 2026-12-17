@@ -3,7 +3,7 @@ project_root
 # Defaults described at https://florianschanda.github.io/miss_hit/style_checker.html
 
 align_round_brackets: false
-suppress_rule: "line_length"
+line_length: 88
 suppress_rule: "unicode"
 
 # Would ideally follow a convention, but inconsistent use across mature codebase makes

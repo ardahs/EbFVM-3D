@@ -13,7 +13,8 @@ function [problem] = nsoli_dkrylov(problem)
     %     problem: updated data structure with the problem definition
     %
     % Note:
-    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Auxiliar parameters
     itc      = problem.auxiliar.iteration;
@@ -34,18 +35,24 @@ function [problem] = nsoli_dkrylov(problem)
     %% Linear iterative methods
     itc = itc + 1;
     if lmeth == 1 || lmeth == 2   % GMRES or GMRES(m)
-        % Compute the direction using a GMRES routine especially designed for this purpose
-        [direction, errstep, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, [], funcEval);
+        % Compute the direction using a GMRES routine especially designed for this
+        % purpose
+        [direction, errstep, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, ...
+            [], funcEval);
         kinn = 0;
         % Restart at most restart_limit times
-        while total_iters == lmaxit && errstep(total_iters) > etamax * norm(fc) && kinn < restart_limit
+        while total_iters == lmaxit && errstep(total_iters) > etamax * norm(fc) && ...
+            kinn < restart_limit
             kinn = kinn + 1;
-            [direction, errstep, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, direction, funcEval);
+            [direction, errstep, total_iters, funcEval] = nsoli_dgmres(problem, xc, ...
+                fc, direction, funcEval);
         end
     elseif lmeth == 3             % Bi-CGSTAB
-        [direction, errstep, ~, exitflag, funcEval] = nsoli_dcgstab(problem, xc, fc, [], exitflag, funcEval);
+        [direction, errstep, ~, exitflag, funcEval] = nsoli_dcgstab(problem, xc, fc, ...
+            [], exitflag, funcEval);
     elseif lmeth == 4             % TFQMR
-        [direction, errstep, ~, exitflag, funcEval] = nsoli_dtfqmr(problem, xc, fc, [], exitflag, funcEval);
+        [direction, errstep, ~, exitflag, funcEval] = nsoli_dtfqmr(problem, xc, fc, ...
+            [], exitflag, funcEval);
     else
         error(' Unknown Krylov linear equation solver');
     end

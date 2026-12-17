@@ -16,20 +16,24 @@ function [gridCFDNodes] = GRE_lubricantTransport(BSModels, gridCFDNodes)
     Ve       = (V2(:, 2) + V1(:, 2)) ./ 2;
 
     %% Bearing parameters
-    rLXZ  = BSModels.modelBearing.parametersBearing.bearingRadius / (BSModels.modelBearing.parametersBearing.bearingWidth / 2);
+    rLXZ = BSModels.modelBearing.parametersBearing.bearingRadius / ...
+        (BSModels.modelBearing.parametersBearing.bearingWidth / 2);
 
     %% Construct diffusive matrix (transport Poiseuille term)
-    epsilon                = (gridCFDNodes.curvilinear.I1_bar .* gridCFDNodes.curvilinear.R1_bar ./ gridCFDNodes.curvilinear.J1_bar) - gridCFDNodes.curvilinear.R2_bar;
+    epsilon = (gridCFDNodes.curvilinear.I1_bar .* gridCFDNodes.curvilinear.R1_bar ./ ...
+        gridCFDNodes.curvilinear.J1_bar) - gridCFDNodes.curvilinear.R2_bar;
     gridCFDNodes.sD(1, 1, :) =             ((gridCFDNodes.H2H1.^3) .* epsilon);
     gridCFDNodes.sD(2, 2, :) = (rLXZ^2) .* ((gridCFDNodes.H2H1.^3) .* epsilon);
 
     %% Construct convective matrix (transport Couette term)
-    rho_e_STAR = 2 .* gridCFDNodes.curvilinear.R1_bar ./ gridCFDNodes.curvilinear.J1_bar;
+    rho_e_STAR = 2 .* gridCFDNodes.curvilinear.R1_bar ./ ...
+        gridCFDNodes.curvilinear.J1_bar;
     rho_1_STAR = gridCFDNodes.curvilinear.R3_bar - rho_e_STAR;
 
     sC11  = (gridCFDNodes.H2H1) .* ((rho_e_STAR) + (rho_1_STAR .* V2(:, 1) ./ Ue));
     sC12  = 0;
-    sC22  = (rLXZ) .* (gridCFDNodes.H2H1) .* ((rho_e_STAR) + (rho_1_STAR .* V2(:, 2) ./ Ve));
+    sC22 = (rLXZ) .* (gridCFDNodes.H2H1) .* ((rho_e_STAR) + ...
+        (rho_1_STAR .* V2(:, 2) ./ Ve));
     sC21  = 0;
     V     = ((V2 + V1) / 2);
 
@@ -41,8 +45,10 @@ function [gridCFDNodes] = GRE_lubricantTransport(BSModels, gridCFDNodes)
 
     sC22(isnan(sC22)) = 0;
 
-    gridCFDNodes.sC = ([(V(:, 1) .* sC11 + V(:, 2) .* sC21), (V(:, 1) .* sC12 + V(:, 2) .* sC22)] + ....
-                       [(Vr(:, 1) .* sCr11 + Vr(:, 2) .* sCr21), (Vr(:, 1) .* sCr12 + Vr(:, 2) .* sCr22)]);
+    gridCFDNodes.sC = ([(V(:, 1) .* sC11 + V(:, 2) .* sC21), ...
+                        (V(:, 1) .* sC12 + V(:, 2) .* sC22)] + ....
+                       [(Vr(:, 1) .* sCr11 + Vr(:, 2) .* sCr21), ...
+                        (Vr(:, 1) .* sCr12 + Vr(:, 2) .* sCr22)]);
 
     %% Calculate translated squeeze term
     gridCFDNodes.sTS = zeros(size(gridCFDNodes.coords, 1), 1);

@@ -15,7 +15,8 @@ function [lambdap] = brsola_parab3p(problem, lambdac, lambdam, ff0, ffc, ffm)
     %     lambdap: new value of lambda given parabolic model
     %
     % Note:
-    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Internal control parameters
     sigma0 = problem.options.sigma0;

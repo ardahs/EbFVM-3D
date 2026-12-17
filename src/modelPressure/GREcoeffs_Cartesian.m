@@ -1,5 +1,7 @@
-function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_2D, BSGridCFD_3D)
-    % Calaculate GRE coefficients (Generalised Reynolds Equation) in cartesian coordinates
+function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_2D, ...
+    BSGridCFD_3D)
+    % Calaculate GRE coefficients (Generalised Reynolds Equation) in cartesian
+    % coordinates
 
     %% Auxiliary variables
     coords_2D    = BSGridCFD_2D.nodes.coords;
@@ -8,7 +10,8 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_
     num_nodes_3D = size(coords_3D, 1);
     neighbor_map = BSGridCFD_3D.nodes.neighbor_map;
     z            = coords_3D(:, 3) .* ...
-                  repmat(BSGridCFD_2D.nodes.H2H1, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) .* ...
+                  repmat(BSGridCFD_2D.nodes.H2H1, ...
+                  BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) .* ...
                   BSModels.modelBearing.parametersBearing.radialClearance;
     mu           = BSGridCFD_3D.nodes.mu;
     rho          = BSGridCFD_3D.nodes.rho;
@@ -47,13 +50,16 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_
             % Compute dz
             dz = z(idx(2)) - z(idx(1));
 
-            % Compute cumulative sums for mu and z/mu for neighbors between the first and last
+            % Compute cumulative sums for mu and z/mu for neighbors between the first
+            % and last
             mu_Crop_sum   = sum(mu_inv(idx(2:end - 1)));
             z_mu_Crop_sum = sum(z_mu(idx(2:end - 1)));
 
             % Calculate J1 and I1
-            J1(node_2D) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv(idx(end)) + 2 * mu_Crop_sum);
-            I1(node_2D) = 0.5 * dz * (z_mu(idx(1))   + z_mu(idx(end))   + 2 * z_mu_Crop_sum);
+            J1(node_2D) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv(idx(end)) + 2 * ...
+                mu_Crop_sum);
+            I1(node_2D) = 0.5 * dz * (z_mu(idx(1)) + z_mu(idx(end)) + 2 * ...
+                z_mu_Crop_sum);
         end
     end
 
@@ -105,8 +111,9 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_
                     z_mu_sum = z_mu_sum + z_mu_previous;
 
                     % Compute J and I for k > 2 with cumulative sum
-                    J(idx(k)) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv_current + 2 * mu_sum);
-                    I(idx(k)) = 0.5 * dz * (z_mu(idx(1))   + z_mu_current   + 2 * z_mu_sum);
+                    J(idx(k)) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv_current + 2 * ...
+                        mu_sum);
+                    I(idx(k)) = 0.5 * dz * (z_mu(idx(1)) + z_mu_current + 2 * z_mu_sum);
                 end
             end
         end
@@ -141,9 +148,12 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_
             dz = z(idx(2)) - z(idx(1));
 
             % Calculate R1, R2, and R3
-            R1(node_2D) = 0.5 * dz * (rho_J(idx(1)) + rho_J(idx(end)) + 2 * sum(rho_J(idx(2:end - 1))));
-            R2(node_2D) = 0.5 * dz * (rho_I(idx(1)) + rho_I(idx(end)) + 2 * sum(rho_I(idx(2:end - 1))));
-            R3(node_2D) = 0.5 * dz * (rho(idx(1)) + rho(idx(end)) + 2 * sum(rho(idx(2:end - 1))));
+            R1(node_2D) = 0.5 * dz * (rho_J(idx(1)) + rho_J(idx(end)) + 2 * ...
+                sum(rho_J(idx(2:end - 1))));
+            R2(node_2D) = 0.5 * dz * (rho_I(idx(1)) + rho_I(idx(end)) + 2 * ...
+                sum(rho_I(idx(2:end - 1))));
+            R3(node_2D) = 0.5 * dz * (rho(idx(1)) + rho(idx(end)) + 2 * ...
+                sum(rho(idx(2:end - 1))));
         end
     end
 

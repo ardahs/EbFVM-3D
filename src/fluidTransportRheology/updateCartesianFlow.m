@@ -3,8 +3,9 @@ function [BSGridCFD_3D] = updateCartesianFlow(BSGridCFD_2D, BSGridCFD_3D, BSMode
 
     %% Auxiliary variables
     pB     = BSModels.modelBearing.parametersBearing;
-    H2H1   = repmat(BSGridCFD_2D.nodes.H2H1, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
-    pHydro = repmat(BSGridCFD_2D.nodes.pHydro, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+    H2H1 = repmat(BSGridCFD_2D.nodes.H2H1, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+    pHydro = repmat(BSGridCFD_2D.nodes.pHydro, ...
+        BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
     Uj     = BSModels.modelSpeeds.Uj;
     Vj     = BSModels.modelSpeeds.Vj;
     Us     = BSModels.modelSpeeds.Us;
@@ -17,36 +18,49 @@ function [BSGridCFD_3D] = updateCartesianFlow(BSGridCFD_2D, BSGridCFD_3D, BSMode
              H2H1 .* pB.radialClearance];
 
     %% Calculate gradient of hydrodynamic pressure
-    pHydro_grad(:, 1) = (BSGridCFD_3D.calcMatrices.grad.MM \ (BSGridCFD_3D.calcMatrices.grad.GX * pHydro)) .* (BSModels.modelBearing.dimensionless.df_p / pB.bearingRadius);
-    pHydro_grad(:, 2) = (BSGridCFD_3D.calcMatrices.grad.MM \ (BSGridCFD_3D.calcMatrices.grad.GY * pHydro)) .* (BSModels.modelBearing.dimensionless.df_p / (pB.bearingWidth / 2));
+    pHydro_grad(:, 1) = (BSGridCFD_3D.calcMatrices.grad.MM \ ...
+        (BSGridCFD_3D.calcMatrices.grad.GX * pHydro)) .* ...
+        (BSModels.modelBearing.dimensionless.df_p / pB.bearingRadius);
+    pHydro_grad(:, 2) = (BSGridCFD_3D.calcMatrices.grad.MM \ ...
+        (BSGridCFD_3D.calcMatrices.grad.GY * pHydro)) .* ...
+        (BSModels.modelBearing.dimensionless.df_p / (pB.bearingWidth / 2));
 
     %% Calculate integral terms
-    [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_2D, BSGridCFD_3D);
+    [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_2D, ...
+        BSGridCFD_3D);
     J  = BSGridCFD_3D.nodes.cartesian.J;
     I  = BSGridCFD_3D.nodes.cartesian.I;
-    I1 = repmat(BSGridCFD_2D.nodes.cartesian.I1, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
-    J1 = repmat(BSGridCFD_2D.nodes.cartesian.J1, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+    I1 = repmat(BSGridCFD_2D.nodes.cartesian.I1, ...
+        BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+    J1 = repmat(BSGridCFD_2D.nodes.cartesian.J1, ...
+        BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
 
     %% Calculate local lubricant flow in the Cartesian system
     % Along the x direction
-    BSGridCFD_3D.nodes.cartesianVelocity(:, 1) = Uj + (pHydro_grad(:, 1) .* (I - (J .* I1 ./ J1))) + (Us .* J ./ J1);
+    BSGridCFD_3D.nodes.cartesianVelocity(:, 1) = Uj + (pHydro_grad(:, 1) .* ...
+        (I - (J .* I1 ./ J1))) + (Us .* J ./ J1);
     % Along the y direction
-    BSGridCFD_3D.nodes.cartesianVelocity(:, 2) = Vj + (pHydro_grad(:, 2) .* (I - (J .* I1 ./ J1))) + (Vs .* J ./ J1);
+    BSGridCFD_3D.nodes.cartesianVelocity(:, 2) = Vj + (pHydro_grad(:, 2) .* ...
+        (I - (J .* I1 ./ J1))) + (Vs .* J ./ J1);
     % Along the z direction
-    BSGridCFD_3D.nodes.cartesianVelocity(:, 3) = cartesianZVelocity(BSModels, BSGridCFD_2D, BSGridCFD_3D);
+    BSGridCFD_3D.nodes.cartesianVelocity(:, 3) = cartesianZVelocity(BSModels, ...
+        BSGridCFD_2D, BSGridCFD_3D);
 
     %% Calculate local shear rate in the Cartesian system
     % Along the x direction
-    BSGridCFD_3D.nodes.cartesianShearRate(:, 1) = (pHydro_grad(:, 1) .* (coords(:, 3) - (I1 ./ J1)) + (Us ./ J1)) ./ BSGridCFD_3D.nodes.mu;
+    BSGridCFD_3D.nodes.cartesianShearRate(:, 1) = (pHydro_grad(:, 1) .* ...
+        (coords(:, 3) - (I1 ./ J1)) + (Us ./ J1)) ./ BSGridCFD_3D.nodes.mu;
     % Along the y direction
-    BSGridCFD_3D.nodes.cartesianShearRate(:, 2) = (pHydro_grad(:, 2) .* (coords(:, 3) - (I1 ./ J1)) + (Vs ./ J1)) ./ BSGridCFD_3D.nodes.mu;
+    BSGridCFD_3D.nodes.cartesianShearRate(:, 2) = (pHydro_grad(:, 2) .* ...
+        (coords(:, 3) - (I1 ./ J1)) + (Vs ./ J1)) ./ BSGridCFD_3D.nodes.mu;
 
 end
 
 function [w] = cartesianZVelocity(BSModels, BSGridCFD_2D, BSGridCFD_3D)
-    % *************************************************************************************************************************************************************
-    % Update local kinematic of the lubricant film in cartesian grid based on continuity equation (z-axis)
-    % *************************************************************************************************************************************************************
+    % **********************************************************************************
+    % Update local kinematic of the lubricant film in cartesian grid based on continuity
+    % equation (z-axis)
+    % **********************************************************************************
 
     %% Auxiliary variables
     coords_3D    = BSGridCFD_3D.nodes.coords;
@@ -55,7 +69,8 @@ function [w] = cartesianZVelocity(BSModels, BSGridCFD_2D, BSGridCFD_3D)
     num_nodes_3D = size(coords_3D, 1);
     neighbor_map = BSGridCFD_3D.nodes.neighbor_map;
     z            = coords_3D(:, 3) .* ...
-                  repmat(BSGridCFD_2D.nodes.H2H1, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) .* ...
+                  repmat(BSGridCFD_2D.nodes.H2H1, ...
+                  BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) .* ...
                   BSModels.modelBearing.parametersBearing.radialClearance;
 
     %% Preallocate arrays
@@ -65,8 +80,12 @@ function [w] = cartesianZVelocity(BSModels, BSGridCFD_2D, BSGridCFD_3D)
 
     %% Calculate intermediate variables
     % Compute gradients
-    rhoU_grad(:, 1) = (BSGridCFD_3D.calcMatrices.grad.MM \ (BSGridCFD_3D.calcMatrices.grad.GX * rhoU)) ./ (BSModels.modelBearing.parametersBearing.bearingRadius);
-    rhoV_grad(:, 2) = (BSGridCFD_3D.calcMatrices.grad.MM \ (BSGridCFD_3D.calcMatrices.grad.GY * rhoV)) ./ (BSModels.modelBearing.parametersBearing.bearingWidth / 2);
+    rhoU_grad(:, 1) = (BSGridCFD_3D.calcMatrices.grad.MM \ ...
+        (BSGridCFD_3D.calcMatrices.grad.GX * rhoU)) ./ ...
+        (BSModels.modelBearing.parametersBearing.bearingRadius);
+    rhoV_grad(:, 2) = (BSGridCFD_3D.calcMatrices.grad.MM \ ...
+        (BSGridCFD_3D.calcMatrices.grad.GY * rhoV)) ./ ...
+        (BSModels.modelBearing.parametersBearing.bearingWidth / 2);
     % Calculate dwdz
     dwdz = -rhoU_grad(:, 1) - rhoV_grad(:, 2);
 

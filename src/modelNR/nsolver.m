@@ -17,41 +17,55 @@ function [problem] = nsolver(problem)
     %
     %           - 'Algorithm':
     %
-    %             - 'newton-direct': Newton's method with direct factorization of Jacobians
-    %             - 'newton-krylov': Inexact Newton-Krylov methods without matrix storage
+    %             - 'newton-direct': Newton's method with direct factorization of
+    %             Jacobians
+    %             - 'newton-krylov': Inexact Newton-Krylov methods without matrix
+    %             storage
     %             - 'newton-broyden': Broyden's method (NOT WORKING)
     %
     %           - Algorithm: 'newton-direct'
     %
-    %             - 'FinDiffRelStep': Scalar step size factor (scale for difference increment).
-    %             - 'MaxIter': Maximum number of iterations allowed, a positive integer. The default is 400
-    %             - 'TypicalX': Typical x values. The number of elements in TypicalX is equal to the number of elements in x0, the starting point.
-    %               TypicalX is used for scaling finite differences for gradient estimation.
-    %             - 'TolFunAbs': Absolute termination tolerance on the function value, a positive scalar.
-    %             - 'TolFunRel': Relative termination tolerance on the function value, a positive scalar.
-    %             - 'Isham': The Jacobian matrix is computed and factored after 'Isham' updates of x
-    %             - 'Rsham': The Jacobian matrix is computed and factored whenever the ratio of successive l2 norms of the nonlinear residual exceeds 'Rsham'
+    %             - 'FinDiffRelStep': Scalar step size factor (scale for difference
+    %             increment).
+    %             - 'MaxIter': Maximum number of iterations allowed, a positive integer.
+    %             The default is 400
+    %             - 'TypicalX': Typical x values. The number of elements in TypicalX is
+    %             equal to the number of elements in x0, the starting point.
+    %               TypicalX is used for scaling finite differences for gradient
+    %               estimation.
+    %             - 'TolFunAbs': Absolute termination tolerance on the function value, a
+    %             positive scalar.
+    %             - 'TolFunRel': Relative termination tolerance on the function value, a
+    %             positive scalar.
+    %             - 'Isham': The Jacobian matrix is computed and factored after 'Isham'
+    %             updates of x
+    %             - 'Rsham': The Jacobian matrix is computed and factored whenever the
+    %             ratio of successive l2 norms of the nonlinear residual exceeds 'Rsham'
     %
     %               - isham = -1, rsham = .5 is the default
     %               - isham =  1, rsham = 0 is Newton's method,
     %               - isham = -1, rsham = 1 is the chord method,
-    %               - isham =  m, rsham = 1 is the Shamanskii method with m steps per Jacobian evaluation
+    %               - isham =  m, rsham = 1 is the Shamanskii method with m steps per
+    %               Jacobian evaluation
     %
-    %               The Jacobian is computed and factored whenever the stepsize is reduced in the line search.
+    %               The Jacobian is computed and factored whenever the stepsize is
+    %               reduced in the line search.
     %
     %               DEFAULT: Isham = 1 ; Rsham = 0
     %
     %             - 'Jdiff': Jacobian computation
     %
     %               - jdiff = 1: compute Jacobians with forward differences
-    %               - jdiff = 0: a call to f will provide analytic Jacobians using the syntax [function,jacobian] = f(x)
+    %               - jdiff = 0: a call to f will provide analytic Jacobians using the
+    %               syntax [function,jacobian] = f(x)
     %
     %               DEFAULT: Jdiff = 1
     %
     %             - 'nl': Lower bandwidths of a banded Jacobian
     %             - 'nu': Upper bandwidths of a banded Jacobian
     %
-    %               If you include nl and nu in the parameter list, the Jacobian will be evaluated with a banded differencing
+    %               If you include nl and nu in the parameter list, the Jacobian will be
+    %               evaluated with a banded differencing
     %               scheme and stored as a sparse matrix.
     %
     %               DEFAULT: nl = 0 ; nu = 0
@@ -68,20 +82,25 @@ function [problem] = nsolver(problem)
     %
     %               DEFAULT: sigma1 = 0.5
     %
-    %             - 'maxarm': maximum number of steplength reductions before failure is reported
+    %             - 'maxarm': maximum number of steplength reductions before failure is
+    %             reported
     %
     %               DEFAULT: maxarm = 20
     %
     %           - Algorithm: 'newton-krylov'
     %
-    %             - 'MaxIterInn': maximum number of inner iterations before restart in GMRES(m), m = maxitl
+    %             - 'MaxIterInn': maximum number of inner iterations before restart in
+    %             GMRES(m), m = maxitl
     %
-    %               For iterative methods other than GMRES(m) maxitl is the upper bound on linear iterations
+    %               For iterative methods other than GMRES(m) maxitl is the upper bound
+    %               on linear iterations
     %
     %               DEFAULT: MaxIterInn = 40
     %
-    %             - 'etamax': Maximum error tolerance for residual in inner iteration. The inner iteration terminates
-    %               when the relative linear residual is smaller than ``eta*| F(x_c) |``. eta is determined
+    %             - 'etamax': Maximum error tolerance for residual in inner iteration.
+    %             The inner iteration terminates
+    %               when the relative linear residual is smaller than ``eta*| F(x_c)
+    %               |``. eta is determined
     %               by the modified Eisenstat-Walker formula if etamax > 0.
     %               If etamax < 0, then ``eta = |etamax|`` for the entire iteration.
     %
@@ -135,17 +154,20 @@ function [problem] = nsolver(problem)
     %           - exitflag = 1: upon successful termination
     %           - exitflag = 2: number of iterations exceeded options MaxIter
     %           - exitflag = 3: failure in the line search
-    %           - exitflag = 4: failure Krylov linear solver (only for 'newton-krylov' algorithm)
+    %           - exitflag = 4: failure Krylov linear solver (only for 'newton-krylov'
+    %           algorithm)
     %
     %         - message: exit message
 
     %% Solution of the nonlinear system of equation
     switch problem.options.Algorithm
-        case 'newton-direct'           % Newton's method with direct factorization of Jacobians
+        % Newton's method with direct factorization of Jacobians
+        case 'newton-direct'
             problem = nsold_createAuxiliar(problem);
             problem = nsold_createOutput(problem);
             problem = nsold(problem);
-        case 'newton-krylov'           % Inexact Newton-Krylov methods without matrix storage
+            % Inexact Newton-Krylov methods without matrix storage
+        case 'newton-krylov'
             problem = nsoli_createAuxiliar(problem);
             problem = nsoli_createOutput(problem);
             problem = nsoli(problem);

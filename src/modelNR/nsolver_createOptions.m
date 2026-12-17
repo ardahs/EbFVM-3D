@@ -13,9 +13,11 @@ function [options] = nsolver_createOptions(solverType)
 
     %% Create problem definition for nsolver algorithms
     switch solverType
-        case 'newton-direct'           % Newton's method with direct factorization of Jacobians
+        % Newton's method with direct factorization of Jacobians
+        case 'newton-direct'
             options = nsold_createOptions();
-        case 'newton-krylov'           % Inexact Newton-Krylov methods without matrix storage
+            % Inexact Newton-Krylov methods without matrix storage
+        case 'newton-krylov'
             options = nsoli_createOptions();
         case 'newton-broyden'          % Broyden's method (NOT WORKING)
             options = brsola_createOptions();
