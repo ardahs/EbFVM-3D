@@ -3,9 +3,10 @@ function [BSGridCFD_3D] = updateCartesianFlow(BSGridCFD_2D, BSGridCFD_3D, BSMode
 
     %% Auxiliary variables
     pB     = BSModels.modelBearing.parametersBearing;
-    H2H1 = repmat(BSGridCFD_2D.nodes.H2H1, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+    H2H1   = repmat(BSGridCFD_2D.nodes.H2H1, ...
+                    BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
     pHydro = repmat(BSGridCFD_2D.nodes.pHydro, ...
-        BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+                    BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
     Uj     = BSModels.modelSpeeds.Uj;
     Vj     = BSModels.modelSpeeds.Vj;
     Us     = BSModels.modelSpeeds.Us;
@@ -26,14 +27,14 @@ function [BSGridCFD_3D] = updateCartesianFlow(BSGridCFD_2D, BSGridCFD_3D, BSMode
         (BSModels.modelBearing.dimensionless.df_p / (pB.bearingWidth / 2));
 
     %% Calculate integral terms
-    [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_2D, ...
-        BSGridCFD_3D);
+    [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian( ...
+        BSModels, BSGridCFD_2D, BSGridCFD_3D);
     J  = BSGridCFD_3D.nodes.cartesian.J;
     I  = BSGridCFD_3D.nodes.cartesian.I;
     I1 = repmat(BSGridCFD_2D.nodes.cartesian.I1, ...
-        BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+                BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
     J1 = repmat(BSGridCFD_2D.nodes.cartesian.J1, ...
-        BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+                BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
 
     %% Calculate local lubricant flow in the Cartesian system
     % Along the x direction

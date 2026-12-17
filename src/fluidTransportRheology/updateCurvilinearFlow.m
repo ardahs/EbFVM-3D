@@ -5,13 +5,14 @@ function [BSGridCFD_3D] = updateCurvilinearFlow(BSGridCFD_2D, BSGridCFD_3D, BSMo
     coords  = BSGridCFD_3D.nodes.coords;
     pB      = BSModels.modelBearing.parametersBearing;
     speeds  = BSModels.modelSpeeds;
-    H2H1 = repmat(BSGridCFD_2D.nodes.H2H1, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
+    H2H1    = repmat(BSGridCFD_2D.nodes.H2H1, ...
+                     BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1);
     SRRx    = speeds.Us / speeds.Uent;
     SRRy    = speeds.Vs / (speeds.Vent + eps);
     epsilon = pB.radialClearance / pB.bearingRadius;
     rLXZ    = pB.bearingRadius / (pB.bearingWidth / 2);
     pHydro = (repmat(BSGridCFD_2D.nodes.pHydro, ...
-        BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) .* ...
+                     BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) .* ...
               BSModels.modelBearing.dimensionless.df_p) ./ ...
               BSModels.modelBearing.dimensionless.df_p_GRE;
 
@@ -28,8 +29,8 @@ function [BSGridCFD_3D] = updateCurvilinearFlow(BSGridCFD_2D, BSGridCFD_3D, BSMo
         (BSGridCFD_3D.calcMatrices.grad.GY * H2H1));
 
     %% Calculate integral terms
-    [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, BSGridCFD_2D, ...
-        BSGridCFD_3D);
+    [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear( ...
+        BSModels, BSGridCFD_2D, BSGridCFD_3D);
     J_bar  = BSGridCFD_3D.nodes.curvilinear.J_bar;
     I_bar  = BSGridCFD_3D.nodes.curvilinear.I_bar;
     I1_bar = repmat(BSGridCFD_2D.nodes.curvilinear.I1_bar, ...

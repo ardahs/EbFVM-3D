@@ -14,11 +14,10 @@ function [Ap, Atheta, B] = JFO_EbFVM_cfdCoeffs_Calc(Ap, Atheta, B, nodesConnec, 
     %% Update element properties
     for ielem = 1:numElements
 
-        % Triangular element
-        if numNodesPerElement == 3
+        if numNodesPerElement == 3  % Triangular element
             % Diffusive terms
-            AD = reshape((BD(:, :, ielem)) * (reshape(permute(sD(:, :, ...
-                nodesConnec(ielem, :)), [3 2 1]), 12, 1)), 3, 3)';
+            AD = reshape((BD(:, :, ielem)) * (reshape( ...
+                permute(sD(:, :, nodesConnec(ielem, :)), [3 2 1]), 12, 1)), 3, 3)';
             % Convective terms
             qC = (BC(:, :, ielem)) * (reshape(sC(nodesConnec(ielem, :), :), 6, 1));
             AC = FWUS1_tria1(qC);
@@ -28,11 +27,10 @@ function [Ap, Atheta, B] = JFO_EbFVM_cfdCoeffs_Calc(Ap, Atheta, B, nodesConnec, 
             AS = -BS(:, :, ielem) .* sT(nodesConnec(ielem, :)) .* ...
                 thetaHydroPrev(nodesConnec(ielem, :), 1);
 
-            % Quadrangular element
-        elseif numNodesPerElement == 4
+        elseif numNodesPerElement == 4  % Quadrangular element
             % Diffusive terms
-            AD = reshape((BD(:, :, ielem)) * (reshape(permute(sD(:, :, ...
-                nodesConnec(ielem, :)), [3 2 1]), 16, 1)), 4, 4)';
+            AD = reshape((BD(:, :, ielem)) * (reshape( ...
+                permute(sD(:, :, nodesConnec(ielem, :)), [3 2 1]), 16, 1)), 4, 4)';
             % Convective terms
             qC = (BC(:, :, ielem)) * (reshape(sC(nodesConnec(ielem, :), :), 8, 1));
             AC = FWUS1_quad1(qC);

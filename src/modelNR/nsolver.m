@@ -161,17 +161,15 @@ function [problem] = nsolver(problem)
 
     %% Solution of the nonlinear system of equation
     switch problem.options.Algorithm
-        % Newton's method with direct factorization of Jacobians
-        case 'newton-direct'
+        case 'newton-direct'  % Newton's method with direct factorization of Jacobians
             problem = nsold_createAuxiliar(problem);
             problem = nsold_createOutput(problem);
             problem = nsold(problem);
-            % Inexact Newton-Krylov methods without matrix storage
-        case 'newton-krylov'
+        case 'newton-krylov'  % Inexact Newton-Krylov methods without matrix storage
             problem = nsoli_createAuxiliar(problem);
             problem = nsoli_createOutput(problem);
             problem = nsoli(problem);
-        case 'newton-broyden'          % Broyden's method (NOT WORKING)
+        case 'newton-broyden'  % Broyden's method (NOT WORKING)
             problem = brsola_createAuxiliar(problem);
             problem = brsola_createOutput(problem);
             problem = brsola(problem);

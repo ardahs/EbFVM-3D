@@ -58,9 +58,10 @@ function [problem] = brsola(problem)
     problem.output.iterations = problem.auxiliar.iteration;
     problem.output.funcEval   = problem.auxiliar.funcEval;
     problem.output.exitflag   = problem.auxiliar.exitflag;
-    problem.output.iterHist = problem.output.iterHist(1:problem.auxiliar.iteration + ...
-        1, :);
-    problem.output.xHist = problem.output.xHist(1:problem.auxiliar.iteration + 1, :);
+    problem.output.iterHist   = problem.output.iterHist( ...
+        1:problem.auxiliar.iteration + 1, :);
+    problem.output.xHist      = problem.output.xHist( ...
+        1:problem.auxiliar.iteration + 1, :);
 
     %% Display final solution
     fprintf(problem.output.message{problem.output.exitflag});
