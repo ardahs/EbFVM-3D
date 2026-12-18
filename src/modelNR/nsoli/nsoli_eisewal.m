@@ -4,7 +4,8 @@ function [problem] = nsoli_eisewal(problem)
     % (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
     %
     % Note:
-    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Auxilar variables
     fnrmo    = problem.auxiliar.fnrmo;

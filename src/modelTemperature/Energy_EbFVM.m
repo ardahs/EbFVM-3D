@@ -1,4 +1,5 @@
-function [BSGridCFD_2D, BSGridCFD_3D] = Energy_EbFVM(BSModels, BSGridCFD_2D, BSGridCFD_3D)
+function [BSGridCFD_2D, BSGridCFD_3D] = Energy_EbFVM(BSModels, BSGridCFD_2D, ...
+    BSGridCFD_3D)
     % Solve the thermal problem of a general rigid misaligned journal bearing
 
     %% Auxiliary variables
@@ -9,13 +10,15 @@ function [BSGridCFD_2D, BSGridCFD_3D] = Energy_EbFVM(BSModels, BSGridCFD_2D, BSG
     BSGridCFD_3D = computeLubricantFlow(BSGridCFD_2D, BSGridCFD_3D, BSModels);
 
     %% Update thermal transport properties
-    BSGridCFD_3D.nodes = EnergyFluid(BSGridCFD_2D.nodes, BSGridCFD_3D.nodes, BSModels, Nz, BSGridCFD_3D);
+    BSGridCFD_3D.nodes = EnergyFluid(BSGridCFD_2D.nodes, BSGridCFD_3D.nodes, ...
+        BSModels, Nz, BSGridCFD_3D);
 
     %% Update thermal coefficient matrices
     [BSGridCFD_3D] = Organise_fluidEnergy_EbFVM_cfdCoeffs(BSGridCFD_3D, BSModels);
 
     %% Solve system of equations
-    [At_sparce] = MRS2Sparce(BSGridCFD_3D.calcMatrices.cfdCoeffs.At_BC, BSGridCFD_3D.calcMatrices.cfdCoeffs.JA, BSGridCFD_3D.nodes.numNodes);
+    [At_sparce] = MRS2Sparce(BSGridCFD_3D.calcMatrices.cfdCoeffs.At_BC, ...
+        BSGridCFD_3D.calcMatrices.cfdCoeffs.JA, BSGridCFD_3D.nodes.numNodes);
     T = At_sparce \ BSGridCFD_3D.calcMatrices.cfdCoeffs.B_BC';
 
     %% Update fluid thermal solution
@@ -24,12 +27,12 @@ function [BSGridCFD_2D, BSGridCFD_3D] = Energy_EbFVM(BSModels, BSGridCFD_2D, BSG
 end
 
 function [Ap_sparce] = MRS2Sparce(Ap, JAp, nnodes)
-    % *************************************************************************************************************************************************************
+    % **********************************************************************************
     % Converts a Modified Row Storage (MRS) matrix to a MATLAB sparse matrix.
     % Diagonal entries are stored in Ap(1,i); off-diagonal entries are stored
     % in Ap(1,j) with column indices given by JAp(1,j), for j in the range
     % [JAp(1,i), JAp(1,i+1)-1].
-    % *************************************************************************************************************************************************************
+    % **********************************************************************************
 
     %% Initialise storage arrays
     nnzero = (size(Ap, 2) - 1);

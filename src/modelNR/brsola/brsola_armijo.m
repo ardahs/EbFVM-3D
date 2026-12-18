@@ -10,7 +10,8 @@ function [problem] = brsola_armijo(problem)
     %     problem: updated data structure with the problem definition
     %
     % Note:
-    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Auxilar variables
     xc          = problem.auxiliar.xc;

@@ -11,6 +11,10 @@
             "limit": 5,
             "enabled": true
         },
+        "LLMNC": {  // Line length limit
+            "limit": 88,
+            "enabled": true
+        },
         // The following checks are disabled by default, but can be enabled
         "DAFPV": {  // Disallow persitent variables
             "enabled": true

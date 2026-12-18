@@ -4,7 +4,8 @@ function [z, funcEval] = nsold_dirder(problem, xc, w, fc, funcEval)
     % (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
     %
     % Note:
-    %     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Internal control parameters
     epsnew   = problem.options.FinDiffRelStep;

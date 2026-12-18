@@ -1,4 +1,5 @@
-function [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, pointers2CFDMatrix, sD, sC, sNS, sT)
+function [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, ...
+    pointers2CFDMatrix, sD, sC, sNS, sT)
     % Calculate 3D element coefficients of thermal energy equation with
     % discretised using Element-based Finite Volume
 
@@ -21,34 +22,46 @@ function [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, p
         % Triangular prism element
         if numNodesPerElement == 6
             % Diffusive terms
-            AD = reshape((BD(:, :, ielem)) * (reshape(permute(sD(:, :, nodesConnec(ielem, :)), [3 2 1]), sizeAD, 1)), numNodesPerElement, numNodesPerElement)';
+            AD = reshape((BD(:, :, ielem)) * (reshape(permute(sD(:, :, ...
+                nodesConnec(ielem, :)), [3 2 1]), sizeAD, 1)), numNodesPerElement, ...
+                numNodesPerElement)';
             % Convective terms
             qC = (BC(:, :, ielem)) * (reshape(sC(nodesConnec(ielem, :), :), sizeAC, 1));
             AC = NUIS_tria(qC);
             % Source terms
-            % sNS: source term components linearly proportional to the transport variable, including parts related to the temporal discretisation
-            % sT:  source term components independent of the transport variable, including parts related to the temporal discretisation
-            AC(diagIdx) = AC(diagIdx) + (BS(:, :, ielem) .* (sNS(nodesConnec(ielem, :))))';
+            % sNS: source term components linearly proportional to the transport
+            % variable, including parts related to the temporal discretisation
+            % sT:  source term components independent of the transport variable,
+            % including parts related to the temporal discretisation
+            AC(diagIdx) = AC(diagIdx) + (BS(:, :, ielem) .* ...
+                (sNS(nodesConnec(ielem, :))))';
             AS          = BS(:, :, ielem) .* sT(nodesConnec(ielem, :));
 
             % Hexahdron element
         elseif numNodesPerElement == 8
             % Diffusive terms
-            AD = reshape((BD(:, :, ielem)) * (reshape(permute(sD(:, :, nodesConnec(ielem, :)), [3 2 1]), sizeAD, 1)), numNodesPerElement, numNodesPerElement)';
+            AD = reshape((BD(:, :, ielem)) * (reshape(permute(sD(:, :, ...
+                nodesConnec(ielem, :)), [3 2 1]), sizeAD, 1)), numNodesPerElement, ...
+                numNodesPerElement)';
             % Convective terms
             qC = (BC(:, :, ielem)) * (reshape(sC(nodesConnec(ielem, :), :), sizeAC, 1));
             AC = NUIS_hexa(qC);
             % Source terms
-            % sNS: source term components linearly proportional to the transport variable, including parts related to the temporal discretisation
-            % sT:  source term components independent of the transport variable, including parts related to the temporal discretisation
-            AC(diagIdx) = AC(diagIdx) + (BS(:, :, ielem) .* (sNS(nodesConnec(ielem, :))))';
+            % sNS: source term components linearly proportional to the transport
+            % variable, including parts related to the temporal discretisation
+            % sT:  source term components independent of the transport variable,
+            % including parts related to the temporal discretisation
+            AC(diagIdx) = AC(diagIdx) + (BS(:, :, ielem) .* ...
+                (sNS(nodesConnec(ielem, :))))';
             AS          = BS(:, :, ielem) .* sT(nodesConnec(ielem, :));
         end
 
         % Organise terms in the sparse coefficient matrices
         % Attention to the signs (AD + AC or AD - AC; +AS or -AS);
-        % they depend on how the diffusion, convection and source terms are arranged to construct the linear system
-        At(pointers2CFDMatrix(:, :, ielem)) = At(pointers2CFDMatrix(:, :, ielem)) + AD + AC;
+        % they depend on how the diffusion, convection and source terms are arranged to
+        % construct the linear system
+        At(pointers2CFDMatrix(:, :, ielem)) = At(pointers2CFDMatrix(:, :, ielem)) + ...
+            AD + AC;
         B(nodesConnec(ielem, :))           = B(nodesConnec(ielem, :)) + AS';
 
     end

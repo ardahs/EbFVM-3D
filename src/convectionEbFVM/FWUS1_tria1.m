@@ -1,5 +1,6 @@
 function [AC] = FWUS1_tria1(qC)
-    % Calculate convective matrix considering the 1st-order Flow Weighted Upwind Scheme (FWUS)
+    % Calculate convective matrix considering the 1st-order Flow Weighted Upwind Scheme
+    % (FWUS)
     % used into the EbFVM discretisation for linear triangular elements
 
     %% Auxiliary variables
@@ -17,13 +18,13 @@ function [AC] = FWUS1_tria1(qC)
     lambdaC = max(min(wp, 1), 0);
 
     %% Compute interpolation matrices
-    Bs = [1                             (-(1 - alphaC(1)) * lambdaC(1))   (-alphaC(1) * lambdaC(1))
-          (-alphaC(2) * lambdaC(2))       1                             (-(1 - alphaC(2)) * lambdaC(2))
+    Bs = [1 (-(1 - alphaC(1)) * lambdaC(1)) (-alphaC(1) * lambdaC(1))
+          (-alphaC(2) * lambdaC(2)) 1 (-(1 - alphaC(2)) * lambdaC(2))
           (-(1 - alphaC(3)) * lambdaC(3))   (-alphaC(3) * lambdaC(3))       1];
 
     Cs = [(alphaC(1) * (1 - lambdaC(1)))       ((1 - alphaC(1)) * (1 - lambdaC(1)))   0
-          0                                (alphaC(2) * (1 - lambdaC(2)))       ((1 - alphaC(2)) * (1 - lambdaC(2)))
-          ((1 - alphaC(3)) * (1 - lambdaC(3)))   0                                (alphaC(3) * (1 - lambdaC(3)))];
+          0 (alphaC(2) * (1 - lambdaC(2))) ((1 - alphaC(2)) * (1 - lambdaC(2)))
+          ((1 - alphaC(3)) * (1 - lambdaC(3))) 0 (alphaC(3) * (1 - lambdaC(3)))];
 
     Ds = [1    0   -1
           -1    1    0

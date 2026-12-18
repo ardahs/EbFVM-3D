@@ -20,7 +20,8 @@ function [problem] = nsoli_createAuxiliar(problem)
     auxiliar.funcEval = auxiliar.funcEval + 1;
     auxiliar.fnrm     = norm(auxiliar.fc);
     auxiliar.fnrmo    = 1;
-    auxiliar.stop_tol = (problem.options.TolFunAbs + problem.options.TolFunRel * auxiliar.fnrm);
+    auxiliar.stop_tol = (problem.options.TolFunAbs + problem.options.TolFunRel * ...
+        auxiliar.fnrm);
 
     %% Direction and step
     auxiliar.direction = [];

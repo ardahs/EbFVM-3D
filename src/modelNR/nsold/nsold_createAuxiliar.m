@@ -23,7 +23,8 @@ function [problem] = nsold_createAuxiliar(problem)
     auxiliar.fnrmo    = 1;
     auxiliar.jac      = problem.options.jacobian;
     auxiliar.itsham   = problem.options.Isham;
-    auxiliar.stop_tol = (problem.options.TolFunAbs + problem.options.TolFunRel * auxiliar.fnrm);
+    auxiliar.stop_tol = (problem.options.TolFunAbs + problem.options.TolFunRel * ...
+        auxiliar.fnrm);
 
     %% Direction and step
     auxiliar.direction = [];
