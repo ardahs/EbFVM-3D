@@ -1,10 +1,10 @@
-function info_sim = initialiseCase(geometry, analysis_type, tolerance_error, options)
+function InfoSim = initialiseCase(geometry, analysisType, toleranceError, options)
     % Load a saved simulation case and initialise the requested analysis settings
     %
     % Args:
     %     geometry: The name of the type of mesh geometry
-    %     analysis_type: The type of analysis to perform
-    %     tolerance_error: The numerical error tolerance
+    %     analysisType: The type of analysis to perform
+    %     toleranceError: The numerical error tolerance
     %     DataFolder: Folder containing the case MAT-file (default: the current folder)
     %     PlotMesh: Plot the mesh after loading it (default: false)
     %
@@ -13,47 +13,47 @@ function info_sim = initialiseCase(geometry, analysis_type, tolerance_error, opt
 
     arguments
         geometry
-        analysis_type
-        tolerance_error
+        analysisType
+        toleranceError
         options.DataFolder {mustBeTextScalar} = pwd
         options.PlotMesh (1, 1) logical = false
     end
 
-    [file_name, geometry_name] = selectMatFile(geometry);
-    file_path = fullfile(options.DataFolder, file_name);
+    [fileName, geometryName] = selectMatFile(geometry);
+    filePath = fullfile(options.DataFolder, fileName);
 
     fprintf('\n');
     fprintf(['***************************************************  ' ...
              'L O A D   S I M U L A T I O N  ' ...
              '*************************************************\n']);
-    fprintf('* Geometry Type       : %s\n', geometry_name);
-    fprintf('* Analysis Type       : %s\n', analysis_type);
-    fprintf('* Source File         : %s\n', file_path);
+    fprintf('* Geometry Type       : %s\n', geometryName);
+    fprintf('* Analysis Type       : %s\n', analysisType);
+    fprintf('* Source File         : %s\n', filePath);
     fprintf('* Status              : Loading simulation data...\n');
     fprintf(['******************************************************************' ...
              '******************************************************************\n']);
     fprintf('\n');
 
-    info_sim = loadInputFile(file_path);
+    InfoSim = loadInputFile(filePath);
 
     if options.PlotMesh
-        plotMesh(info_sim, geometry_name);
+        plotMesh(InfoSim, geometryName);
     end
 
-    info_sim = setAnalysisType(info_sim, analysis_type);
+    InfoSim = setAnalysisType(InfoSim, analysisType);
 
-    info_sim = setCouplingTolerance(info_sim, tolerance_error);
+    InfoSim = setCouplingTolerance(InfoSim, toleranceError);
 
     %% Display successful loading message
     fprintf('\n');
     fprintf(['************************************************  ' ...
              'L O A D I N G   C O M P L E T E D  ' ...
              '************************************************\n']);
-    fprintf('* Geometry Type       : %s\n', geometry_name);
-    fprintf('* Analysis Type       : %s\n', info_sim.solverType);
-    fprintf('* Source File         : %s\n', file_path);
+    fprintf('* Geometry Type       : %s\n', geometryName);
+    fprintf('* Analysis Type       : %s\n', InfoSim.solverType);
+    fprintf('* Source File         : %s\n', filePath);
     fprintf('* Tolerance Error     : %.3e\n', ...
-        info_sim.BSModels.numericalOptions.solverCoupling.toleranceError);
+        InfoSim.BSModels.numericalOptions.solverCoupling.toleranceError);
     fprintf('* Status              : Simulation data loaded successfully.\n');
     fprintf(['******************************************************************' ...
              '******************************************************************\n']);

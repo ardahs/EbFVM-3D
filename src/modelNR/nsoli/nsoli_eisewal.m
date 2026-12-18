@@ -11,7 +11,7 @@ function [problem] = nsoli_eisewal(problem)
     fnrmo    = problem.auxiliar.fnrmo;
     fnrm     = problem.auxiliar.fnrm;
     stop_tol = problem.auxiliar.stop_tol;
-    etamax_o  = problem.auxiliar.etamaxO;
+    etamaxO  = problem.auxiliar.etamaxO;
 
     %% Internal control parameters
     gamma  = problem.options.gamma;
@@ -19,13 +19,13 @@ function [problem] = nsoli_eisewal(problem)
 
     %% Update etamax
     rat  = fnrm / fnrmo;
-    if etamax_o > 0
+    if etamaxO > 0
         etaold = etamax;
         etanew = gamma * rat * rat;
         if gamma * etaold * etaold > 0.1
             etanew = max(etanew, gamma * etaold * etaold);
         end
-        etamax = min([etanew, etamax_o]);
+        etamax = min([etanew, etamaxO]);
         etamax = max(etamax, 0.5 * stop_tol / fnrm);
     end
 

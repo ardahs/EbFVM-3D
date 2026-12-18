@@ -1,4 +1,4 @@
-function [ac] = FWUS1_quad1(q_c)
+function [AC] = FWUS1_quad1(qC)
     % Calculate convective matrix considering the 1st-order Flow Weighted Upwind Scheme
     % (FWUS)
     % used into the EbFVM discretisation for bilinear quadrangular elements
@@ -7,36 +7,36 @@ function [ac] = FWUS1_quad1(q_c)
     epsilon = 1e-30;
 
     %% Compute coefficient defining flow directions
-    alpha_c = (q_c > 0);
+    alphaC = (qC > 0);
 
     %% Compute local flow ratio
-    as      = [0               (1 - alpha_c(1))   0               alpha_c(1)
-               alpha_c(2)       0               (1 - alpha_c(2))   0
-               0               alpha_c(3)       0               (1 - alpha_c(3))
-               (1 - alpha_c(4))   0               alpha_c(4)       0];
+    As      = [0               (1 - alphaC(1))   0               alphaC(1)
+               alphaC(2)       0               (1 - alphaC(2))   0
+               0               alphaC(3)       0               (1 - alphaC(3))
+               (1 - alphaC(4))   0               alphaC(4)       0];
 
-    wp      = (as * q_c) ./ (q_c + epsilon);
-    lambda_c = max(min(wp, 1), 0);
+    wp      = (As * qC) ./ (qC + epsilon);
+    lambdaC = max(min(wp, 1), 0);
 
     %% Compute interpolation matrices
-    bs = [1 (-(1 - alpha_c(1)) * lambda_c(1)) 0 (-alpha_c(1) * lambda_c(1))
-          (-alpha_c(2) * lambda_c(2)) 1 (-(1 - alpha_c(2)) * lambda_c(2)) 0
-          0 (-alpha_c(3) * lambda_c(3)) 1 (-(1 - alpha_c(3)) * lambda_c(3))
-          (-(1 - alpha_c(4)) * lambda_c(4)) 0 (-alpha_c(4) * lambda_c(4)) 1];
+    Bs = [1 (-(1 - alphaC(1)) * lambdaC(1)) 0 (-alphaC(1) * lambdaC(1))
+          (-alphaC(2) * lambdaC(2)) 1 (-(1 - alphaC(2)) * lambdaC(2)) 0
+          0 (-alphaC(3) * lambdaC(3)) 1 (-(1 - alphaC(3)) * lambdaC(3))
+          (-(1 - alphaC(4)) * lambdaC(4)) 0 (-alphaC(4) * lambdaC(4)) 1];
 
-    cs = [(alpha_c(1) * (1 - lambda_c(1))) ((1 - alpha_c(1)) * (1 - lambda_c(1))) 0 0
-          0 (alpha_c(2) * (1 - lambda_c(2))) ((1 - alpha_c(2)) * (1 - lambda_c(2))) 0
-          0 0 (alpha_c(3) * (1 - lambda_c(3))) ((1 - alpha_c(3)) * (1 - lambda_c(3)))
-          ((1 - alpha_c(4)) * (1 - lambda_c(4))) 0 0 (alpha_c(4) * (1 - lambda_c(4)))];
+    Cs = [(alphaC(1) * (1 - lambdaC(1))) ((1 - alphaC(1)) * (1 - lambdaC(1))) 0 0
+          0 (alphaC(2) * (1 - lambdaC(2))) ((1 - alphaC(2)) * (1 - lambdaC(2))) 0
+          0 0 (alphaC(3) * (1 - lambdaC(3))) ((1 - alphaC(3)) * (1 - lambdaC(3)))
+          ((1 - alphaC(4)) * (1 - lambdaC(4))) 0 0 (alphaC(4) * (1 - lambdaC(4)))];
 
-    ds = [1    0    0   -1
+    Ds = [1    0    0   -1
           -1    1    0    0
           0   -1    1    0
           0    0   -1    1];
 
-    im = (bs \ cs);
+    IM = (Bs \ Cs);
 
     %% Calculate convective matrix
-    ac = (ds) * (diag(q_c)) * (im);
+    AC = (Ds) * (diag(qC)) * (IM);
 
 end

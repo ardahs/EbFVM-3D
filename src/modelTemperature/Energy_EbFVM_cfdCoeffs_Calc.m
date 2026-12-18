@@ -1,73 +1,68 @@
-function [a_t, b] = Energy_EbFVM_cfdCoeffs_Calc(a_t, b, nodes_connec, bd, bc, bs, ...
-    pointers_to_cfd_matrix, s_d, s_c, s_ns, s_t)
+function [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, ...
+    pointers2CFDMatrix, sD, sC, sNS, sT)
     % Calculate 3D element coefficients of thermal energy equation with
     % discretised using Element-based Finite Volume
 
     %% Auxiliary variables
-    [num_elements, num_nodes_per_element] = size(nodes_connec);
+    [numElements, numNodesPerElement] = size(nodesConnec);
     ndim = 3;
 
     %% Initialise thermal fields
-    size_ad  = ndim * ndim * num_nodes_per_element;
-    size_ac  = ndim * num_nodes_per_element;
-    diag_idx = 1:(num_nodes_per_element + 1):(num_nodes_per_element^2);
+    sizeAD  = ndim * ndim * numNodesPerElement;
+    sizeAC  = ndim * numNodesPerElement;
+    diagIdx = 1:(numNodesPerElement + 1):(numNodesPerElement^2);
 
     %% Re-start coefficient matrices and vector
-    a_t = 0 * a_t;
-    b  = 0 * b;
+    At = 0 * At;
+    B  = 0 * B;
 
     %% Update element properties
-    for ielem = 1:num_elements
+    for ielem = 1:numElements
 
         % Triangular prism element
-        if num_nodes_per_element == 6
+        if numNodesPerElement == 6
             % Diffusive terms
-            ad = reshape((bd(:, :, ielem)) * (reshape(permute(s_d(:, :, ...
-                nodes_connec(ielem, :)), [3 2 1]), size_ad, 1)), ...
-                    num_nodes_per_element, ...
-                num_nodes_per_element)';
+            AD = reshape((BD(:, :, ielem)) * (reshape(permute(sD(:, :, ...
+                nodesConnec(ielem, :)), [3 2 1]), sizeAD, 1)), numNodesPerElement, ...
+                numNodesPerElement)';
             % Convective terms
-            q_c = (bc(:, :, ielem)) * ...
-                (reshape(s_c(nodes_connec(ielem, :), :), size_ac, 1));
-            ac = NUIS_tria(q_c);
+            qC = (BC(:, :, ielem)) * (reshape(sC(nodesConnec(ielem, :), :), sizeAC, 1));
+            AC = NUIS_tria(qC);
             % Source terms
-            % s_ns: source term components linearly proportional to the transport
+            % sNS: source term components linearly proportional to the transport
             % variable, including parts related to the temporal discretisation
             % sT:  source term components independent of the transport variable,
             % including parts related to the temporal discretisation
-            ac(diag_idx) = ac(diag_idx) + (bs(:, :, ielem) .* ...
-                (s_ns(nodes_connec(ielem, :))))';
-            as          = bs(:, :, ielem) .* s_t(nodes_connec(ielem, :));
+            AC(diagIdx) = AC(diagIdx) + (BS(:, :, ielem) .* ...
+                (sNS(nodesConnec(ielem, :))))';
+            AS          = BS(:, :, ielem) .* sT(nodesConnec(ielem, :));
 
             % Hexahdron element
-        elseif num_nodes_per_element == 8
+        elseif numNodesPerElement == 8
             % Diffusive terms
-            ad = reshape((bd(:, :, ielem)) * (reshape(permute(s_d(:, :, ...
-                nodes_connec(ielem, :)), [3 2 1]), size_ad, 1)), ...
-                    num_nodes_per_element, ...
-                num_nodes_per_element)';
+            AD = reshape((BD(:, :, ielem)) * (reshape(permute(sD(:, :, ...
+                nodesConnec(ielem, :)), [3 2 1]), sizeAD, 1)), numNodesPerElement, ...
+                numNodesPerElement)';
             % Convective terms
-            q_c = (bc(:, :, ielem)) * ...
-                (reshape(s_c(nodes_connec(ielem, :), :), size_ac, 1));
-            ac = NUIS_hexa(q_c);
+            qC = (BC(:, :, ielem)) * (reshape(sC(nodesConnec(ielem, :), :), sizeAC, 1));
+            AC = NUIS_hexa(qC);
             % Source terms
-            % s_ns: source term components linearly proportional to the transport
+            % sNS: source term components linearly proportional to the transport
             % variable, including parts related to the temporal discretisation
             % sT:  source term components independent of the transport variable,
             % including parts related to the temporal discretisation
-            ac(diag_idx) = ac(diag_idx) + (bs(:, :, ielem) .* ...
-                (s_ns(nodes_connec(ielem, :))))';
-            as          = bs(:, :, ielem) .* s_t(nodes_connec(ielem, :));
+            AC(diagIdx) = AC(diagIdx) + (BS(:, :, ielem) .* ...
+                (sNS(nodesConnec(ielem, :))))';
+            AS          = BS(:, :, ielem) .* sT(nodesConnec(ielem, :));
         end
 
         % Organise terms in the sparse coefficient matrices
         % Attention to the signs (AD + AC or AD - AC; +AS or -AS);
         % they depend on how the diffusion, convection and source terms are arranged to
         % construct the linear system
-        a_t(pointers_to_cfd_matrix(:, :, ielem)) = ...
-            a_t(pointers_to_cfd_matrix(:, :, ielem)) + ...
-            ad + ac;
-        b(nodes_connec(ielem, :))           = b(nodes_connec(ielem, :)) + as';
+        At(pointers2CFDMatrix(:, :, ielem)) = At(pointers2CFDMatrix(:, :, ielem)) + ...
+            AD + AC;
+        B(nodesConnec(ielem, :))           = B(nodesConnec(ielem, :)) + AS';
 
     end
 

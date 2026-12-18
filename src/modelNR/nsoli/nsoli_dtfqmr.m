@@ -1,6 +1,5 @@
-function [x, error, total_iters, exitflag, func_eval] = ...
-    nsoli_dtfqmr(problem, xc, fc, ...
-    xinit, exitflag, func_eval)
+function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc, fc, ...
+    xinit, exitflag, funcEval)
     % Forward difference TFQMR solver for use in nsoli (see item 3.1)
     %
     % Note that for Newton-GMRES we incorporate any preconditioning
@@ -14,7 +13,7 @@ function [x, error, total_iters, exitflag, func_eval] = ...
     %     fc: current function solution
     %     xinit: initial iterate (xinit = 0 is the default; this is
     %         a reasonable choice unless restarts are needed.
-    %     func_eval: function evaluation count
+    %     funcEval: function evaluation count
     %
     % Returns:
     %     The outputs, in order.
@@ -22,7 +21,7 @@ function [x, error, total_iters, exitflag, func_eval] = ...
     %     - x: solution
     %     - error: vector of residual norms for the history of the iteration
     %     - total_iters: number of iterations
-    %     - func_eval: updated function evaluation count
+    %     - funcEval: updated function evaluation count
     %
     % Note:
     %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
@@ -41,7 +40,7 @@ function [x, error, total_iters, exitflag, func_eval] = ...
     r      = b;
     if ~isempty(xinit)
         x             = xinit;
-        [z, func_eval] = nsoli_dirder(problem, xc, x, fc, func_eval);
+        [z, funcEval] = nsoli_dirder(problem, xc, x, fc, funcEval);
         r             = -z - fc;
     end
     u             = zeros(n, 2);
@@ -50,7 +49,7 @@ function [x, error, total_iters, exitflag, func_eval] = ...
     y(:, 1)        = r;
     k             = 0;
     d             = zeros(n, 1);
-    [v, func_eval] = nsoli_dirder(problem, xc, y(:, 1), fc, func_eval);
+    [v, funcEval] = nsoli_dirder(problem, xc, y(:, 1), fc, funcEval);
     u(:, 1)        = v;
     theta         = 0;
     eta           = 0;
@@ -72,8 +71,7 @@ function [x, error, total_iters, exitflag, func_eval] = ...
             % Compute y2 and u2 only if you have to
             if j == 2
                 y(:, 2)             = y(:, 1) - alpha * v;
-                [u(:, 2), func_eval] = nsoli_dirder(problem, xc, y(:, 2), fc, ...
-                    func_eval);
+                [u(:, 2), funcEval] = nsoli_dirder(problem, xc, y(:, 2), fc, funcEval);
             end
             m     = 2 * k - 2 + j;
             w     = w - alpha * u(:, j);
@@ -99,7 +97,7 @@ function [x, error, total_iters, exitflag, func_eval] = ...
         beta               = rhon / rho;
         rho                = rhon;
         y(:, 1)             = w + beta * y(:, 2);
-        [u(:, 1), func_eval] = nsoli_dirder(problem, xc, y(:, 1), fc, func_eval);
+        [u(:, 1), funcEval] = nsoli_dirder(problem, xc, y(:, 1), fc, funcEval);
         v                  = u(:, 1) + beta * (u(:, 2) + beta * v);
         error              = [error, tau];
         total_iters        = k;

@@ -1,63 +1,62 @@
-function [grid_cfd_nodes] = GRE_lubricantTransport(bs_models, grid_cfd_nodes)
+function [gridCFDNodes] = GRE_lubricantTransport(BSModels, gridCFDNodes)
     % Construct the diffusive and convective transport matrices
 
     %% Auxiliary variables
-    v1       = zeros(size(grid_cfd_nodes.coords, 1), 2);
-    v2       = zeros(size(grid_cfd_nodes.coords, 1), 2);
-    u_jr_bar = bs_models.modelSpeeds.Uj / bs_models.modelSpeeds.Uent;
-    v_jr_bar = bs_models.modelSpeeds.Vj / bs_models.modelSpeeds.Uent;
-    u_br_bar = bs_models.modelSpeeds.Ub / bs_models.modelSpeeds.Uent;
-    v_br_bar = bs_models.modelSpeeds.Vb / bs_models.modelSpeeds.Uent;
-    v1(:, 1)  = u_br_bar;
-    v1(:, 2)  = v_br_bar;
-    v2(:, 1)  = u_jr_bar;
-    v2(:, 2)  = v_jr_bar;
-    u_e       = (v2(:, 1) + v1(:, 1)) ./ 2;
-    v_e       = (v2(:, 2) + v1(:, 2)) ./ 2;
+    V1       = zeros(size(gridCFDNodes.coords, 1), 2);
+    V2       = zeros(size(gridCFDNodes.coords, 1), 2);
+    U_JR_bar = BSModels.modelSpeeds.Uj / BSModels.modelSpeeds.Uent;
+    V_JR_bar = BSModels.modelSpeeds.Vj / BSModels.modelSpeeds.Uent;
+    U_BR_bar = BSModels.modelSpeeds.Ub / BSModels.modelSpeeds.Uent;
+    V_BR_bar = BSModels.modelSpeeds.Vb / BSModels.modelSpeeds.Uent;
+    V1(:, 1)  = U_BR_bar;
+    V1(:, 2)  = V_BR_bar;
+    V2(:, 1)  = U_JR_bar;
+    V2(:, 2)  = V_JR_bar;
+    Ue       = (V2(:, 1) + V1(:, 1)) ./ 2;
+    Ve       = (V2(:, 2) + V1(:, 2)) ./ 2;
 
     %% Bearing parameters
-    r_lxz = bs_models.modelBearing.parametersBearing.bearingRadius / ...
-        (bs_models.modelBearing.parametersBearing.bearingWidth / 2);
+    rLXZ = BSModels.modelBearing.parametersBearing.bearingRadius / ...
+        (BSModels.modelBearing.parametersBearing.bearingWidth / 2);
 
     %% Construct diffusive matrix (transport Poiseuille term)
-    epsilon = (grid_cfd_nodes.curvilinear.I1_bar .* ...
-        grid_cfd_nodes.curvilinear.R1_bar ./ ...
-        grid_cfd_nodes.curvilinear.J1_bar) - grid_cfd_nodes.curvilinear.R2_bar;
-    grid_cfd_nodes.sD(1, 1, :) =             ((grid_cfd_nodes.H2H1.^3) .* epsilon);
-    grid_cfd_nodes.sD(2, 2, :) = (r_lxz^2) .* ((grid_cfd_nodes.H2H1.^3) .* epsilon);
+    epsilon = (gridCFDNodes.curvilinear.I1_bar .* gridCFDNodes.curvilinear.R1_bar ./ ...
+        gridCFDNodes.curvilinear.J1_bar) - gridCFDNodes.curvilinear.R2_bar;
+    gridCFDNodes.sD(1, 1, :) =             ((gridCFDNodes.H2H1.^3) .* epsilon);
+    gridCFDNodes.sD(2, 2, :) = (rLXZ^2) .* ((gridCFDNodes.H2H1.^3) .* epsilon);
 
     %% Construct convective matrix (transport Couette term)
-    rho_e_star = 2 .* grid_cfd_nodes.curvilinear.R1_bar ./ ...
-        grid_cfd_nodes.curvilinear.J1_bar;
-    rho_1_star = grid_cfd_nodes.curvilinear.R3_bar - rho_e_star;
+    rho_e_STAR = 2 .* gridCFDNodes.curvilinear.R1_bar ./ ...
+        gridCFDNodes.curvilinear.J1_bar;
+    rho_1_STAR = gridCFDNodes.curvilinear.R3_bar - rho_e_STAR;
 
-    s_c11  = (grid_cfd_nodes.H2H1) .* ((rho_e_star) + (rho_1_star .* v2(:, 1) ./ u_e));
-    s_c12  = 0;
-    s_c22 = (r_lxz) .* (grid_cfd_nodes.H2H1) .* ((rho_e_star) + ...
-        (rho_1_star .* v2(:, 2) ./ v_e));
-    s_c21  = 0;
-    v     = ((v2 + v1) / 2);
+    sC11  = (gridCFDNodes.H2H1) .* ((rho_e_STAR) + (rho_1_STAR .* V2(:, 1) ./ Ue));
+    sC12  = 0;
+    sC22 = (rLXZ) .* (gridCFDNodes.H2H1) .* ((rho_e_STAR) + ...
+        (rho_1_STAR .* V2(:, 2) ./ Ve));
+    sC21  = 0;
+    V     = ((V2 + V1) / 2);
 
-    s_cr11 = 0;
-    s_cr12 = 0;
-    s_cr22 = 0;
-    s_cr21 = 0;
-    v_r    = ((v2 - v1) / 2);
+    sCr11 = 0;
+    sCr12 = 0;
+    sCr22 = 0;
+    sCr21 = 0;
+    Vr    = ((V2 - V1) / 2);
 
-    s_c22(isnan(s_c22)) = 0;
+    sC22(isnan(sC22)) = 0;
 
-    grid_cfd_nodes.sC = ([(v(:, 1) .* s_c11 + v(:, 2) .* s_c21), ...
-                          (v(:, 1) .* s_c12 + v(:, 2) .* s_c22)] + ....
-                       [(v_r(:, 1) .* s_cr11 + v_r(:, 2) .* s_cr21), ...
-                        (v_r(:, 1) .* s_cr12 + v_r(:, 2) .* s_cr22)]);
+    gridCFDNodes.sC = ([(V(:, 1) .* sC11 + V(:, 2) .* sC21), ...
+                        (V(:, 1) .* sC12 + V(:, 2) .* sC22)] + ....
+                       [(Vr(:, 1) .* sCr11 + Vr(:, 2) .* sCr21), ...
+                        (Vr(:, 1) .* sCr12 + Vr(:, 2) .* sCr22)]);
 
     %% Calculate translated squeeze term
-    grid_cfd_nodes.sTS = zeros(size(grid_cfd_nodes.coords, 1), 1);
+    gridCFDNodes.sTS = zeros(size(gridCFDNodes.coords, 1), 1);
 
     %% Calculate normal squeeze term
-    grid_cfd_nodes.sNS = zeros(size(grid_cfd_nodes.coords, 1), 1);
+    gridCFDNodes.sNS = zeros(size(gridCFDNodes.coords, 1), 1);
 
     %% Calculate temporal term
-    grid_cfd_nodes.sT = zeros(size(grid_cfd_nodes.coords, 1), 1);
+    gridCFDNodes.sT = zeros(size(gridCFDNodes.coords, 1), 1);
 
 end

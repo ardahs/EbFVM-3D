@@ -22,11 +22,11 @@ function [problem] = brsola_jbroyden(problem)
     nbroy       = problem.auxiliar.nbroy;
 
     %% Internal control parameters
-    maxdim_broyden = problem.options.maxdimBroyden;
+    maxdimBroyden = problem.options.maxdimBroyden;
 
     %% Compute iteration step
     itc = itc + 1;
-    if nbroy == 0 || nbroy > maxdim_broyden
+    if nbroy == 0 || nbroy > maxdimBroyden
         % Set the initial step to -F and compute the step norm
         step(:, 1)    = -fc;
         step_norm(1) = step(:, 1)' * step(:, 1);

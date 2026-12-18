@@ -18,7 +18,7 @@ function [problem] = nsoli_armijo(problem)
     fc        = problem.auxiliar.fc;
     direction = problem.auxiliar.direction;
     exitflag  = problem.auxiliar.exitflag;
-    func_eval  = problem.auxiliar.funcEval;
+    funcEval  = problem.auxiliar.funcEval;
 
     %% Internal control parameters
     alpha  = problem.options.alpha;
@@ -34,7 +34,7 @@ function [problem] = nsoli_armijo(problem)
     step      = lambda * direction;
     xt        = xc + step;
     ft        = feval(problem.fun, xt);
-    func_eval  = func_eval + 1;
+    funcEval  = funcEval + 1;
     nft       = norm(ft);
     nf0       = norm(fc);
     ff0       = nf0 * nf0;
@@ -56,7 +56,7 @@ function [problem] = nsoli_armijo(problem)
         lamc = lambda;
         % Keep the books on the function norms.
         ft       = feval(problem.fun, xt);
-        func_eval = func_eval + 1;
+        funcEval = funcEval + 1;
         nft      = norm(ft);
         ffm      = ffc;
         ffc      = nft * nft;
@@ -77,6 +77,6 @@ function [problem] = nsoli_armijo(problem)
     problem.auxiliar.xc       = xt;
     problem.auxiliar.fc       = ft;
     problem.auxiliar.exitflag = exitflag;
-    problem.auxiliar.funcEval = func_eval;
+    problem.auxiliar.funcEval = funcEval;
 
 end

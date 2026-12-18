@@ -1,4 +1,4 @@
-function [ac] = NUIS_hexa(q_c)
+function [AC] = NUIS_hexa(qC)
     % Calculate convective matrix considering the Nodal Upwind Scheme (NUIS)
     % used into the EbFVM discretisation for linear hexahedral elements
     %
@@ -16,7 +16,7 @@ function [ac] = NUIS_hexa(q_c)
     %     SCV8: Inflow from pI7, pI12; Outflow through pI8
 
     %% Validate input
-    if ~isnumeric(q_c) || numel(q_c) ~= 12
+    if ~isnumeric(qC) || numel(qC) ~= 12
         error('Invalid input: qC must be a numeric 12x1 vector.');
     end
 
@@ -37,9 +37,9 @@ function [ac] = NUIS_hexa(q_c)
                  ];
 
     %% Calculate convective matrix
-    ac = zeros(8, 8);
+    AC = zeros(8, 8);
     for ip = 1:12
-        flux = q_c(ip);
+        flux = qC(ip);
         if flux == 0
             continue
         end
@@ -53,8 +53,8 @@ function [ac] = NUIS_hexa(q_c)
             flux     = abs(flux);
         end
         % Update the convective coefficient matrix
-        ac(donor,    donor) = ac(donor,    donor) - flux;
-        ac(receiver, donor) = ac(receiver, donor) + flux;
+        AC(donor,    donor) = AC(donor,    donor) - flux;
+        AC(receiver, donor) = AC(receiver, donor) + flux;
     end
 
 end

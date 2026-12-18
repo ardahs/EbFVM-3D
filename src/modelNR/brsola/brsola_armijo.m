@@ -21,7 +21,7 @@ function [problem] = brsola_armijo(problem)
     lambda_hist = problem.auxiliar.lambda_hist;
     nbroy       = problem.auxiliar.nbroy;
     exitflag    = problem.auxiliar.exitflag;
-    func_eval    = problem.auxiliar.funcEval;
+    funcEval    = problem.auxiliar.funcEval;
 
     %% Internal control parameters
     alpha  = problem.options.alpha;
@@ -36,7 +36,7 @@ function [problem] = brsola_armijo(problem)
     step     = feval(problem.funConstr, step(:, nbroy), xc);
     xt       = xc + lambda * step(:, nbroy);
     ft       = feval(problem.fun, xt);
-    func_eval = func_eval + 1;
+    funcEval = funcEval + 1;
     nft      = norm(ft);
     nf0      = norm(fc);
     ff0      = nf0 * nf0;
@@ -57,7 +57,7 @@ function [problem] = brsola_armijo(problem)
         lamc = lambda;
         % Keep the books on the function norms.
         ft       = feval(problem.fun, xt);
-        func_eval = func_eval + 1;
+        funcEval = funcEval + 1;
         nft      = norm(ft);
         ffm      = ffc;
         ffc      = nft * nft;
@@ -86,6 +86,6 @@ function [problem] = brsola_armijo(problem)
     problem.auxiliar.step_norm   = step_norm;
     problem.auxiliar.lambda_hist = lambda_hist;
     problem.auxiliar.exitflag    = exitflag;
-    problem.auxiliar.funcEval    = func_eval;
+    problem.auxiliar.funcEval    = funcEval;
 
 end

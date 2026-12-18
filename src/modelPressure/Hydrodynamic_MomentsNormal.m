@@ -1,68 +1,68 @@
-function [model_bearing] = Hydrodynamic_MomentsNormal(model_bearing, bs_grid_cfd_2d)
+function [modelBearing] = Hydrodynamic_MomentsNormal(modelBearing, BSGridCFD_2D)
     % Calculate hydrodynamic normal moments
 
     %% Calculation inputs
-    alfab = model_bearing.calculationInputs.alfab;
+    alfab = modelBearing.calculationInputs.alfab;
 
     %% Dimensionless factors
-    df_mx = model_bearing.dimensionless.df_MX;
-    df_my = model_bearing.dimensionless.df_MY;
-    df_mz = model_bearing.dimensionless.df_MZ;
+    df_MX = modelBearing.dimensionless.df_MX;
+    df_MY = modelBearing.dimensionless.df_MY;
+    df_MZ = modelBearing.dimensionless.df_MZ;
 
     %% Nodes coordinates
-    coord = bs_grid_cfd_2d.nodes.coords;
+    coord = BSGridCFD_2D.nodes.coords;
 
     %% Hydrodynamic forces in the journal (Normalise pressure due to LUBST function)
-    p_hydro_j = bs_grid_cfd_2d.nodes.pHydro;
+    pHydro_j = BSGridCFD_2D.nodes.pHydro;
 
-    f_mx_j = (1 / 4) * ((coord(:, 2)) .* p_hydro_j .* cos(coord(:, 1)));
-    f_my_j = (1 / 4) * ((coord(:, 2)) .* p_hydro_j .* sin(coord(:, 1)));
+    fMX_j = (1 / 4) * ((coord(:, 2)) .* pHydro_j .* cos(coord(:, 1)));
+    fMY_j = (1 / 4) * ((coord(:, 2)) .* pHydro_j .* sin(coord(:, 1)));
 
-    mx_j = bs_grid_cfd_2d.calcMatrices.vectorIntegr.V * f_mx_j;
-    my_j = bs_grid_cfd_2d.calcMatrices.vectorIntegr.V * f_my_j;
-    mz_j = 0;
+    MX_j = BSGridCFD_2D.calcMatrices.vectorIntegr.V * fMX_j;
+    MY_j = BSGridCFD_2D.calcMatrices.vectorIntegr.V * fMY_j;
+    MZ_j = 0;
 
-    model_bearing.results.hydrodynamic.MX_j(1, 1) = ...
-        (mx_j * cos(alfab) - my_j * sin(alfab));
-    model_bearing.results.hydrodynamic.MX_j(1, 2) = (df_mx) * ...
-        model_bearing.results.hydrodynamic.MX_j(1, 1);
+    modelBearing.results.hydrodynamic.MX_j(1, 1) = ...
+        (MX_j * cos(alfab) - MY_j * sin(alfab));
+    modelBearing.results.hydrodynamic.MX_j(1, 2) = (df_MX) * ...
+        modelBearing.results.hydrodynamic.MX_j(1, 1);
 
-    model_bearing.results.hydrodynamic.MY_j(1, 1) = ...
-        (my_j * cos(alfab) + mx_j * sin(alfab));
-    model_bearing.results.hydrodynamic.MY_j(1, 2) = (df_my) * ...
-        model_bearing.results.hydrodynamic.MY_j(1, 1);
+    modelBearing.results.hydrodynamic.MY_j(1, 1) = ...
+        (MY_j * cos(alfab) + MX_j * sin(alfab));
+    modelBearing.results.hydrodynamic.MY_j(1, 2) = (df_MY) * ...
+        modelBearing.results.hydrodynamic.MY_j(1, 1);
 
-    model_bearing.results.hydrodynamic.MZ_j(1, 1) = mz_j;
-    model_bearing.results.hydrodynamic.MZ_j(1, 2) = (df_mz) * ...
-        model_bearing.results.hydrodynamic.MZ_j(1, 1);
+    modelBearing.results.hydrodynamic.MZ_j(1, 1) = MZ_j;
+    modelBearing.results.hydrodynamic.MZ_j(1, 2) = (df_MZ) * ...
+        modelBearing.results.hydrodynamic.MZ_j(1, 1);
 
-    model_bearing.results.hydrodynamic.M_j = ...
-        norm([model_bearing.results.hydrodynamic.MX_j(1, 2), ...
-              model_bearing.results.hydrodynamic.MY_j(1, 2), ...
-              model_bearing.results.hydrodynamic.MZ_j(1, 2)]);
+    modelBearing.results.hydrodynamic.M_j = ...
+        norm([modelBearing.results.hydrodynamic.MX_j(1, 2), ...
+              modelBearing.results.hydrodynamic.MY_j(1, 2), ...
+              modelBearing.results.hydrodynamic.MZ_j(1, 2)]);
 
     %% Hydrodynamic moments in the bearing
-    mx_b = -mx_j;
-    my_b = -my_j;
-    mz_b = 0;
+    MX_b = -MX_j;
+    MY_b = -MY_j;
+    MZ_b = 0;
 
-    model_bearing.results.hydrodynamic.MX_b(1, 1) = ...
-        (mx_b * cos(alfab) - my_b * sin(alfab));
-    model_bearing.results.hydrodynamic.MX_b(1, 2) = (df_mx) * ...
-        model_bearing.results.hydrodynamic.MX_b(1, 1);
+    modelBearing.results.hydrodynamic.MX_b(1, 1) = ...
+        (MX_b * cos(alfab) - MY_b * sin(alfab));
+    modelBearing.results.hydrodynamic.MX_b(1, 2) = (df_MX) * ...
+        modelBearing.results.hydrodynamic.MX_b(1, 1);
 
-    model_bearing.results.hydrodynamic.MY_b(1, 1) = ...
-        (my_b * cos(alfab) + mx_b * sin(alfab));
-    model_bearing.results.hydrodynamic.MY_b(1, 2) = (df_my) * ...
-        model_bearing.results.hydrodynamic.MY_b(1, 1);
+    modelBearing.results.hydrodynamic.MY_b(1, 1) = ...
+        (MY_b * cos(alfab) + MX_b * sin(alfab));
+    modelBearing.results.hydrodynamic.MY_b(1, 2) = (df_MY) * ...
+        modelBearing.results.hydrodynamic.MY_b(1, 1);
 
-    model_bearing.results.hydrodynamic.MZ_b(1, 1) = mz_b;
-    model_bearing.results.hydrodynamic.MZ_b(1, 2) = (df_mz) * ...
-        model_bearing.results.hydrodynamic.MZ_b(1, 1);
+    modelBearing.results.hydrodynamic.MZ_b(1, 1) = MZ_b;
+    modelBearing.results.hydrodynamic.MZ_b(1, 2) = (df_MZ) * ...
+        modelBearing.results.hydrodynamic.MZ_b(1, 1);
 
-    model_bearing.results.hydrodynamic.M_b = ...
-        norm([model_bearing.results.hydrodynamic.MX_b(1, 2), ...
-              model_bearing.results.hydrodynamic.MY_b(1, 2), ...
-              model_bearing.results.hydrodynamic.MZ_b(1, 2)]);
+    modelBearing.results.hydrodynamic.M_b = ...
+        norm([modelBearing.results.hydrodynamic.MX_b(1, 2), ...
+              modelBearing.results.hydrodynamic.MY_b(1, 2), ...
+              modelBearing.results.hydrodynamic.MZ_b(1, 2)]);
 
 end

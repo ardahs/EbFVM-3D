@@ -21,7 +21,7 @@ function [problem] = nsoli_dkrylov(problem)
     xc       = problem.auxiliar.xc;
     fc       = problem.auxiliar.fc;
     exitflag = problem.auxiliar.exitflag;
-    func_eval = problem.auxiliar.funcEval;
+    funcEval = problem.auxiliar.funcEval;
 
     %% Internal control parameters
     lmeth   = problem.options.lmeth;
@@ -37,23 +37,22 @@ function [problem] = nsoli_dkrylov(problem)
     if lmeth == 1 || lmeth == 2   % GMRES or GMRES(m)
         % Compute the direction using a GMRES routine especially designed for this
         % purpose
-        [direction, errstep, total_iters, func_eval] = nsoli_dgmres(problem, xc, fc, ...
-            [], func_eval);
+        [direction, errstep, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, ...
+            [], funcEval);
         kinn = 0;
         % Restart at most restart_limit times
         while total_iters == lmaxit && errstep(total_iters) > etamax * norm(fc) && ...
             kinn < restart_limit
             kinn = kinn + 1;
-            [direction, errstep, total_iters, func_eval] = nsoli_dgmres(problem, xc, ...
-                fc, direction, func_eval);
+            [direction, errstep, total_iters, funcEval] = nsoli_dgmres(problem, xc, ...
+                fc, direction, funcEval);
         end
     elseif lmeth == 3             % Bi-CGSTAB
-        [direction, errstep, ~, exitflag, func_eval] = ...
-            nsoli_dcgstab(problem, xc, fc, ...
-            [], exitflag, func_eval);
+        [direction, errstep, ~, exitflag, funcEval] = nsoli_dcgstab(problem, xc, fc, ...
+            [], exitflag, funcEval);
     elseif lmeth == 4             % TFQMR
-        [direction, errstep, ~, exitflag, func_eval] = nsoli_dtfqmr(problem, xc, fc, ...
-            [], exitflag, func_eval);
+        [direction, errstep, ~, exitflag, funcEval] = nsoli_dtfqmr(problem, xc, fc, ...
+            [], exitflag, funcEval);
     else
         error(' Unknown Krylov linear equation solver');
     end
@@ -62,7 +61,7 @@ function [problem] = nsoli_dkrylov(problem)
     problem.auxiliar.direction = direction;
     problem.auxiliar.errstep   = errstep;
     problem.auxiliar.exitflag  = exitflag;
-    problem.auxiliar.funcEval  = func_eval;
+    problem.auxiliar.funcEval  = funcEval;
     problem.auxiliar.iteration = itc;
 
 end

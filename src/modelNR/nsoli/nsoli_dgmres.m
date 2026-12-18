@@ -1,5 +1,5 @@
-function [x, error, total_iters, func_eval] = nsoli_dgmres(problem, xc, fc, xinit, ...
-    func_eval)
+function [x, error, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, xinit, ...
+    funcEval)
     % GMRES linear equation solver for use in Newton-GMRES solver (see item 3.1)
     %
     % Note that for Newton-GMRES we incorporate any preconditioning
@@ -13,7 +13,7 @@ function [x, error, total_iters, func_eval] = nsoli_dgmres(problem, xc, fc, xini
     %     fc: current function solution
     %     xinit: initial iterate (xinit = 0 is the default; this is
     %         a reasonable choice unless restarts are needed.
-    %     func_eval: function evaluation count
+    %     funcEval: function evaluation count
     %
     % Returns:
     %     The outputs, in order.
@@ -21,7 +21,7 @@ function [x, error, total_iters, func_eval] = nsoli_dgmres(problem, xc, fc, xini
     %     - x: solution
     %     - error: vector of residual norms for the history of the iteration
     %     - total_iters: number of iterations
-    %     - func_eval: updated function evaluation count
+    %     - funcEval: updated function evaluation count
     %
     % Note:
     %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
@@ -43,7 +43,7 @@ function [x, error, total_iters, func_eval] = nsoli_dgmres(problem, xc, fc, xini
     r = b;
     if ~isempty(xinit)
         x = xinit;
-        [z, func_eval] = nsoli_dirder(problem, xc, x, fc, func_eval);
+        [z, funcEval] = nsoli_dirder(problem, xc, x, fc, funcEval);
         r = -z - fc;
     end
     h      = zeros(kmax);
@@ -67,7 +67,7 @@ function [x, error, total_iters, func_eval] = nsoli_dgmres(problem, xc, fc, xini
     while (rho > errtol) && (k < kmax)
         k = k + 1;
         % Call directional derivative function.
-        [v(:, k + 1), func_eval] = nsoli_dirder(problem, xc, v(:, k), fc, func_eval);
+        [v(:, k + 1), funcEval] = nsoli_dirder(problem, xc, v(:, k), fc, funcEval);
         normav   = norm(v(:, k + 1));
         % Modified Gram-Schmidt
         for j = 1:k

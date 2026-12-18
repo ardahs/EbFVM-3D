@@ -1,4 +1,4 @@
-function PostProcessing(info_sim)
+function PostProcessing(InfoSim)
     % Post-process and visualise solution fields
     %
     % This routine extracts the main 2D and mid-plane 3D solution variables,
@@ -27,52 +27,52 @@ function PostProcessing(info_sim)
            ];
 
     %% Extract simulation structures
-    d2 = info_sim.BSGridCFD.BSGridCFD_2D;
-    d3 = info_sim.BSGridCFD.BSGridCFD_3D;
-    m  = info_sim.BSModels.modelBearing;
+    D2 = InfoSim.BSGridCFD.BSGridCFD_2D;
+    D3 = InfoSim.BSGridCFD.BSGridCFD_3D;
+    M  = InfoSim.BSModels.modelBearing;
 
     %% Extract 2D nodal fields
 
-    coords_2d  = d2.nodes.coords;
-    faces_2d   = d2.elements.nodesConnec;
+    coords2D  = D2.nodes.coords;
+    faces2D   = D2.elements.nodesConnec;
 
-    film_thk   = d2.nodes.H2H1   .* (m.parametersBearing.radialClearance ./ 1e-6);
-    p_hydro    = d2.nodes.pHydro .* (m.dimensionless.df_p ./ 1e6);
-    theta     = d2.nodes.thetaHydro;
+    filmThk   = D2.nodes.H2H1   .* (M.parametersBearing.radialClearance ./ 1e-6);
+    pHydro    = D2.nodes.pHydro .* (M.dimensionless.df_p ./ 1e6);
+    theta     = D2.nodes.thetaHydro;
 
     %% Scale coordinates to physical dimensions
-    r_mm = m.parametersBearing.bearingRadius * 1e3;
-    w_mm = 0.5 * m.parametersBearing.bearingWidth * 1e3;
-    xy   = [coords_2d(:, 1) * r_mm, coords_2d(:, 2) * w_mm];
+    R_mm = M.parametersBearing.bearingRadius * 1e3;
+    W_mm = 0.5 * M.parametersBearing.bearingWidth * 1e3;
+    XY   = [coords2D(:, 1) * R_mm, coords2D(:, 2) * W_mm];
 
     %% Extract mid-plane temperature field from the 3D mesh
-    z               = d3.nodes.coords(:, 3);
-    mid_z            = 0.5;
-    abs_differences  = abs(z - mid_z);
-    min_difference   = min(abs_differences);
-    mid_plane_indices = find(abs_differences == min_difference);
+    z               = D3.nodes.coords(:, 3);
+    midZ            = 0.5;
+    absDifferences  = abs(z - midZ);
+    minDifference   = min(absDifferences);
+    midPlaneIndices = find(absDifferences == minDifference);
 
-    if length(mid_plane_indices) > length(coords_2d(:, 1))
-        upper_indices = mid_plane_indices(z(mid_plane_indices) > mid_z);
+    if length(midPlaneIndices) > length(coords2D(:, 1))
+        upperIndices = midPlaneIndices(z(midPlaneIndices) > midZ);
 
-        if ~isempty(upper_indices)
-            mid_plane_indices = upper_indices;
+        if ~isempty(upperIndices)
+            midPlaneIndices = upperIndices;
         else
-            mid_plane_indices = mid_plane_indices(1:length(coords_2d(:, 1)));
+            midPlaneIndices = midPlaneIndices(1:length(coords2D(:, 1)));
         end
     end
 
-    if isempty(mid_plane_indices)
+    if isempty(midPlaneIndices)
         error('No nodes found near the mid-plane.');
     end
 
-    t_field = d3.nodes.T_fluid(mid_plane_indices);
+    Tfield = D3.nodes.T_fluid(midPlaneIndices);
 
     %% Define fields to be plotted
     data = {
-            film_thk,  'Film thickness ($\mu$m)',           '$h$ ($\mu$m)'
-            p_hydro,   'Hydrodynamic pressure (MPa)',       '$p$ (MPa)'
-            t_field,   'Mid-plane temperature ($^\circ$C)', '$T$ ($^\circ$C)'
+            filmThk,  'Film thickness ($\mu$m)',           '$h$ ($\mu$m)'
+            pHydro,   'Hydrodynamic pressure (MPa)',       '$p$ (MPa)'
+            Tfield,   'Mid-plane temperature ($^\circ$C)', '$T$ ($^\circ$C)'
             theta,    'Lubricant fraction ($-$)',          '$\theta$ (–)'
            };
 
@@ -84,8 +84,8 @@ function PostProcessing(info_sim)
     for k = 1:4
         nexttile;
 
-        patch('Vertices', [xy, data{k, 1}], ...
-              'Faces', faces_2d, ...
+        patch('Vertices', [XY, data{k, 1}], ...
+              'Faces', faces2D, ...
               'EdgeColor', 'k', ...
               'FaceColor', 'interp', ...
               'FaceVertexCData', data{k, 1});

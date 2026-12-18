@@ -1,85 +1,85 @@
-function [info_sim] = selectModeAnalysis(info_sim)
+function [InfoSim] = selectModeAnalysis(InfoSim)
     % Initialise main lubrication solvers (Isothermal / Thermal)
 
     %% Auxiliary variables
-    bs_models      = info_sim.BSModels;
-    bs_grid_cfd_2d = info_sim.BSGridCFD.BSGridCFD_2D;
-    bs_grid_cfd_3d = info_sim.BSGridCFD.BSGridCFD_3D;
+    BSModels     = InfoSim.BSModels;
+    BSGridCFD_2D = InfoSim.BSGridCFD.BSGridCFD_2D;
+    BSGridCFD_3D = InfoSim.BSGridCFD.BSGridCFD_3D;
 
     %% Main solver
-    switch info_sim.solverType
+    switch InfoSim.solverType
         case 'Isothermal'
-            epsilon   = 1e-30;
-            num_iter  = 0;
-            max_error = bs_models.numericalOptions.solverCoupling.toleranceError + 10;
-            while (max_error > ...
-                    bs_models.numericalOptions.solverCoupling.toleranceError) && ...
-                  (num_iter < ...
-                    bs_models.numericalOptions.solverCoupling.maximumIterations)
+            epsilon  = 1e-30;
+            numIter  = 0;
+            maxError = BSModels.numericalOptions.solverCoupling.toleranceError + 10;
+            while (maxError > ...
+                    BSModels.numericalOptions.solverCoupling.toleranceError) && ...
+                  (numIter < ...
+                    BSModels.numericalOptions.solverCoupling.maximumIterations)
                 % Auxiliary variables
-                num_iter    = num_iter + 1;
-                p_hydro_old = bs_grid_cfd_2d.nodes.pHydro(:);
-                mu_old      = bs_grid_cfd_3d.nodes.mu(:);
-                rho_old     = bs_grid_cfd_3d.nodes.rho(:);
+                numIter      = numIter + 1;
+                pHydroOLD    = BSGridCFD_2D.nodes.pHydro(:);
+                muOLD        = BSGridCFD_3D.nodes.mu(:);
+                rhoOLD       = BSGridCFD_3D.nodes.rho(:);
                 % Update integral coefficients
-                [bs_grid_cfd_2d, bs_grid_cfd_3d] = GREcoeffs_Curvilinear(bs_models, ...
-                    bs_grid_cfd_2d, bs_grid_cfd_3d);
+                [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, ...
+                    BSGridCFD_2D, BSGridCFD_3D);
                 % Hydrodynamic solver
-                [bs_models, bs_grid_cfd_2d, bs_grid_cfd_3d] = ...
-                    staticJBR(bs_models, bs_grid_cfd_2d, bs_grid_cfd_3d);
+                [BSModels, BSGridCFD_2D, BSGridCFD_3D] = ...
+                    staticJBR(BSModels, BSGridCFD_2D, BSGridCFD_3D);
                 % Update density
-                bs_grid_cfd_3d = updateRheology(bs_models, bs_grid_cfd_2d, ...
-                    bs_grid_cfd_3d, 'density');
+                BSGridCFD_3D = updateRheology(BSModels, BSGridCFD_2D, BSGridCFD_3D, ...
+                    'density');
                 % Update viscosity
-                bs_grid_cfd_3d = updateRheology(bs_models, bs_grid_cfd_2d, ...
-                    bs_grid_cfd_3d, 'viscosity');
+                BSGridCFD_3D = updateRheology(BSModels, BSGridCFD_2D, BSGridCFD_3D, ...
+                    'viscosity');
                 % Update solutions
-                p_hydro = bs_grid_cfd_2d.nodes.pHydro(:);
-                mu      = bs_grid_cfd_3d.nodes.mu(:);
-                rho     = bs_grid_cfd_3d.nodes.rho(:);
+                pHydro = BSGridCFD_2D.nodes.pHydro(:);
+                mu     = BSGridCFD_3D.nodes.mu(:);
+                rho    = BSGridCFD_3D.nodes.rho(:);
                 % Compute error
-                error_p_hydro = ((norm(p_hydro - p_hydro_old)) * ...
-                    ((norm(p_hydro)) / ((norm(p_hydro) + epsilon)^2)));
-                error_mu = ((norm(mu - mu_old)) * ((norm(mu)) / ...
+                Error_pHydro = ((norm(pHydro - pHydroOLD)) * ...
+                    ((norm(pHydro)) / ((norm(pHydro) + epsilon)^2)));
+                Error_mu = ((norm(mu - muOLD)) * ((norm(mu)) / ...
                     ((norm(mu) + epsilon)^2)));
-                error_rho = ((norm(rho - rho_old)) * ((norm(rho)) / ...
+                Error_rho = ((norm(rho - rhoOLD)) * ((norm(rho)) / ...
                     ((norm(rho) + epsilon)^2)));
-                max_error = error_p_hydro + error_mu + error_rho;
+                maxError     = Error_pHydro + Error_mu + Error_rho;
                 % Update initial displacement
-                bs_models.numericalOptions.solverStatic.Xr0 = ...
-                    bs_models.numericalOptions.solverStatic.Xr;
-                bs_models.numericalOptions.solverStatic.Yr0 = ...
-                    bs_models.numericalOptions.solverStatic.Yr;
-                bs_models.numericalOptions.solverStatic.Ar0 = ...
-                    bs_models.numericalOptions.solverStatic.Ar;
-                bs_models.numericalOptions.solverStatic.Br0 = ...
-                    bs_models.numericalOptions.solverStatic.Br;
+                BSModels.numericalOptions.solverStatic.Xr0 = ...
+                    BSModels.numericalOptions.solverStatic.Xr;
+                BSModels.numericalOptions.solverStatic.Yr0 = ...
+                    BSModels.numericalOptions.solverStatic.Yr;
+                BSModels.numericalOptions.solverStatic.Ar0 = ...
+                    BSModels.numericalOptions.solverStatic.Ar;
+                BSModels.numericalOptions.solverStatic.Br0 = ...
+                    BSModels.numericalOptions.solverStatic.Br;
                 % Display results
                 fprintf('Iteration \t\t Norm of Error \n');
-                fprintf('   %-d\t\t          %-4.3e \n', num_iter, max_error);
+                fprintf('   %-d\t\t          %-4.3e \n', numIter, maxError);
                 fprintf('\n');
             end
 
         case 'Thermal'
-            epsilon   = 1e-30;
-            num_iter  = 0;
-            max_error = bs_models.numericalOptions.solverCoupling.toleranceError + 10;
-            while (max_error > ...
-                    bs_models.numericalOptions.solverCoupling.toleranceError) && ...
-                  (num_iter < ...
-                    bs_models.numericalOptions.solverCoupling.maximumIterations)
+            epsilon  = 1e-30;
+            numIter  = 0;
+            maxError = BSModels.numericalOptions.solverCoupling.toleranceError + 10;
+            while (maxError > ...
+                    BSModels.numericalOptions.solverCoupling.toleranceError) && ...
+                  (numIter < ...
+                    BSModels.numericalOptions.solverCoupling.maximumIterations)
                 % Auxiliary variables
-                num_iter       = num_iter + 1;
-                p_hydro_old    = bs_grid_cfd_2d.nodes.pHydro(:);
-                temp_hydro_old = bs_grid_cfd_3d.nodes.T_fluid(:);
-                mu_old         = bs_grid_cfd_3d.nodes.mu(:);
-                rho_old        = bs_grid_cfd_3d.nodes.rho(:);
+                numIter      = numIter + 1;
+                pHydroOLD    = BSGridCFD_2D.nodes.pHydro(:);
+                tempHydroOLD = BSGridCFD_3D.nodes.T_fluid(:);
+                muOLD        = BSGridCFD_3D.nodes.mu(:);
+                rhoOLD       = BSGridCFD_3D.nodes.rho(:);
                 % Update integral coefficients
-                [bs_grid_cfd_2d, bs_grid_cfd_3d] = GREcoeffs_Curvilinear(bs_models, ...
-                    bs_grid_cfd_2d, bs_grid_cfd_3d);
+                [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, ...
+                    BSGridCFD_2D, BSGridCFD_3D);
                 % Hydrodynamic solver
-                [bs_models, bs_grid_cfd_2d, bs_grid_cfd_3d] = ...
-                    staticJBR(bs_models, bs_grid_cfd_2d, bs_grid_cfd_3d);
+                [BSModels, BSGridCFD_2D, BSGridCFD_3D] = ...
+                    staticJBR(BSModels, BSGridCFD_2D, BSGridCFD_3D);
                 % Start display
                 fprintf(['-----------------------------------' ...
                          '---------------------------------- \n']);
@@ -87,42 +87,42 @@ function [info_sim] = selectModeAnalysis(info_sim)
                 fprintf(['-----------------------------------' ...
                          '---------------------------------- \n']);
                 % Update density
-                bs_grid_cfd_3d = updateRheology(bs_models, bs_grid_cfd_2d, ...
-                    bs_grid_cfd_3d, 'density');
+                BSGridCFD_3D = updateRheology(BSModels, BSGridCFD_2D, BSGridCFD_3D, ...
+                    'density');
                 % Update viscosity
-                bs_grid_cfd_3d = updateRheology(bs_models, bs_grid_cfd_2d, ...
-                    bs_grid_cfd_3d, 'viscosity');
+                BSGridCFD_3D = updateRheology(BSModels, BSGridCFD_2D, BSGridCFD_3D, ...
+                    'viscosity');
                 % Thermal solver
-                [bs_grid_cfd_2d, bs_grid_cfd_3d] = ...
-                    Energy_EbFVM(bs_models, bs_grid_cfd_2d, bs_grid_cfd_3d);
+                [BSGridCFD_2D, BSGridCFD_3D] = Energy_EbFVM(BSModels, BSGridCFD_2D, ...
+                    BSGridCFD_3D);
                 % Update solutions
-                p_hydro    = bs_grid_cfd_2d.nodes.pHydro(:);
-                temp_hydro = bs_grid_cfd_3d.nodes.T_fluid(:);
-                mu         = bs_grid_cfd_3d.nodes.mu(:);
-                rho        = bs_grid_cfd_3d.nodes.rho(:);
+                pHydro    = BSGridCFD_2D.nodes.pHydro(:);
+                tempHydro = BSGridCFD_3D.nodes.T_fluid(:);
+                mu        = BSGridCFD_3D.nodes.mu(:);
+                rho       = BSGridCFD_3D.nodes.rho(:);
                 % Compute error
-                error_p_hydro = ((norm(p_hydro - p_hydro_old)) * ...
-                    ((norm(p_hydro)) / ((norm(p_hydro) + epsilon)^2)));
-                error_temp_hydro = ((norm(temp_hydro - temp_hydro_old)) * ...
-                    ((norm(temp_hydro)) / ((norm(temp_hydro) + epsilon)^2)));
-                error_mu = ((norm(mu - mu_old)) * ((norm(mu)) / ...
+                Error_pHydro = ((norm(pHydro - pHydroOLD)) * ...
+                    ((norm(pHydro)) / ((norm(pHydro) + epsilon)^2)));
+                Error_tempHydro = ((norm(tempHydro - tempHydroOLD)) * ...
+                    ((norm(tempHydro)) / ((norm(tempHydro) + epsilon)^2)));
+                Error_mu = ((norm(mu - muOLD)) * ((norm(mu)) / ...
                     ((norm(mu) + epsilon)^2)));
-                error_rho = ((norm(rho - rho_old)) * ((norm(rho)) / ...
+                Error_rho = ((norm(rho - rhoOLD)) * ((norm(rho)) / ...
                     ((norm(rho) + epsilon)^2)));
-                max_error = error_p_hydro + error_temp_hydro + error_mu + error_rho;
+                maxError        = Error_pHydro + Error_tempHydro + Error_mu + Error_rho;
                 % Update initial displacement
-                bs_models.numericalOptions.solverStatic.Xr0 = ...
-                    bs_models.numericalOptions.solverStatic.Xr;
-                bs_models.numericalOptions.solverStatic.Yr0 = ...
-                    bs_models.numericalOptions.solverStatic.Yr;
-                bs_models.numericalOptions.solverStatic.Ar0 = ...
-                    bs_models.numericalOptions.solverStatic.Ar;
-                bs_models.numericalOptions.solverStatic.Br0 = ...
-                    bs_models.numericalOptions.solverStatic.Br;
+                BSModels.numericalOptions.solverStatic.Xr0 = ...
+                    BSModels.numericalOptions.solverStatic.Xr;
+                BSModels.numericalOptions.solverStatic.Yr0 = ...
+                    BSModels.numericalOptions.solverStatic.Yr;
+                BSModels.numericalOptions.solverStatic.Ar0 = ...
+                    BSModels.numericalOptions.solverStatic.Ar;
+                BSModels.numericalOptions.solverStatic.Br0 = ...
+                    BSModels.numericalOptions.solverStatic.Br;
                 % Display results
                 fprintf('Iteration \t\t Max temp \t\t Norm of THL \n');
-                fprintf('   %-d\t\t\t %-6.3f\t\t  %-4.3e \n', num_iter, ...
-                    max(temp_hydro), max_error);
+                fprintf('   %-d\t\t\t %-6.3f\t\t  %-4.3e \n', numIter, ...
+                    max(tempHydro), maxError);
                 fprintf('\n');
             end
 
@@ -131,8 +131,8 @@ function [info_sim] = selectModeAnalysis(info_sim)
     end
 
     %% Update solutions
-    info_sim.BSModels               = bs_models;
-    info_sim.BSGridCFD.BSGridCFD_2D = bs_grid_cfd_2d;
-    info_sim.BSGridCFD.BSGridCFD_3D = bs_grid_cfd_3d;
+    InfoSim.BSModels               = BSModels;
+    InfoSim.BSGridCFD.BSGridCFD_2D = BSGridCFD_2D;
+    InfoSim.BSGridCFD.BSGridCFD_3D = BSGridCFD_3D;
 
 end

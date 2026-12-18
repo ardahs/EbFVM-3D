@@ -60,7 +60,7 @@ Options
 
 **Tolerance error**
 
-``tolerance_error`` controls only the convergence criterion of the coupled
+``toleranceError`` controls only the convergence criterion of the coupled
 iterative procedure. It does not affect the EbFVM discretisation itself.
 
 Runtime and reproducibility
@@ -68,10 +68,10 @@ Runtime and reproducibility
 
 For faster runs:
 
-- use ``analysis_type = "Isothermal"``
-- use a larger ``tolerance_error``
+- use ``analysisType = "Isothermal"``
+- use a larger ``toleranceError``
 
 To reproduce the paper results:
 
-- use ``analysis_type = "Thermal"`` and ``tolerance_error = 1e-3``, i.e.
+- use ``analysisType = "Thermal"`` and ``toleranceError = 1e-3``, i.e.
   ``runEbFVM("Dimple", "Thermal", 1e-3)``

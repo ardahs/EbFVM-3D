@@ -1,4 +1,4 @@
-function [jac, func_eval] = nsold_bandjac(problem, xc, fc, func_eval)
+function [jac, funcEval] = nsold_bandjac(problem, xc, fc, funcEval)
     % Compute a banded Jacobian f'(xc) by forward differeneces
     %
     % (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
@@ -36,7 +36,7 @@ function [jac, func_eval] = nsold_bandjac(problem, xc, fc, func_eval)
         % Compute the forward difference.
         x1       = xc + epsnew * pt;
         f1       = feval(problem.fun, x1);
-        func_eval = func_eval + 1;
+        funcEval = funcEval + 1;
         dv       = (f1 - fc) ./ epsnew;
         ist      = is;
         % Fill the appropriate columns of the Jacobian.

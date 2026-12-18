@@ -8,7 +8,7 @@ function [problem] = brsola_createAuxiliar(problem)
     %     problem: updated data structure with the problem definition
 
     %% Auxiliar variable
-    maxdim_broyden = problem.options.maxdimBroyden;
+    maxdimBroyden = problem.options.maxdimBroyden;
 
     %% General variables
     auxiliar.iteration = 0;
@@ -27,9 +27,9 @@ function [problem] = brsola_createAuxiliar(problem)
         auxiliar.fnrm);
 
     %% Direction and step
-    auxiliar.step        = zeros(auxiliar.n, maxdim_broyden);
-    auxiliar.step_norm   = zeros(maxdim_broyden, 1);
-    auxiliar.lambda_hist = ones(maxdim_broyden, 1);
+    auxiliar.step        = zeros(auxiliar.n, maxdimBroyden);
+    auxiliar.step_norm   = zeros(maxdimBroyden, 1);
+    auxiliar.lambda_hist = ones(maxdimBroyden, 1);
 
     %% Update structure problem
     problem.auxiliar = auxiliar;

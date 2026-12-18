@@ -1,4 +1,4 @@
-function [jac, func_eval] = nsold_diffjac(problem, xc, fc, func_eval)
+function [jac, funcEval] = nsold_diffjac(problem, xc, fc, funcEval)
     % Compute a forward difference dense Jacobian f'(xc),
     % return lu factors
     %
@@ -16,7 +16,7 @@ function [jac, func_eval] = nsold_diffjac(problem, xc, fc, func_eval)
     for j = 1:n
         zz                   = zeros(n, 1);
         zz(j)                = 1;
-        [jac(:, j), func_eval] = nsold_dirder(problem, xc, zz, fc, func_eval);
+        [jac(:, j), funcEval] = nsold_dirder(problem, xc, zz, fc, funcEval);
     end
 
 end

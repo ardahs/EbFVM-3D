@@ -1,19 +1,19 @@
-function info_sim = setAnalysisType(info_sim, analysis_type)
+function InfoSim = setAnalysisType(InfoSim, analysisType)
     % Set analysis type
     %
     % Args:
-    %     info_sim: The simulation information struct
-    %     analysis_type: The type of analysis to perform
+    %     InfoSim: The simulation information struct
+    %     analysisType: The type of analysis to perform
     %
     % Returns:
     %     The simulation information struct
 
-    switch lower(strtrim(analysis_type))
+    switch lower(strtrim(analysisType))
         case 'thermal'
-            info_sim.solverType = 'Thermal';
+            InfoSim.solverType = 'Thermal';
 
         case 'isothermal'
-            info_sim.solverType = 'Isothermal';
+            InfoSim.solverType = 'Isothermal';
 
         otherwise
             error( ...

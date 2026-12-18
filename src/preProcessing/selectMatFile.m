@@ -1,4 +1,4 @@
-function [file_name, geometry_name] = selectMatFile(geometry)
+function [fileName, geometryName] = selectMatFile(geometry)
     % Select MAT-file from geometry
     %
     % Args:
@@ -10,21 +10,21 @@ function [file_name, geometry_name] = selectMatFile(geometry)
 
     switch lower(strtrim(geometry))
         case 'herringbone'
-            file_name = 'Herringbone.mat';
-            geometry_name = 'Herringbone Journal Bearing';
+            fileName = 'Herringbone.mat';
+            geometryName = 'Herringbone Journal Bearing';
 
         case 'dimple'
-            file_name = 'Dimple.mat';
-            geometry_name = 'Dimple Journal Bearing';
+            fileName = 'Dimple.mat';
+            geometryName = 'Dimple Journal Bearing';
 
         case 'sawtooth'
-            file_name = 'SawTooth.mat';
-            geometry_name = 'Sawtooth Journal Bearing';
+            fileName = 'SawTooth.mat';
+            geometryName = 'Sawtooth Journal Bearing';
 
         case 'plainjournal'
             % Small, coarse mesh used by the regression tests (data/regression)
-            file_name = 'PlainJournal_Coarse.mat';
-            geometry_name = 'Plain Journal Bearing (coarse regression mesh)';
+            fileName = 'PlainJournal_Coarse.mat';
+            geometryName = 'Plain Journal Bearing (coarse regression mesh)';
 
         otherwise
             error(['Unknown geometry. Choose: ' ...

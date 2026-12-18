@@ -1,38 +1,38 @@
-function [bs_grid_cfd_2d, bs_grid_cfd_3d] = GREcoeffs_Curvilinear(bs_models, ...
-    bs_grid_cfd_2d, bs_grid_cfd_3d)
+function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, ...
+    BSGridCFD_2D, BSGridCFD_3D)
     % Calaculate GRE coefficients (Generalised Reynolds Equation) in curvilinear
     % coordinates
 
     %% Auxiliary variables
-    coords_2d    = bs_grid_cfd_2d.nodes.coords;
-    coords_3d    = bs_grid_cfd_3d.nodes.coords;
-    neighbor_map = bs_grid_cfd_3d.nodes.neighbor_map;
-    z            = coords_3d(:, 3);
-    mu           = bs_grid_cfd_3d.nodes.mu  ./ bs_models.modelRheology.mu_0;
-    rho          = bs_grid_cfd_3d.nodes.rho ./ bs_models.modelRheology.rho_0;
+    coords_2D    = BSGridCFD_2D.nodes.coords;
+    coords_3D    = BSGridCFD_3D.nodes.coords;
+    neighbor_map = BSGridCFD_3D.nodes.neighbor_map;
+    z            = coords_3D(:, 3);
+    mu           = BSGridCFD_3D.nodes.mu  ./ BSModels.modelRheology.mu_0;
+    rho          = BSGridCFD_3D.nodes.rho ./ BSModels.modelRheology.rho_0;
     mu_inv       = 1 ./ mu(:);
     z_mu         = z(:) ./ mu(:);
 
     %% Pre-allocate variables
-    num_nodes_2d = size(coords_2d, 1);
-    num_nodes_3d = size(coords_3d, 1);
-    j1_bar       = zeros(num_nodes_2d, 1);
-    i1_bar       = zeros(num_nodes_2d, 1);
-    r1_bar       = zeros(num_nodes_2d, 1);
-    r2_bar       = zeros(num_nodes_2d, 1);
-    r3_bar       = zeros(num_nodes_2d, 1);
-    j_bar        = zeros(num_nodes_3d, 1);
-    i_bar        = zeros(num_nodes_3d, 1);
+    num_nodes_2D = size(coords_2D, 1);
+    num_nodes_3D = size(coords_3D, 1);
+    J1_bar       = zeros(num_nodes_2D, 1);
+    I1_bar       = zeros(num_nodes_2D, 1);
+    R1_bar       = zeros(num_nodes_2D, 1);
+    R2_bar       = zeros(num_nodes_2D, 1);
+    R3_bar       = zeros(num_nodes_2D, 1);
+    J_bar        = zeros(num_nodes_3D, 1);
+    I_bar        = zeros(num_nodes_3D, 1);
 
-    %% j1_bar and i1_bar
-    for node_2d = 1:num_nodes_2d
+    %% J1_bar and I1_bar
+    for node_2D = 1:num_nodes_2D
 
         % Get x, y coordinates of the current 2D node
-        x_2d = coords_2d(node_2d, 1);
-        y_2d = coords_2d(node_2d, 2);
+        x_2D = coords_2D(node_2D, 1);
+        y_2D = coords_2D(node_2D, 2);
 
         % Create the key and find corresponding vertical neighbors in the 3D grid
-        key = sprintf('%.10f_%.10f', round(x_2d, 10), round(y_2d, 10));
+        key = sprintf('%.10f_%.10f', round(x_2D, 10), round(y_2D, 10));
         if isKey(neighbor_map, key)
             vertical_neighbors = neighbor_map(key);
         else
@@ -50,26 +50,26 @@ function [bs_grid_cfd_2d, bs_grid_cfd_3d] = GREcoeffs_Curvilinear(bs_models, ...
 
             % Compute cumulative sums for mu and z/mu for neighbors between the first
             % and last
-            mu_crop_sum   = sum(mu_inv(idx(2:end - 1)));
-            z_mu_crop_sum = sum(z_mu(idx(2:end - 1)));
+            mu_Crop_sum   = sum(mu_inv(idx(2:end - 1)));
+            z_mu_Crop_sum = sum(z_mu(idx(2:end - 1)));
 
-            % Calculate j1_bar and i1_bar
-            j1_bar(node_2d) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv(idx(end)) + 2 * ...
-                mu_crop_sum);
-            i1_bar(node_2d) = 0.5 * dz * (z_mu(idx(1)) + z_mu(idx(end)) + 2 * ...
-                z_mu_crop_sum);
+            % Calculate J1_bar and I1_bar
+            J1_bar(node_2D) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv(idx(end)) + 2 * ...
+                mu_Crop_sum);
+            I1_bar(node_2D) = 0.5 * dz * (z_mu(idx(1)) + z_mu(idx(end)) + 2 * ...
+                z_mu_Crop_sum);
         end
     end
 
-    %% j_bar and i_bar
-    for node_3d = 1:num_nodes_3d
+    %% J_bar and I_bar
+    for node_3D = 1:num_nodes_3D
 
         % Get x, y coordinates of the current 3D node
-        x_3d = coords_3d(node_3d, 1);
-        y_3d = coords_3d(node_3d, 2);
+        x_3D = coords_3D(node_3D, 1);
+        y_3D = coords_3D(node_3D, 2);
 
         % Create the key and find corresponding vertical neighbors in the 3D grid
-        key = sprintf('%.10f_%.10f', round(x_3d, 10), round(y_3d, 10));
+        key = sprintf('%.10f_%.10f', round(x_3D, 10), round(y_3D, 10));
         if isKey(neighbor_map, key)
             vertical_neighbors = neighbor_map(key);
         else
@@ -101,40 +101,40 @@ function [bs_grid_cfd_2d, bs_grid_cfd_3d] = GREcoeffs_Curvilinear(bs_models, ...
                 z_mu_current  = z(idx(k)) / mu(idx(k));
                 z_mu_previous = z(idx(k - 1)) / mu(idx(k - 1));
 
-                % For k = 2, calculate the first j_bar and i_bar
+                % For k = 2, calculate the first J_bar and I_bar
                 if k == 2
-                    j_bar(idx(k)) = 0.5 * dz * (mu_inv_previous + mu_inv_current);
-                    i_bar(idx(k)) = 0.5 * dz * (z_mu_previous   + z_mu_current);
+                    J_bar(idx(k)) = 0.5 * dz * (mu_inv_previous + mu_inv_current);
+                    I_bar(idx(k)) = 0.5 * dz * (z_mu_previous   + z_mu_current);
                 else
 
                     % Accumulate the sums for mu and z/mu
                     mu_sum   = mu_sum   + mu_inv_previous;
                     z_mu_sum = z_mu_sum + z_mu_previous;
 
-                    % Compute j_bar and i_bar for k > 2 with cumulative sum
-                    j_bar(idx(k)) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv_current + ...
+                    % Compute J_bar and I_bar for k > 2 with cumulative sum
+                    J_bar(idx(k)) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv_current + ...
                         2 * mu_sum);
-                    i_bar(idx(k)) = 0.5 * dz * (z_mu(idx(1)) + z_mu_current + 2 * ...
+                    I_bar(idx(k)) = 0.5 * dz * (z_mu(idx(1)) + z_mu_current + 2 * ...
                         z_mu_sum);
                 end
             end
         end
     end
 
-    %% r1_bar, r2_bar and r3_bar
-    % Calculate modified rho-weighted j_bar and i_bar values
-    rho_j_bar = rho(:) .* j_bar;
-    rho_i_bar = rho(:) .* i_bar;
+    %% R1_bar, R2_bar and R3_bar
+    % Calculate modified rho-weighted J_bar and I_bar values
+    rho_J_bar = rho(:) .* J_bar;
+    rho_I_bar = rho(:) .* I_bar;
 
-    % r1_bar, r2_bar and r3_bar computation (Optimized)
-    for node_2d = 1:num_nodes_2d
+    % R1_bar, R2_bar and R3_bar computation (Optimized)
+    for node_2D = 1:num_nodes_2D
 
         % Get x, y coordinates of the current 2D node
-        x_2d = coords_2d(node_2d, 1);
-        y_2d = coords_2d(node_2d, 2);
+        x_2D = coords_2D(node_2D, 1);
+        y_2D = coords_2D(node_2D, 2);
 
         % Create the key and find corresponding vertical neighbors in the 3D grid
-        key = sprintf('%.10f_%.10f', round(x_2d, 10), round(y_2d, 10));
+        key = sprintf('%.10f_%.10f', round(x_2D, 10), round(y_2D, 10));
         if isKey(neighbor_map, key)
             vertical_neighbors = neighbor_map(key);
         else
@@ -151,23 +151,23 @@ function [bs_grid_cfd_2d, bs_grid_cfd_3d] = GREcoeffs_Curvilinear(bs_models, ...
             % Compute dz as the difference between the first two z-coordinates
             dz = z(idx(2)) - z(idx(1));
 
-            % Calculate r1_bar, r2_bar, and r3_bar
-            r1_bar(node_2d) = 0.5 * dz * (rho_j_bar(idx(1)) + rho_j_bar(idx(end)) + ...
-                2 * sum(rho_j_bar(idx(2:end - 1))));
-            r2_bar(node_2d) = 0.5 * dz * (rho_i_bar(idx(1)) + rho_i_bar(idx(end)) + ...
-                2 * sum(rho_i_bar(idx(2:end - 1))));
-            r3_bar(node_2d) = 0.5 * dz * (rho(idx(1)) + rho(idx(end)) + 2 * ...
+            % Calculate R1_bar, R2_bar, and R3_bar
+            R1_bar(node_2D) = 0.5 * dz * (rho_J_bar(idx(1)) + rho_J_bar(idx(end)) + ...
+                2 * sum(rho_J_bar(idx(2:end - 1))));
+            R2_bar(node_2D) = 0.5 * dz * (rho_I_bar(idx(1)) + rho_I_bar(idx(end)) + ...
+                2 * sum(rho_I_bar(idx(2:end - 1))));
+            R3_bar(node_2D) = 0.5 * dz * (rho(idx(1)) + rho(idx(end)) + 2 * ...
                 sum(rho(idx(2:end - 1))));
         end
     end
 
     %% Update solutions
-    bs_grid_cfd_3d.nodes.curvilinear.I_bar  = i_bar;
-    bs_grid_cfd_3d.nodes.curvilinear.J_bar  = j_bar;
-    bs_grid_cfd_2d.nodes.curvilinear.J1_bar = j1_bar;
-    bs_grid_cfd_2d.nodes.curvilinear.I1_bar = i1_bar;
-    bs_grid_cfd_2d.nodes.curvilinear.R1_bar = r1_bar;
-    bs_grid_cfd_2d.nodes.curvilinear.R2_bar = r2_bar;
-    bs_grid_cfd_2d.nodes.curvilinear.R3_bar = r3_bar;
+    BSGridCFD_3D.nodes.curvilinear.I_bar  = I_bar;
+    BSGridCFD_3D.nodes.curvilinear.J_bar  = J_bar;
+    BSGridCFD_2D.nodes.curvilinear.J1_bar = J1_bar;
+    BSGridCFD_2D.nodes.curvilinear.I1_bar = I1_bar;
+    BSGridCFD_2D.nodes.curvilinear.R1_bar = R1_bar;
+    BSGridCFD_2D.nodes.curvilinear.R2_bar = R2_bar;
+    BSGridCFD_2D.nodes.curvilinear.R3_bar = R3_bar;
 
 end

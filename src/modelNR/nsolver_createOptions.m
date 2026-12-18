@@ -1,8 +1,8 @@
-function [options] = nsolver_createOptions(solver_type)
+function [options] = nsolver_createOptions(solverType)
     % Create structure collecting standard options for nsolver algorithms
     %
     % Args:
-    %     solver_type: type of the solver
+    %     solverType: type of the solver
     %
     %     - 'newton-direct'
     %     - 'newton-krylov'
@@ -12,7 +12,7 @@ function [options] = nsolver_createOptions(solver_type)
     %     options: data structure with options for nsolver algorithms
 
     %% Create problem definition for nsolver algorithms
-    switch solver_type
+    switch solverType
         case 'newton-direct' % Newton's method with direct factorization of Jacobians
             options = nsold_createOptions();
         case 'newton-krylov'  % Inexact Newton-Krylov methods without matrix storage

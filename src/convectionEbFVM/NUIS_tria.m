@@ -1,4 +1,4 @@
-function [ac] = NUIS_tria(q_c)
+function [AC] = NUIS_tria(qC)
     % Calculate convective matrix considering the Nodal Upwind Scheme (NUIS)
     % used into the EbFVM discretisation for linear triangular prism elements
     %
@@ -14,7 +14,7 @@ function [ac] = NUIS_tria(q_c)
     %     SCV6: Inflow from pI5, pI9; Outflow through pI6
 
     %% Validate input
-    if ~isnumeric(q_c) || numel(q_c) ~= 9
+    if ~isnumeric(qC) || numel(qC) ~= 9
         error('Invalid input: qC must be a numeric 9x1 vector.');
     end
 
@@ -32,9 +32,9 @@ function [ac] = NUIS_tria(q_c)
                  ];
 
     %% Calculate convective matrix
-    ac = zeros(6, 6);
+    AC = zeros(6, 6);
     for ip = 1:9
-        flux = q_c(ip);
+        flux = qC(ip);
         if flux == 0
             continue
         end
@@ -48,8 +48,8 @@ function [ac] = NUIS_tria(q_c)
             flux     = -flux;
         end
         % Update the convective coefficient matrix
-        ac(donor,    donor) = ac(donor,    donor) - flux;
-        ac(receiver, donor) = ac(receiver, donor) + flux;
+        AC(donor,    donor) = AC(donor,    donor) - flux;
+        AC(receiver, donor) = AC(receiver, donor) + flux;
     end
 
 end
