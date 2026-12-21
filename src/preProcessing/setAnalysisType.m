@@ -16,6 +16,7 @@ function InfoSim = setAnalysisType(InfoSim, analysisType)
             InfoSim.solverType = 'Isothermal';
 
         otherwise
-            error('Unknown analysis type. Choose either ''Thermal'' or ''Isothermal''.');
+            error( ...
+                'Unknown analysis type. Choose either ''Thermal'' or ''Isothermal''.');
     end
 end

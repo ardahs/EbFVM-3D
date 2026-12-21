@@ -1,5 +1,7 @@
-function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, BSGridCFD_2D, BSGridCFD_3D)
-    % Calaculate GRE coefficients (Generalised Reynolds Equation) in curvilinear coordinates
+function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, ...
+    BSGridCFD_2D, BSGridCFD_3D)
+    % Calaculate GRE coefficients (Generalised Reynolds Equation) in curvilinear
+    % coordinates
 
     %% Auxiliary variables
     coords_2D    = BSGridCFD_2D.nodes.coords;
@@ -46,13 +48,16 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, BSGridCF
             % Compute dz
             dz = z(idx(2)) - z(idx(1));
 
-            % Compute cumulative sums for mu and z/mu for neighbors between the first and last
+            % Compute cumulative sums for mu and z/mu for neighbors between the first
+            % and last
             mu_Crop_sum   = sum(mu_inv(idx(2:end - 1)));
             z_mu_Crop_sum = sum(z_mu(idx(2:end - 1)));
 
             % Calculate J1_bar and I1_bar
-            J1_bar(node_2D) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv(idx(end)) + 2 * mu_Crop_sum);
-            I1_bar(node_2D) = 0.5 * dz * (z_mu(idx(1))   + z_mu(idx(end))   + 2 * z_mu_Crop_sum);
+            J1_bar(node_2D) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv(idx(end)) + 2 * ...
+                mu_Crop_sum);
+            I1_bar(node_2D) = 0.5 * dz * (z_mu(idx(1)) + z_mu(idx(end)) + 2 * ...
+                z_mu_Crop_sum);
         end
     end
 
@@ -107,8 +112,10 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, BSGridCF
                     z_mu_sum = z_mu_sum + z_mu_previous;
 
                     % Compute J_bar and I_bar for k > 2 with cumulative sum
-                    J_bar(idx(k)) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv_current + 2 * mu_sum);
-                    I_bar(idx(k)) = 0.5 * dz * (z_mu(idx(1))   + z_mu_current   + 2 * z_mu_sum);
+                    J_bar(idx(k)) = 0.5 * dz * (mu_inv(idx(1)) + mu_inv_current + ...
+                        2 * mu_sum);
+                    I_bar(idx(k)) = 0.5 * dz * (z_mu(idx(1)) + z_mu_current + 2 * ...
+                        z_mu_sum);
                 end
             end
         end
@@ -145,9 +152,12 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, BSGridCF
             dz = z(idx(2)) - z(idx(1));
 
             % Calculate R1_bar, R2_bar, and R3_bar
-            R1_bar(node_2D) = 0.5 * dz * (rho_J_bar(idx(1)) + rho_J_bar(idx(end)) + 2 * sum(rho_J_bar(idx(2:end - 1))));
-            R2_bar(node_2D) = 0.5 * dz * (rho_I_bar(idx(1)) + rho_I_bar(idx(end)) + 2 * sum(rho_I_bar(idx(2:end - 1))));
-            R3_bar(node_2D) = 0.5 * dz * (rho(idx(1)) + rho(idx(end)) + 2 * sum(rho(idx(2:end - 1))));
+            R1_bar(node_2D) = 0.5 * dz * (rho_J_bar(idx(1)) + rho_J_bar(idx(end)) + ...
+                2 * sum(rho_J_bar(idx(2:end - 1))));
+            R2_bar(node_2D) = 0.5 * dz * (rho_I_bar(idx(1)) + rho_I_bar(idx(end)) + ...
+                2 * sum(rho_I_bar(idx(2:end - 1))));
+            R3_bar(node_2D) = 0.5 * dz * (rho(idx(1)) + rho(idx(end)) + 2 * ...
+                sum(rho(idx(2:end - 1))));
         end
     end
 

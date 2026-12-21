@@ -12,6 +12,7 @@ function BSGridCFD_3D = initialiseFields(BSGridCFD_2D, BSGridCFD_3D, BSModels)
     BSGridCFD_3D.nodes.k   = ones(numNodes_3D, 1, 1) .* BSModels.modelRheology.k_0;
     BSGridCFD_3D.nodes.cp  = ones(numNodes_3D, 1, 1) .* BSModels.modelRheology.cp_0;
     % Thermal properties
-    BSGridCFD_3D.nodes.T_fluid = ones(numNodes_3D, 1, 1) .* BSModels.modelThermal.T_supply;
+    BSGridCFD_3D.nodes.T_fluid = ones(numNodes_3D, 1, 1) .* ...
+        BSModels.modelThermal.T_supply;
 
 end

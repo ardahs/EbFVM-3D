@@ -1,4 +1,5 @@
-function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc, fc, xinit, exitflag, funcEval)
+function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc, ...
+    fc, xinit, exitflag, funcEval)
     % Forward difference Bi-CGSTAB solver for use in nsoli (see item 3.1)
     %
     % Note that for Newton-GMRES we incorporate any preconditioning
@@ -24,7 +25,8 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc
     %     - funcEval: updated function evaluation count
     %
     % Note:
-    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Internal control parameters
     etamax  = problem.options.etamax;
@@ -37,7 +39,8 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc
     error  = [];
     rho    = zeros(kmax + 1, 1);
 
-    %% Use zero vector as initial iterate for Newton step unless the calling routine has a better idea (useful for GMRES(m))
+    %% Use zero vector as initial iterate for Newton step unless the calling routine has
+    % a better idea (useful for GMRES(m))
     x = zeros(n, 1);
     r = b;
     if ~isempty(xinit)

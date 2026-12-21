@@ -38,7 +38,8 @@ function [BSGridCFD_2D] = Organise_JFO_EbFVM_cfdCoeffs(BSModels, BSGridCFD_2D)
     pointers2CFDMatrix = BSGridCFD_2D.elements.pointers2CFDMatrix;
 
     %% Calculate coefficient matrices (loop over 2D grid elements)
-    [Ap, Atheta, B] = JFO_EbFVM_cfdCoeffs_Calc(Ap, Atheta, B, nodesConnec, BD, BC, BS, pointers2CFDMatrix, sD, sC, sTS, sNS, sT, thetaHydroPrev);
+    [Ap, Atheta, B] = JFO_EbFVM_cfdCoeffs_Calc(Ap, Atheta, B, nodesConnec, BD, BC, ...
+        BS, pointers2CFDMatrix, sD, sC, sTS, sNS, sT, thetaHydroPrev);
 
     %% Impose boundary conditions
     Ap_BC     = Ap;
@@ -48,8 +49,10 @@ function [BSGridCFD_2D] = Organise_JFO_EbFVM_cfdCoeffs(BSModels, BSGridCFD_2D)
     % Fixed pressure boundary condition
     for iPartBC = 1:BSGridCFD_2D.BCs.fixedPressure.numParts
         for iNodeBC = 1:BSGridCFD_2D.BCs.fixedPressure.parts(iPartBC, 1).numNodesBC
-            nodeID  = BSGridCFD_2D.BCs.fixedPressure.parts(iPartBC, 1).nodesID(iNodeBC, 1);
-            bcValue = BSGridCFD_2D.BCs.fixedPressure.parts(iPartBC, 1).bcValues(:, :, iNodeBC);
+            nodeID = BSGridCFD_2D.BCs.fixedPressure.parts(iPartBC, ...
+                1).nodesID(iNodeBC, 1);
+            bcValue = BSGridCFD_2D.BCs.fixedPressure.parts(iPartBC, 1).bcValues(:, ...
+                :, iNodeBC);
 
             Ap_BC(nonzeros(bcValue(3, :)))       = 0;
             Ap_BC(nodeID)                       = 1;
@@ -66,11 +69,15 @@ function [BSGridCFD_2D] = Organise_JFO_EbFVM_cfdCoeffs(BSModels, BSGridCFD_2D)
     % Periodic flow boundary condition
     for iPartBC = 1:BSGridCFD_2D.BCs.periodicFlow.numParts
         for iNodeBC = 1:BSGridCFD_2D.BCs.periodicFlow.parts(iPartBC, 1).numNodesBC
-            nodeID  = BSGridCFD_2D.BCs.periodicFlow.parts(iPartBC, 1).nodesID(iNodeBC, 1);
-            bcValue = BSGridCFD_2D.BCs.periodicFlow.parts(iPartBC, 1).bcValues(:, :, iNodeBC);
+            nodeID = BSGridCFD_2D.BCs.periodicFlow.parts(iPartBC, ...
+                1).nodesID(iNodeBC, 1);
+            bcValue = BSGridCFD_2D.BCs.periodicFlow.parts(iPartBC, 1).bcValues(:, :, ...
+                iNodeBC);
 
-            Ap_BC(nonzeros(bcValue(5, :)))     = Ap(nonzeros(bcValue(5, :)))     + Ap(nonzeros(bcValue(4, :)));
-            Atheta_BC(nonzeros(bcValue(5, :))) = Atheta(nonzeros(bcValue(5, :))) + Atheta(nonzeros(bcValue(4, :)));
+            Ap_BC(nonzeros(bcValue(5, :))) = Ap(nonzeros(bcValue(5, :))) + ...
+                Ap(nonzeros(bcValue(4, :)));
+            Atheta_BC(nonzeros(bcValue(5, :))) = Atheta(nonzeros(bcValue(5, :))) + ...
+                Atheta(nonzeros(bcValue(4, :)));
             B_BC(nodeID)                      = B(nodeID) + B(bcValue(4, 1));
         end
     end

@@ -27,6 +27,7 @@ function [fileName, geometryName] = selectMatFile(geometry)
             geometryName = 'Plain Journal Bearing (coarse regression mesh)';
 
         otherwise
-            error('Unknown geometry. Choose: ''Herringbone'', ''Dimple'', or ''SawTooth''.');
+            error(['Unknown geometry. Choose: ' ...
+                   '''Herringbone'', ''Dimple'', or ''SawTooth''.']);
     end
 end

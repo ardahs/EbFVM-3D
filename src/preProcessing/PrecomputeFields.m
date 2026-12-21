@@ -10,7 +10,8 @@ function InfoSim = PrecomputeFields(InfoSim)
     BSModels = updateSurfaceVelocity(BSModels);
 
     %% Set initial film thickness
-    [BSGridCFD_2D, BSGridCFD_3D] = initialFilmThickness(BSGridCFD_2D, BSGridCFD_3D, BSModels);
+    [BSGridCFD_2D, BSGridCFD_3D] = initialFilmThickness(BSGridCFD_2D, BSGridCFD_3D, ...
+        BSModels);
 
     %% Update dimensionless parameters
     BSModels = Dimensionless_parameters(BSModels);

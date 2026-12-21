@@ -1,4 +1,5 @@
-function [x, error, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, xinit, funcEval)
+function [x, error, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, xinit, ...
+    funcEval)
     % GMRES linear equation solver for use in Newton-GMRES solver (see item 3.1)
     %
     % Note that for Newton-GMRES we incorporate any preconditioning
@@ -23,7 +24,8 @@ function [x, error, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, xinit
     %     - funcEval: updated function evaluation count
     %
     % Note:
-    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of
+    %     any kind.
 
     %% Internal control parameters
     etamax  = problem.options.etamax;
@@ -35,7 +37,8 @@ function [x, error, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, xinit
     errtol = abs(etamax) * norm(b);
     reorth = 1;
 
-    %% Use zero vector as initial iterate for Newton step unless the calling routine has a better idea (useful for GMRES(m)).
+    %% Use zero vector as initial iterate for Newton step unless the calling routine has
+    % a better idea (useful for GMRES(m)).
     x = zeros(n, 1);
     r = b;
     if ~isempty(xinit)
