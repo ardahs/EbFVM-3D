@@ -14,7 +14,8 @@ function InfoSim = runEbFVM(geometry, analysisType, toleranceError, options)
     %       geometry       - 'Dimple' (default), 'Herringbone' or 'SawTooth'
     %       analysisType   - 'Isothermal' (default) or 'Thermal'
     %       toleranceError - convergence tolerance of the coupled iterative procedure (default 1)
-    %       DataFolder     - folder containing the mesh MAT-file
+    %       DataFolder     - folder containing the mesh MAT-file (default: data/publication
+    %                        in the repository root if it exists, otherwise the current folder)
     %
     %   Output:
     %       InfoSim - simulation structure containing model data and results

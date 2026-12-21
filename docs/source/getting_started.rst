@@ -40,6 +40,8 @@ Quick start
 
    ``runEbFVM`` with no inputs runs the Dimple geometry, isothermal, with
    tolerance 1.
+   If there is no ``data/publication/`` folder (for example, with the installed
+   toolbox), the mesh files are read from the current folder.
    To read the mesh files from another folder, pass it as ``DataFolder``::
 
      runEbFVM("Dimple", "Isothermal", 1, DataFolder = "D:/meshes")

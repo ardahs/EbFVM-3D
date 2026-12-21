@@ -10,7 +10,8 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
     %       geometry       - 'Dimple', 'Herringbone' or 'SawTooth' ('PlainJournal' for the regression tests)
     %       analysisType   - 'Isothermal' or 'Thermal'
     %       toleranceError - convergence tolerance of the coupled iterative procedure
-    %       DataFolder     - folder containing the case MAT-file (default: data/publication in the repository root)
+    %       DataFolder     - folder containing the case MAT-file (default: data/publication in the repository root
+    %                        if it exists, otherwise the current folder)
     %       PlotMesh       - plot the mesh after loading the case (default: false)
     %
     %   Output:
@@ -21,7 +22,7 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
         geometry
         analysisType
         toleranceError (1, 1) double
-        options.DataFolder {mustBeTextScalar, mustBeFolder} = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'publication')
+        options.DataFolder {mustBeTextScalar, mustBeFolder} = defaultDataFolder()
         options.PlotMesh (1, 1) logical = false
     end
 
@@ -49,4 +50,13 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
     fprintf('     END SIMULATION  -  Time elapsed: %s s \n', num2str(tElapsed));
     fprintf('******************************************************************************* \n');
 
+end
+
+function folder = defaultDataFolder()
+    % DEFAULTDATAFOLDER data/publication in the repository root, or the current folder if it
+    % does not exist (e.g. in an installed toolbox, which does not include data/publication)
+    folder = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'publication');
+    if ~isfolder(folder)
+        folder = pwd;
+    end
 end
