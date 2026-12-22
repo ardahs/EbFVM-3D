@@ -26,6 +26,12 @@ XML format to ``code-coverage/results.xml``. It also writes an HTML report to
 ``code-coverage/html/index.html``: open it in a browser to see the coverage of each file
 and which lines the tests ran.
 
+The CI workflow runs ``buildtool coverage`` on every push to ``main`` and every pull
+request. It summarises the report with
+`ReportGenerator <https://github.com/danielpalme/ReportGenerator-GitHub-Action>`_: the
+run summary shows the coverage of each file, and the full report (XML and HTML) can be
+downloaded as the ``code-coverage`` artifact.
+
 Regression tests
 ----------------
 
