@@ -63,7 +63,7 @@ jobs:
         with:
           reports: code-coverage/results.xml
           targetdir: code-coverage/summary
-          reporttypes: MarkdownSummaryGithub;Badges
+          reporttypes: MarkdownSummaryGithub
       - name: Append code coverage to output
         if: always() && hashFiles('code-coverage/summary/SummaryGithub.md') != ''
         run: cat code-coverage/summary/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
